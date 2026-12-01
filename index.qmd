@@ -61,8 +61,9 @@ I also write essays on **philosophy** and **literature**, and I wrote a book of 
 
 ## Now
 
-- [**Finishing** a paper that introduces ORL + α, a reinforcement-learning model of the Iowa Gambling Task. [More on the research →](research.qmd)]{.acc-research}
-- [**Drafting** a companion paper: people mix learning strategies and switch between them partway through the task, confirmed in a preregistered replication.]{.acc-research}
+- [**Posted** the preprint that introduces ORL + α, a reinforcement-learning model of the Iowa Gambling Task. [Read it →](papers/hinojosa-orl-alpha-preprint.pdf) · [More on the research →](research.qmd)]{.acc-research}
+- [**Drafting** a companion paper: people mix learning strategies and switch between them partway through the task, and a new model, NOVA, combines two older ones. Both held up in a preregistered replication of 440; the last preregistered test is running on Baylor's computing cluster.]{.acc-research}
+- [**Registering** a study of tiny recurrent neural networks, to find what the models still miss. [More →](research.qmd#tiny-recurrent-neural-networks)]{.acc-research}
 - [**Writing** essays, and posting the introduction and first chapter of ***The Young Man's Game***. [Read →](writing.qmd)]{.acc-writing}
 - [**Applying** to PhD programs in computational psychiatry this cycle. [CV →](cv.qmd)]{.acc-about}
 

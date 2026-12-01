@@ -13,7 +13,7 @@ I'm **Alejandro Hinojosa**, a senior in the Department of Psychology at **Baylor
 
 I'm interested in the algorithms people use for learning. This encompasses how people learn from what happens to them, and how mathematical models of that learning can help explain differences in decision-making, including in psychiatric conditions.
 
-My research so far is an independent project: implementing reinforcement-learning models of the Iowa Gambling Task, testing extensions with predictions written in advance, and running the analyses on Baylor's Kodiak computing cluster. I also work in a research lab at Baylor under Dr. Wade Rowatt.
+My research so far is an independent project: implementing reinforcement-learning models of the Iowa Gambling Task, testing extensions with predictions written in advance, running the analyses on Baylor's Kodiak computing cluster, and now training tiny neural networks to find what the models miss. I also work in a research lab at Baylor under Dr. Wade Rowatt.
 
 I am applying to **graduate schools** this cycle.
 
@@ -31,4 +31,4 @@ This website will grow over time as I develop a sense for how I want to express 
 - GitHub: [AlejandroHinojosa2005](https://github.com/AlejandroHinojosa2005)
 - ORCID: [0009-0001-1919-8294](https://orcid.org/0009-0001-1919-8294)
 - CV: [on this site](cv.qmd), or [as a PDF](hinojosa-cv.pdf)
-- Pre-Print: coming soon
+- Preprint: [ORL + α, as a PDF](papers/hinojosa-orl-alpha-preprint.pdf)

@@ -8,7 +8,7 @@ description: "Computational models of how people learn from wins and losses."
 ## Reinforcement-learning models of the Iowa Gambling Task
 
 ::: status
-preprint in preparation · [code and full write-up on GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
+[preprint (PDF)](papers/hinojosa-orl-alpha-preprint.pdf) · [code and full write-up on GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
 :::
 
 The **Iowa Gambling Task** asks people to draw cards from four decks. Two decks pay well at first but lose money over time, and two pay less but come out ahead. The task is widely used to study decision-making, including in addiction and other clinical conditions. **Computational models** split each person's choices into the processes behind them: how quickly they learn from wins and from losses, how strongly they stick with a deck, and how much they explore.
@@ -94,17 +94,27 @@ VSE says people are drawn back to decks they haven't chosen in a while. ORL says
 
 So a model that combines them needs that term only once. **NOVA** (Novelty, Outcome curvature, Value decay, Alternation) adds to ORL + α the two parts it lacked: optimism about decks not yet tried, and decay of the values of decks left alone. Fit one person at a time, NOVA predicts no better than ORL + α: with eight parameters and 100 choices, its fits fall apart for some people. Fit with the group's help, so each person's settings are pulled toward the group's, it beats ORL + α fit the same way (*z* = 6.4 in the replication of 440, predicted in advance). In the mix it is the most useful model: adding it improved the mix's predictions (*z* = 5.4), and five models with NOVA beat all eight (*z* = 3.9), as predicted before the analysis was run. Even so, NOVA alone falls well short of the mix (*z* = −8.3), so one better model does not replace several.
 
+## Fitting everyone at once
+
+::: status
+preregistered addendum · running
+:::
+
+NOVA works only when each person's settings are pulled toward the group's. So far that pull has been a shortcut: the group's settings were estimated first, then held fixed while each person was fit. A **hierarchical Bayesian** model estimates both at once, in Stan, and carries the uncertainty in each through to the predictions. Before running it, I added five predictions to the replication's registration ([addendum](https://osf.io/9fe4t)): for example, that NOVA fit this way beats NOVA fit one person at a time, and beats ORL + α fit the same way. The addendum also says in advance what happens if the fits fail to converge: a prediction that rests on a model whose fits fail the convergence rule counts as not tested, neither met nor failed. The 176 fits are running on Baylor's Kodiak computing cluster.
+
 ## Next
 
 ### Tiny recurrent neural networks
 
 ::: status
-planned
+preregistered · December 2026
 :::
 
-Every model here builds in a learning rule. **Tiny recurrent neural networks**, with only a few units and no rule built in, can learn people's choices directly, and they often predict those choices better than classic models do ([Ji-An, Benna & Mattar, 2025](https://doi.org/10.1038/s41586-025-09142-4)). Trained and tested on the same held-out choices as the models, they will show how much predictable structure ORL + α and the stacked mix still miss, and the strategies the networks learn can point to what is missing. A second benchmark is Centaur, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments ([Binz et al., 2025](https://doi.org/10.1038/s41586-025-09215-4)). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.
+Every model here builds in a learning rule. **Tiny recurrent neural networks**, with only a few units and no rule built in, can learn people's choices directly, and they often predict those choices better than classic models do ([Ji-An, Benna & Mattar, 2025](https://doi.org/10.1038/s41586-025-09142-4)). Trained and tested on the same held-out choices as the models, they will show how much predictable structure NOVA and the stacked mix still miss, and the strategies the networks learn can point to what is missing. A second benchmark is Centaur, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments ([Binz et al., 2025](https://doi.org/10.1038/s41586-025-09215-4)). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.
 
 So why not just use Centaur? A model's parameters are worth something only if they mean something: a learning rate or a pull toward the last deck can be measured in a person and compared between groups. Centaur's 70 billion parameters can't be read that way. How it reaches a prediction is still a black box, the problem mechanistic interpretability works on, so it can say what a person will do but not why. The gap between it and the models measures what the models still miss, and tiny networks are a way to find it.
+
+The plan follows Ji-An et al.: a 50-unit network learns from everyone, and a tiny network for each person learns to copy it on that person's choices. The predictions, the tests and the code were fixed before any network saw a real choice ([preregistration](https://doi.org/10.17605/OSF.IO/H3DSB); [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/tree/68671da248e0ae4a7118f4064eef60c575804a4a)). First I checked the code on simulated players whose true strategy I knew. On players generated by two learning models, the tiny networks closed 80–83% of the gap between guessing and the true model, and four numbers carried from trial to trial, one per deck, were enough. On players who chose at random, they did no better than guessing, so nothing leaks from the scored choices into training.
 
 ### EEG: whose prediction errors does the brain track?
 
@@ -115,6 +125,14 @@ in preparation
 With about 100 choices per person, behavior alone can only say so much about which strategy someone is using. Each model also makes a **prediction error** on every trial, and the brain's response to feedback, the **reward positivity**, tracks prediction errors ([Sambrook & Goslin, 2015](https://doi.org/10.1037/bul0000006)). Testing whose prediction errors it follows, one model's or a blend, would give neural evidence on strategy that choices alone cannot.
 
 A first test can use open data: 59 people who did the task, 200 choices each, during EEG recording ([Chávez-Sánchez et al., 2026](https://doi.org/10.1038/s41597-026-06662-0)), with the analysis preregistered before the EEG is examined. A study of my own would follow, with a longer task or two sessions so that each person makes more choices.
+
+### One learner for many tasks
+
+::: status
+planned
+:::
+
+The Iowa Gambling Task is one of a family of tasks in which people choose among options and learn from what they get: payoffs that drift, losses as well as gains, short and long runs of choices. Each task has its own models. I plan to train one learner across the family with a single goal: to predict how people actually play, mistakes included, not how they should play. If it works, the same learner should predict choices in tasks it never trained on, the Iowa Gambling Task among them, and its parts can be compared with NOVA's.
 
 ## Data
 

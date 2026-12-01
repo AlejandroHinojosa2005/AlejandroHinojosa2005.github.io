@@ -16,6 +16,8 @@ project:
     - realplayers.json
     - alejandro-hinojosa.jpg
     - films/
+    - travel/
+    - papers/
     - signature/
     - search.js
     - minisearch.js

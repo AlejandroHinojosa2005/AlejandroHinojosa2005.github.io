@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-4dcde7aeaa0fcc7cc32482bec75adff5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2696b0df83212c14ab5ef369311d4475.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-32c646f7d910c67c8d0021fc023c959b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="reinforcement-learning-models-of-the-iowa-gambling-task" class="level2">
 <h2 data-anchor-id="reinforcement-learning-models-of-the-iowa-gambling-task">Reinforcement-learning models of the Iowa Gambling Task</h2>
 <div class="status">
-<p>preprint in preparation · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling">code and full write-up on GitHub</a></p>
+<p><a href="papers/hinojosa-orl-alpha-preprint.pdf">preprint (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling">code and full write-up on GitHub</a></p>
 </div>
 <p>The <strong>Iowa Gambling Task</strong> asks people to draw cards from four decks. Two decks pay well at first but lose money over time, and two pay less but come out ahead. The task is widely used to study decision-making, including in addiction and other clinical conditions. <strong>Computational models</strong> split each person’s choices into the processes behind them: how quickly they learn from wins and from losses, how strongly they stick with a deck, and how much they explore.</p>
 <figure class="igt-play figure">
@@ -231,15 +231,23 @@ ul.task-list li input[type="checkbox"] {
 </figure>
 <p>So a model that combines them needs that term only once. <strong>NOVA</strong> (Novelty, Outcome curvature, Value decay, Alternation) adds to ORL + α the two parts it lacked: optimism about decks not yet tried, and decay of the values of decks left alone. Fit one person at a time, NOVA predicts no better than ORL + α: with eight parameters and 100 choices, its fits fall apart for some people. Fit with the group’s help, so each person’s settings are pulled toward the group’s, it beats ORL + α fit the same way (<em>z</em> = 6.4 in the replication of 440, predicted in advance). In the mix it is the most useful model: adding it improved the mix’s predictions (<em>z</em> = 5.4), and five models with NOVA beat all eight (<em>z</em> = 3.9), as predicted before the analysis was run. Even so, NOVA alone falls well short of the mix (<em>z</em> = −8.3), so one better model does not replace several.</p>
 </section>
+<section id="fitting-everyone-at-once" class="level2">
+<h2 data-anchor-id="fitting-everyone-at-once">Fitting everyone at once</h2>
+<div class="status">
+<p>preregistered addendum · running</p>
+</div>
+<p>NOVA works only when each person’s settings are pulled toward the group’s. So far that pull has been a shortcut: the group’s settings were estimated first, then held fixed while each person was fit. A <strong>hierarchical Bayesian</strong> model estimates both at once, in Stan, and carries the uncertainty in each through to the predictions. Before running it, I added five predictions to the replication’s registration (<a href="https://osf.io/9fe4t">addendum</a>): for example, that NOVA fit this way beats NOVA fit one person at a time, and beats ORL + α fit the same way. The addendum also says in advance what happens if the fits fail to converge: a prediction that rests on a model whose fits fail the convergence rule counts as not tested, neither met nor failed. The 176 fits are running on <span class="baylor">Baylor</span>’s Kodiak computing cluster.</p>
+</section>
 <section id="next" class="level2">
 <h2 data-anchor-id="next">Next</h2>
 <section id="tiny-recurrent-neural-networks" class="level3">
 <h3 data-anchor-id="tiny-recurrent-neural-networks">Tiny recurrent neural networks</h3>
 <div class="status">
-<p>planned</p>
+<p>preregistered · December 2026</p>
 </div>
-<p>Every model here builds in a learning rule. <strong>Tiny recurrent neural networks</strong>, with only a few units and no rule built in, can learn people’s choices directly, and they often predict those choices better than classic models do (<a href="https://doi.org/10.1038/s41586-025-09142-4">Ji-An, Benna &amp; Mattar, 2025</a>). Trained and tested on the same held-out choices as the models, they will show how much predictable structure ORL + α and the stacked mix still miss, and the strategies the networks learn can point to what is missing. A second benchmark is Centaur, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments (<a href="https://doi.org/10.1038/s41586-025-09215-4">Binz et al., 2025</a>). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.</p>
+<p>Every model here builds in a learning rule. <strong>Tiny recurrent neural networks</strong>, with only a few units and no rule built in, can learn people’s choices directly, and they often predict those choices better than classic models do (<a href="https://doi.org/10.1038/s41586-025-09142-4">Ji-An, Benna &amp; Mattar, 2025</a>). Trained and tested on the same held-out choices as the models, they will show how much predictable structure NOVA and the stacked mix still miss, and the strategies the networks learn can point to what is missing. A second benchmark is Centaur, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments (<a href="https://doi.org/10.1038/s41586-025-09215-4">Binz et al., 2025</a>). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.</p>
 <p>So why not just use Centaur? A model’s parameters are worth something only if they mean something: a learning rate or a pull toward the last deck can be measured in a person and compared between groups. Centaur’s 70 billion parameters can’t be read that way. How it reaches a prediction is still a black box, the problem mechanistic interpretability works on, so it can say what a person will do but not why. The gap between it and the models measures what the models still miss, and tiny networks are a way to find it.</p>
+<p>The plan follows Ji-An et al.: a 50-unit network learns from everyone, and a tiny network for each person learns to copy it on that person’s choices. The predictions, the tests and the code were fixed before any network saw a real choice (<a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistration</a>; <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/tree/68671da248e0ae4a7118f4064eef60c575804a4a">code</a>). First I checked the code on simulated players whose true strategy I knew. On players generated by two learning models, the tiny networks closed 80–83% of the gap between guessing and the true model, and four numbers carried from trial to trial, one per deck, were enough. On players who chose at random, they did no better than guessing, so nothing leaks from the scored choices into training.</p>
 </section>
 <section id="eeg-whose-prediction-errors-does-the-brain-track" class="level3">
 <h3 data-anchor-id="eeg-whose-prediction-errors-does-the-brain-track">EEG: whose prediction errors does the brain track?</h3>
@@ -248,6 +256,13 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <p>With about 100 choices per person, behavior alone can only say so much about which strategy someone is using. Each model also makes a <strong>prediction error</strong> on every trial, and the brain’s response to feedback, the <strong>reward positivity</strong>, tracks prediction errors (<a href="https://doi.org/10.1037/bul0000006">Sambrook &amp; Goslin, 2015</a>). Testing whose prediction errors it follows, one model’s or a blend, would give neural evidence on strategy that choices alone cannot.</p>
 <p>A first test can use open data: 59 people who did the task, 200 choices each, during EEG recording (<a href="https://doi.org/10.1038/s41597-026-06662-0">Chávez-Sánchez et al., 2026</a>), with the analysis preregistered before the EEG is examined. A study of my own would follow, with a longer task or two sessions so that each person makes more choices.</p>
+</section>
+<section id="one-learner-for-many-tasks" class="level3">
+<h3 data-anchor-id="one-learner-for-many-tasks">One learner for many tasks</h3>
+<div class="status">
+<p>planned</p>
+</div>
+<p>The Iowa Gambling Task is one of a family of tasks in which people choose among options and learn from what they get: payoffs that drift, losses as well as gains, short and long runs of choices. Each task has its own models. I plan to train one learner across the family with a single goal: to predict how people actually play, mistakes included, not how they should play. If it works, the same learner should predict choices in tasks it never trained on, the Iowa Gambling Task among them, and its parts can be compared with NOVA’s.</p>
 </section>
 </section>
 <section id="data" class="level2">

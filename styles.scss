@@ -873,3 +873,11 @@ body.holiday-christmas .hero { margin-top: 8rem; }
 // Footer
 .nav-footer { border-top: 0 !important; color: $muted; font-size: 0.8rem; letter-spacing: 0.03em; }
 .nav-footer a { color: $muted; }
+
+// Travel: my own photos, in columns that keep each photo's shape, rounded like the posters and paintings
+.travel-grid { columns: 3; column-gap: 1.1rem; margin: 0.4rem 0 0.8rem; }
+@media (max-width: 575.98px) { .travel-grid { columns: 2; column-gap: 0.8rem; } }
+.travel-grid figure { break-inside: avoid; margin: 0 0 1.1rem; }
+.travel-grid img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px #DAD6CE; }
+.travel-grid figcaption { margin-top: 0.45rem; font-size: 0.78rem; color: $muted; }
+.travel-grid figcaption b { color: var(--bs-body-color); font-weight: 600; }
