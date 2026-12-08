@@ -28,8 +28,8 @@
   }
   function pct(v) { return Math.round(100 * v) + "%"; }
   function money(win, loss) {
-    var s = "won $" + win;
-    if (loss < 0) s += ", lost $" + (-loss);
+    var s = "won $" + win.toLocaleString("en-US");
+    if (loss < 0) s += ", lost $" + (-loss).toLocaleString("en-US");
     return s;
   }
 
@@ -39,6 +39,12 @@
     var land = fig.querySelector(".hb-land"), chart = fig.querySelector(".hb-chart");
     var landBox = fig.querySelector(".hb-landbox"), chartBox = fig.querySelector(".hb-chartbox");
     var readEl = fig.querySelector(".hb-read"), stripEl = fig.querySelector(".hb-strip");
+    readEl.innerHTML = '<span class="r-t">trial <b></b></span><span class="r-p">picked <b></b></span>' +
+      '<span class="r-o"></span><span class="r-c">chance of <b></b>:</span>' +
+      '<span class="r-n">NOVA <b></b></span><span class="r-h">NOVA + habit <b></b></span><span class="r-w">network <b></b></span>';
+    var slot = {};
+    ["t", "p", "c", "n", "h", "w"].forEach(function (k) { slot[k] = readEl.querySelector(".r-" + k + " b"); });
+    slot.o = readEl.querySelector(".r-o");
     var playBtn = fig.querySelector(".hb-play"), nextBtn = fig.querySelector(".hb-other"), slider = fig.querySelector(".hb-slider");
     var keyEl = fig.querySelector(".hb-landkey");
 
@@ -90,11 +96,11 @@
         probs[k].textContent = pct(P[k]);
         labels[k].setAttribute("class", "hb-deck" + (k === j ? " on" : ""));
       }
-      var picked = "Trial " + t + ": picked <b>" + LETTERS[j] + "</b> (" + money(pl.win[t - 1], pl.loss[t - 1]) + "). Chance given to " + LETTERS[j] + ": ";
-      var parts = ["NOVA <b>" + pct(nova[j]) + "</b>"];
-      if (usingHabit()) parts.push("NOVA + habit <b>" + pct(habit[j]) + "</b>");
-      parts.push("network <b>" + pct(net) + "</b>");
-      readEl.innerHTML = picked + parts.join(", ") + ".";
+      // Fixed slots: every trial fills the same cells, so the readout keeps one height and the strip below stays put
+      slot.t.textContent = t; slot.p.textContent = LETTERS[j]; slot.c.textContent = LETTERS[j];
+      slot.o.textContent = money(pl.win[t - 1], pl.loss[t - 1]);
+      slot.n.textContent = pct(nova[j]); slot.h.textContent = pct(habit[j]); slot.w.textContent = pct(net);
+      readEl.classList.toggle("habit", usingHabit());
       cells.forEach(function (cl, ci) { cl.classList.toggle("now", ci === i); });
     }
     function paintStrip() {

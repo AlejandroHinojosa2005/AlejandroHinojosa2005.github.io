@@ -21,7 +21,7 @@
   <div class="hb-landbox">
     <div class="hb-landkey wp-key"></div>
     <div class="hb-land"></div>
-    <p class="hb-read" aria-live="polite">Loading…</p>
+    <div class="hb-read" aria-live="off">Loading…</div>
     <div class="hb-strip" aria-label="One square per pick"></div>
     <p class="hb-striplabel wp-sub"></p>
     <div class="hb-controls wp-controls">
