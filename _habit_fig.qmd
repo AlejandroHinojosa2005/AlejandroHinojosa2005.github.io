@@ -1,0 +1,53 @@
+```{=html}
+<figure class="hb" aria-label="How a tiny network pointed to habit, in four steps: look, find, name, test.">
+  <div class="igt-head">How a network pointed to <span class="m">habit</span> <span class="live">live</span></div>
+  <div class="hb-tabs" role="tablist">
+    <button type="button" class="hb-tab" role="tab" data-step="1">1 · Look</button>
+    <button type="button" class="hb-tab" role="tab" data-step="2">2 · Find</button>
+    <button type="button" class="hb-tab" role="tab" data-step="3">3 · Name</button>
+    <button type="button" class="hb-tab" role="tab" data-step="4">4 · Test</button>
+  </div>
+
+  <div class="hb-panel" data-step="1">
+    <p>Before each card, a model gives each of the four decks a chance. Here those chances are drawn as a landscape: the likelier a deck, the deeper its well. The dotted line is a plain guess, 25% for each deck. The ball drops into the deck this person really picked. The ring shows how deep the tiny network would have made that deck's well. When the ring sits below the ball, the network saw the pick coming better than NOVA did.</p>
+  </div>
+  <div class="hb-panel" data-step="2" hidden>
+    <p>One player shows little. Across all 438 people in the larger sample, the network's wins pile up in one place: decks a person has already picked many times. Once a deck has been picked about 20 times, the network expects people to keep coming back to it more than NOVA does. In NOVA, a deck's pull fades after losses and while the deck is left alone. People seem to keep a pull that builds with each pick. That is the well the network had and NOVA lacked. The network's edge is not everywhere: on decks picked 5 to 9 times, it does worse than NOVA.</p>
+  </div>
+  <div class="hb-panel" data-step="3" hidden>
+    <p>To give NOVA that well, I added one number per deck: how many times it has been picked so far. <b>Habit</b> adds that count, times one weight, to the deck's pull, and it never fades, so a deck picked again and again sinks deeper and deeper. Above, the solid line is NOVA + habit and the dashed line is plain NOVA: watch the deck this person keeps picking. Below, habit's bars rise where the network's do, most on decks picked 30 times or more. It misses part of the network's edge at 20 to 29 picks and costs a little at 5 to 19. In all, this one number recovered about half (46%) of what the networks had gained over NOVA.</p>
+  </div>
+
+  <div class="hb-landbox">
+    <div class="hb-landkey wp-key"></div>
+    <div class="hb-land"></div>
+    <p class="hb-read" aria-live="polite">Loading…</p>
+    <div class="hb-strip" aria-label="One square per pick"></div>
+    <p class="hb-striplabel wp-sub"></p>
+    <div class="hb-controls wp-controls">
+      <button type="button" class="hb-play">Play</button>
+      <button type="button" class="hb-other">Another player</button>
+      <label class="hb-scrub">trial <input type="range" class="hb-slider" min="2" max="100" value="2" aria-label="Trial"></label>
+    </div>
+  </div>
+  <div class="hb-chartbox" hidden>
+    <div class="wp-key"><span><i class="k-net"></i>network</span><span class="hb-habitkey"><i class="k-habit"></i>NOVA + habit</span></div>
+    <div class="hb-chart"></div>
+    <p class="wp-sub">Each bar: how much likelier the picks people actually made were than under NOVA (average per pick, 438 people). Point at a bar for its number of picks.</p>
+  </div>
+
+  <div class="hb-panel" data-step="4" hidden>
+    <p>A pattern found by looking at data has to be tested on data it was not found in. So I wrote the predictions down and registered them before fitting habit to anyone new.</p>
+    <ul class="hb-cards">
+      <li><span class="v met">met</span><b>162 new people, same task.</b> NOVA + habit beat NOVA (<i>z</i> = 1.69, better for 85 of 162), a close call. In these people the network itself did not beat NOVA (<i>z</i> = −3.68), yet the idea it pointed to still carried over. <a href="https://doi.org/10.17605/OSF.IO/HKAR9">registration</a></li>
+      <li><span class="v met">met</span><b>125 people, a different version of the task.</b> Healthy controls and people in long-term abstinence from amphetamine or heroin (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>). NOVA + habit beat NOVA (<i>z</i> = 1.87, better for 65 of 125). <a href="https://doi.org/10.17605/OSF.IO/KVMXS">registration</a></li>
+      <li><span class="v not">not met</span><b>Inside the mix of models.</b> Added to the stacked mix, habit gained nothing in the 162 (<i>z</i> = 0.16).</li>
+      <li><span class="v part">partly failed</span><b>Can the fits find habit?</b> On simulated players, the fits understated habit by about a quarter and could not pin down each person's weight. So habit is described for the group, not person by person.</li>
+    </ul>
+  </div>
+
+  <div class="hb-nav wp-controls"><button type="button" class="hb-next">Next step</button></div>
+
+  <figcaption class="fig-note">The network is the tiny per-person network from the <a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistered study</a>. Every chance shown is held out: each pick is predicted by a fit, or a network, that did not see it. A well's depth is the logarithm of 4 × the deck's chance, so 25% sits on the flat line. The 24 players in the replay were drawn at random from the 438. The chart was made after habit was found, so it describes and does not test; the rise with the number of picks largely holds when only the middle or only the last third of the session is counted. Code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/main/rnn/habit_widget.py">rnn/habit_widget.py</a>.</figcaption>
+</figure>
+```

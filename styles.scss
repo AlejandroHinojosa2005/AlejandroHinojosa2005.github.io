@@ -721,6 +721,67 @@ ol.chapters .soon { color: $muted; font-size: 0.85rem; }
 .wp-same.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .wp-dot, .wp-deck, .wp-same { transition: none; } .wp-grid .s { animation: none; } }
 
+// How a network pointed to habit (habit.js): look, find, name, test. Each deck's chance is drawn as a well;
+// the network is lavender, habit is olive, the deck picked is the ink ball.
+.hb { margin: 2.4rem 0 2.6rem; max-width: 640px; }
+.hb .igt-head { margin-bottom: 0.6rem; }
+.hb-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.hb-tab { font-family: $headings-font-family; font-weight: 700; font-size: 0.8rem; padding: 0.25rem 0.8rem; border: 1px solid $rule; border-radius: 999px; background: none; color: $text; cursor: pointer; }
+.hb-tab:hover { border-color: $ink; color: $ink; }
+.hb-tab.on { background: var(--accent); border-color: var(--accent); color: $paper; }
+.hb-panel p { font-size: 0.86rem; line-height: 1.7; margin-bottom: 1rem; }
+.hb-landbox, .hb-chartbox { margin: 0.4rem 0 1rem; }
+.hb-land svg, .hb-chart svg { display: block; width: 100%; height: auto; }
+.hb-fill { fill: rgba($ink, 0.05); stroke: none; }
+.hb-line { fill: none; stroke: $ink; stroke-width: 2.2; stroke-linejoin: round; transition: d 0.22s ease; }
+.hb-line.habit { stroke: $olive; }
+.hb-ghost { fill: none; stroke: $muted; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.hb-chance { stroke: $muted; stroke-width: 1; stroke-dasharray: 2 4; }
+.hb-ball { fill: $ink; transition: cx 0.22s ease, cy 0.22s ease; }
+.hb-ring { fill: none; stroke: $lavender; stroke-width: 2.6; transition: cx 0.22s ease, cy 0.22s ease; }
+.hb-ringlabel { fill: $lavender; font-weight: 700; }
+.hb-deck { font-family: $headings-font-family; font-weight: 700; font-size: 15px; fill: $muted; }
+.hb-deck.on { fill: $ink; }
+.hb-small { font-family: $font-family-sans-serif; font-size: 11px; fill: $muted; }
+.hb-val { font-family: $font-family-sans-serif; font-size: 10px; fill: $ink; }
+.hb-read { font-size: 0.82rem; min-height: 3.2em; margin: 0.4rem 0 0.6rem; }
+.hb-read b { color: $ink; font-family: $headings-font-family; }
+.hb-strip { display: grid; grid-template-columns: repeat(33, 1fr); gap: 3px; }
+.hb-cell { aspect-ratio: 1; padding: 0; border: 1px solid $rule; border-radius: 2px; background: none; cursor: pointer; }
+.hb-cell.win { background: $lavender; border-color: $lavender; }
+.hb-cell.now { outline: 2px solid $ink; outline-offset: 1px; }
+.hb-striplabel { margin: 0.4rem 0 0; }
+.hb-scrub { display: inline-flex; align-items: center; gap: 0.5rem; color: $muted; }
+.hb-scrub input[type=range] { width: min(220px, 50vw); accent-color: $lavender; }
+.wp-key i.k-line { display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: $ink; }
+.hb-landkey.habit i.k-line { background: $olive; }
+.wp-key i.k-ghost { display: inline-block; width: 16px; border-top: 2px dashed $muted; }
+.wp-key i.k-ring { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid $lavender; }
+.wp-key i.k-ball { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: $ink; }
+.wp-key i.k-net { display: inline-block; width: 12px; height: 10px; background: $lavender; }
+.wp-key i.k-habit { display: inline-block; width: 12px; height: 10px; background: $olive; }
+.hb-grid { stroke: $rule; stroke-width: 1; }
+.hb-zero { stroke: $muted; stroke-width: 1.2; }
+.hb-bar-net { fill: $lavender; }
+.hb-bar-habit { fill: $olive; }
+.hb-cards { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.7rem; }
+.hb-cards li { font-size: 0.84rem; line-height: 1.65; padding: 0.7rem 0.9rem; border: 1px solid $rule; border-radius: 10px; }
+.hb-cards b { color: $ink; font-family: $headings-font-family; }
+.hb-cards .v { float: right; margin-left: 0.8rem; font-family: $headings-font-family; font-weight: 700; font-size: 0.72rem; padding: 0.1rem 0.6rem; border-radius: 999px; color: $paper; }
+.hb-cards .v.met { background: $olive; }
+.hb-cards .v.not { background: $brick; }
+.hb-cards .v.part { background: $ochre; }
+.hb .fig-note { margin-top: 1.2rem; }
+.wp-key i.k-chance { display: inline-block; width: 16px; border-top: 2px dotted $muted; }
+@media (max-width: 575.98px) {
+  .hb-strip { gap: 2px; }
+  .hb-land .hb-small { font-size: 19px; }
+  .hb-land .hb-deck { font-size: 24px; }
+  .hb-chart .hb-small { font-size: 17px; }
+  .hb-chart .hb-val { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .hb-line, .hb-ball, .hb-ring { transition: none; } }
+
 // Holiday art on the home page (holidays.js): it takes the place of the shapes for a few days a year
 .compo.holiday { width: 300px; height: 170px; max-width: 100%; }
 .compo.holiday svg { display: block; width: 100%; height: 100%; overflow: visible; }
