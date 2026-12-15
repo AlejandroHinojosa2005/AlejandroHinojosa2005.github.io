@@ -89,7 +89,7 @@ VSE, VSE-split and EEF scored far lower because a few people's folds collapsed: 
 ## Mixing models: stacking
 
 ::: status
-found in 162 · confirmed in a preregistered replication of 440
+found in 162 · confirmed in a preregistered replication of 440 · [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf)
 :::
 
 Picking one winning model throws away what the others get right. **Stacking** ([Yao et al., 2018](https://doi.org/10.1214/17-BA1091)) keeps all of them: each choice gets a probability from a weighted average of the eight models' predictions, with the weights chosen to predict held-out choices as well as possible. When one model is badly wrong about a choice, the others catch it.
@@ -142,7 +142,7 @@ In a **preregistered replication** with **440 participants** from the other stud
 
 **Sensitivity analyses.** Every registered test held without the 16 people with a held-out fold below −100 (*N* = 424; *z* from 4.4 to 12.9), without the two 150-trial studies (*N* = 342), and without the two duplicated records (*N* = 438). The mix beat ORL + α in each of the eight studies. With a Bonferroni correction for the ten registered predictions (*z* > 2.58), nine would still be met.
 
-**Sources.** [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the sizes](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [without the duplicates](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/46_prereg_stacking.R)
+**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the sizes](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [without the duplicates](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/46_prereg_stacking.R)
 
 ```{=html}
 </details>
@@ -180,7 +180,7 @@ H4 puts each person's trials in one random order, the same for all eight models:
 
 **Not registered.** On 162 players simulated *with* switching at δ = .053, the gain over the fixed mix was 0.13 nats per person (95% interval −0.05 to 0.30), and δ came out at .035. With 100 choices, the method finds real switching only weakly.
 
-**Sources.** [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the simulations](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/47_prereg_switching.R)
+**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the simulations](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/47_prereg_switching.R)
 
 ```{=html}
 </details>
@@ -230,7 +230,7 @@ The left side is VSE's exploration term as it enters the choice rule. The first 
 
 NOVA was predicted not to beat ORL + α when each person is fit alone (first row) and not to beat the mix of eight (last row); both predictions were met. NOVA got the largest weight in the mix of nine: .36 in the 162 and .33 in the 440.
 
-**Sources.** [identity check](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/56_identity_check.R) · [Lean proof](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/proofs/Identity.lean) · [predictions](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/predictions/nova_replication.md) · [numbers](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt)
+**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [identity check](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/56_identity_check.R) · [Lean proof](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/proofs/Identity.lean) · [predictions](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/predictions/nova_replication.md) · [numbers](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt)
 
 ```{=html}
 </details>
@@ -255,7 +255,7 @@ NOVA works only when each person's settings are shrunk toward the group's. So fa
 
 **Result.** In the 162, of 88 fits, 30 passed, 8 more passed on the rerun, 15 still failed only on some people's parameters, and 34 failed at the group level; one more failed and was not rerun. In the 440, 11 of the first 56 fits passed, and all four reruns failed at the group level, among them NOVA's (largest group-level R-hat 1.56) and ORL + α's (1.050). That made all seven predictions not tested, and no remaining fit could change it.
 
-**Sources.** Paper 2 (in preparation), Table 3 · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/55_stan_fit.R)
+**Sources.** [Paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf), Table 3 · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/55_stan_fit.R)
 
 ```{=html}
 </details>
