@@ -950,3 +950,63 @@ body.holiday-christmas .hero { margin-top: 8rem; }
 .travel-grid img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px #DAD6CE; }
 .travel-grid figcaption { margin-top: 0.45rem; font-size: 0.78rem; color: $muted; }
 .travel-grid figcaption b { color: var(--bs-body-color); font-weight: 600; }
+
+// Research page: a closed "Details" block under each section, for specialists (methods, numbers, sources), and the
+// box at the top that says how every result is scored. Closed by default, so the plain text reads on its own.
+details.spec {
+  margin: 1.6rem 0 2.4rem;
+  padding: 0.15rem 0 0.15rem 1.1rem;
+  border-left: 2px solid var(--accent-soft);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+details.spec > summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: $ink;
+}
+details.spec > summary::-webkit-details-marker { display: none; }
+details.spec > summary::before { content: "+"; display: inline-block; width: 1.1em; color: var(--accent); }
+details.spec[open] > summary { margin-bottom: 0.8rem; }
+details.spec[open] > summary::before { content: "\2212"; }
+details.spec > summary:hover { color: var(--accent); }
+details.spec p { margin-bottom: 0.75rem; }
+details.spec strong { color: $ink; }
+details.spec code { font-size: 0.82rem; }
+// Tables of results: small and quiet; numbers stay together (non-breaking spaces in the source)
+details.spec table {
+  width: 100%;
+  margin: 0.3rem 0 1.1rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  border-collapse: collapse;
+  background: none;
+}
+details.spec table th, details.spec table td {
+  padding: 0.3rem 1.1rem 0.3rem 0;
+  border-bottom: 1px solid $rule;
+  background: none;
+  color: $text;
+  vertical-align: top;
+}
+details.spec table th { font-family: $headings-font-family; font-weight: 700; color: $ink; white-space: nowrap; }
+// The box at the top: the same block, framed, so it reads as one reference for the whole page
+details.spec.method {
+  margin: 0.4rem 0 3rem;
+  padding: 0.75rem 1.1rem;
+  border: 1px solid $rule;
+  border-radius: 10px;
+  background: lighten($paper, 3%);
+}
+details.spec.method[open] { padding-bottom: 0.3rem; }
+details.spec .eq { margin: 0.2rem 0 0.9rem; padding-left: 1.4rem; color: $ink; }
+// On a phone the numbers do not fit: the table scrolls sideways instead of spilling past the block
+@media (max-width: 767.98px) {
+  details.spec table { display: block; overflow-x: auto; width: auto; max-width: 100%; }
+  details.spec table td, details.spec table th { white-space: nowrap; }
+  details.spec table td:nth-child(2) { white-space: normal; min-width: 11rem; }
+}
