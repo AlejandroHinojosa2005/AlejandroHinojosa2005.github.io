@@ -59,10 +59,20 @@
       return '<rect x="' + (x - 3.5) + '" y="' + (y - 1) + '" width="7" height="6" fill="#33312E" fill-opacity=".75"/>' +
              '<g class="twinkle" fill="' + col + '" style="animation-delay:' + delay + 's">' + s + "</g>";
     }
-    function draw() {
+    // The strands hang just below the menu bar, at the top of the page, and scroll away with it.
+    // The menu bar is fixed at the top of the screen, so its height (not where it is on screen) gives the place.
+    function place() {
       var hdr = document.getElementById("quarto-header");
-      box.style.top = (hdr ? hdr.getBoundingClientRect().bottom + window.scrollY : 56) + "px";
+      box.style.top = (hdr ? hdr.offsetHeight : 56) + "px";
+    }
+    // Redraw only when the width changes. On phones the address bar shows and hides while you scroll, which
+    // changes the height and fires "resize"; redrawing then moved the lights and restarted their twinkle.
+    var lastW = -1;
+    function draw() {
+      place();
       var W = box.clientWidth, H = 136, out = "", strands, per, phone = W < 640, count = 0;
+      if (W === lastW) return;
+      lastW = W;
       if (phone) {
         // Phones: two strands hung from opposite sides of the screen, crossing in the middle
         strands = [[[-6, 6, W / 2, 145, W + 6, 40]], [[W + 6, 6, W / 2, 145, -6, 40]]];
@@ -95,6 +105,7 @@
       box.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' + out + "</svg>";
     }
     draw();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
     var tm; window.addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(draw, 150); });
   }
 })();
