@@ -1,0 +1,36 @@
+---
+title: "Scoring and data"
+description: "How every result in the research section is scored, and where the data come from."
+---
+
+::: {.jump role="navigation" aria-label="On this page"}
+[← All research](../research.qmd){.up} [How results are scored](#how-results-are-scored) [Data](#data)
+:::
+
+## How results are scored
+
+**Samples.** Each person made 100 choices among four decks. Most data come from the open "many labs" pool ([Steingroever et al., 2015](https://doi.org/10.5334/jopd.ak)). The *Horstmann* sample is one study in it (*N* = 162; [Horstmann et al., 2012](https://doi.org/10.3389/fnins.2012.00061)). The *replication* sample is the pool's eight other studies with at least 100 trials (*N* = 440; the first 100 trials of the two 150-trial studies). Two of its records turned out to be the same people entered twice, so analyses set after that was found use *N* = 438 ([check](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt)). Paper 1's held-out sample (*N* = 70) is one study of the replication sample ([Steingroever et al., 2018](https://doi.org/10.3758/s13423-017-1331-7)). Outside the pool: [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849), *N* = 125.
+
+**Held-out score.** Each person's trials are split into ten folds by trial number: fold *f* holds trials *f*, *f* + 10, …, *f* + 90. A model's parameters are fit to nine folds and the tenth fold's choices are scored, so no choice is scored by parameters fit to it. The model still runs through every trial in order, so its prediction for a held-out choice uses the person's real earlier choices and outcomes. Trial 1 is not scored. A choice's score is the natural log of the probability the model gave the deck chosen.
+
+**Forward score.** Each choice is predicted from the earlier choices only. The models are refit after every choice, with a group prior from the other sample; Centaur reads the earlier choices as text; the forward networks are trained on the other sample and not fit to the person. Forward scores are compared only with forward scores.
+
+**Comparisons.** For each person *i*, *d*~*i*~ = their summed score under A minus their summed score under B, in nats. Then *z* = Σ*d* / (sd(*d*) × √*N*), and a positive *z* favors A. Results give Σ*d*, its standard error sd(*d*) × √*N* where shown, *z*, and how many people had *d* > 0. A registered prediction is one-sided and is met when *z* > 1.645. Registered tests were not corrected for their number, as registered; where it matters, the details say what a correction would change.
+
+**Probability of the choice made.** exp(mean score): the geometric mean of the probability given to the decks people chose. Guessing gives .25.
+
+**The mix (stacking).** One weight per model, each at least 0 and all summing to 1, chosen to maximize the summed held-out score of the weighted average of the models' probabilities ([Yao et al., 2018](https://doi.org/10.1214/17-BA1091); `loo::stacking_weights`). The weights that score a fold are fit to the other nine folds.
+
+**Personal weights.** Person *i*'s weights = λ × their own weights + (1 − λ) × the shared weights, with λ chosen by cross-validation from 0, 0.1, …, 1. In the registered replication λ was .7 in every fold, so each person's own weights moved 30% of the way toward the shared ones. This is shrinkage: a little bias for much less noise.
+
+**Group prior.** Empirical Bayes ([code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/54_pooled_cv.R)). Each parameter, mapped to an unbounded scale, gets a normal prior. The prior's mean and spread and every person's fit are updated in turn until they settle, from training trials only. People whose choices pin a parameter down keep about their own value; the others are shrunk toward the group.
+
+**Labels.** *Preregistered*: the predictions, the tests and the code were fixed, on OSF or in a dated commit, before the data they test were scored. *Exploratory*: found by looking at the data; a pattern to test, not a finding.
+
+## Data
+
+All data are open. Most come from the "many labs" Iowa Gambling Task pool ([Steingroever et al., 2015](https://doi.org/10.5334/jopd.ak); [data](https://osf.io/8t7rm)), which combines ten studies: [Fridberg et al. (2010)](https://doi.org/10.1016/j.jmp.2009.10.002), not used because its sessions have 95 trials; [Horstmann et al. (2012)](https://doi.org/10.3389/fnins.2012.00061); [Kjome et al. (2010)](https://doi.org/10.1016/j.psychres.2009.11.024); [Maia & McClelland (2004)](https://doi.org/10.1073/pnas.0406666101); [Premkumar et al. (2008)](https://doi.org/10.1016/j.neuropsychologia.2008.01.022); [Steingroever et al. (2018)](https://doi.org/10.3758/s13423-017-1331-7); Steingroever, Wetzels and Wagenmakers (2011, unpublished, first released in the pool); [Wetzels et al. (2010)](https://doi.org/10.1016/j.jmp.2008.12.001); [Wood et al. (2005)](https://doi.org/10.1037/0882-7974.20.2.220); and [Worthy et al. (2013)](https://doi.org/10.3389/fpsyg.2013.00640). Outside the pool: [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849). Code and every result file: [GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling).
+
+::: {.pn role="navigation" aria-label="More research"}
+[← What comes next](next.qmd){.prev} 
+:::

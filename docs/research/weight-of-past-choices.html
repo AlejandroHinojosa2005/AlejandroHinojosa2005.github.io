@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Paper 3. What tiny neural networks know about people’s choices that the models miss.">
+
+<title>The Weight of Past Choices – Alejandro Hinojosa</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4dcde7aeaa0fcc7cc32482bec75adff5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8f6e81db1599d3d89001d09ac3c7d4ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon-olive.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-olive-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../igt.js" defer=""></script>
+<script src="../predict.js" defer=""></script>
+<script src="../habit.js" defer=""></script>
+<script src="../research.js" defer=""></script>
+
+
+<link rel="stylesheet" href="../fonts.css">
+<meta property="og:title" content="The Weight of Past Choices – Alejandro Hinojosa">
+<meta property="og:description" content="Paper 3. What tiny neural networks know about people’s choices that the models miss.">
+<meta property="og:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta property="og:site_name" content="Alejandro Hinojosa">
+<meta property="og:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+<meta name="twitter:title" content="The Weight of Past Choices – Alejandro Hinojosa">
+<meta name="twitter:description" content="Paper 3. What tiny neural networks know about people’s choices that the models miss.">
+<meta name="twitter:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+</head>
+
+<body class="nav-fixed page-research fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alejandro Hinojosa</span>
+    </a>
+  </div>
+          <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../writing.html"> 
+<span class="menu-text">writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../recommendations.html"> 
+<span class="menu-text">recommendations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">about</span></a>
+  </li>  
+</ul>
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Weight of Past Choices</h1>
+</div>
+
+<div>
+  <div class="description">
+    Paper 3. What tiny neural networks know about people’s choices that the models miss.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="status">
+<p><a href="#details">four preregistrations</a> · results in · paper being written</p>
+</div>
+<div class="finding">
+<p>Tiny neural networks showed where the models fail. Only part of what they found could be written back into a model: <strong>habit</strong>, a pull toward the decks a person has picked most, whatever those decks paid.</p>
+</div>
+<div class="jump" role="navigation" aria-label="On this page">
+<p><a href="../research.html" class="up">← All research</a> <a href="#what-the-networks-found">The networks</a> <a href="#from-network-to-habit">Habit</a> <a href="#where-habit-held-up">Does it hold?</a> <a href="#what-is-still-missing">Still missing</a> <a href="#details">Details</a></p>
+</div>
+<div class="read">
+<p>A registered prediction is met when <em>z</em> is above 1.645. <a href="../research/methods.html">How results are scored →</a></p>
+</div>
+<section id="what-the-networks-found" class="level2">
+<h2 data-anchor-id="what-the-networks-found">What the networks found</h2>
+<p>The models in papers 1 and 2 all have a learning rule built in. <strong>Tiny recurrent neural networks</strong> have only a few units and no rule, so they can pick up patterns nobody thought to write down (<a href="https://doi.org/10.1038/s41586-025-09142-4">Ji-An, Benna &amp; Mattar, 2025</a>). One larger network learns from everyone, and then a tiny one for each person learns to copy it on that person’s choices. I fixed the predictions, the tests and the code before any network saw a real choice (<a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistration</a>; <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/tree/68671da248e0ae4a7118f4064eef60c575804a4a">code</a>), and checked them on simulated players first. There were two samples: 162 people from one study and 438 from eight others.</p>
+<p><strong>The networks know something the models do not.</strong> On their own, they did not beat <a href="../research/psychohistory-for-one.html#one-model-from-two-nova">NOVA</a>, my best single model, in both samples, and they did not beat the mix of nine models. But adding them to the mix improved it in both samples (<em>z</em> = 10.1 and 18.4), and again in a third, from another lab (<em>z</em> = 10.4). In all, three of the five registered predictions were met.</p>
+<p><strong>Their edge is where people stay after losing.</strong> When people stayed with a deck, the networks’ edge over NOVA was larger after a loss than after a gain (<em>z</em> = 8.2), as I had predicted. Part of what the networks learned also carried over to people they never saw, though some of that was the payoff schedule and not the people.</p>
+<p><strong>Shape mattered more than size.</strong> The best tiny networks were built like the models: one small learned rule, shared by all four decks. With 12 numbers carried from trial to trial, that kind beat NOVA in the 438 (<em>z</em> = 3.0), though not in the 162. Plain networks of every size, from 1 to 20 units, lost to NOVA in both.</p>
+<p><strong>Most of the mix is not needed.</strong> Four members, NOVA, the networks and two others, did as well as all ten in the 162, and slightly worse in the 438 (<em>z</em> = −3.5). This and the point about shape were found by looking, not registered.</p>
+</section>
+<section id="from-network-to-habit" class="level2">
+<h2 data-anchor-id="from-network-to-habit">From network to habit</h2>
+<p>Where the networks beat NOVA pointed to two candidates, each one parameter more. <strong>Habit</strong> is a pull toward each deck that grows every time the deck is chosen and never fades. A <strong>loss chaser</strong> is a pull to stay on a deck after a loss. I built both on the 438 and chose between them by a rule fixed before fitting. Habit helped (<em>z</em> = 3.2) and the loss chaser did not (<em>z</em> = −0.1). With one parameter, habit recovered 46% of what the tiny networks had gained over NOVA on the same choices.</p>
+<figure class="hb figure" aria-label="How a tiny network pointed to habit, in four steps: look, find, name, test.">
+  <div class="igt-head">How a network pointed to <span class="m">habit</span> <span class="live">live</span></div>
+  <div class="hb-tabs" role="tablist">
+    <button type="button" class="hb-tab" role="tab" data-step="1">1 · Look</button>
+    <button type="button" class="hb-tab" role="tab" data-step="2">2 · Find</button>
+    <button type="button" class="hb-tab" role="tab" data-step="3">3 · Name</button>
+    <button type="button" class="hb-tab" role="tab" data-step="4">4 · Test</button>
+  </div>
+
+  <div class="hb-panel" data-step="1">
+    <p>Before each card, a model gives each of the four decks a chance. Here those chances are drawn as a landscape: the likelier a deck, the deeper its well. The dotted line is a plain guess, 25% for each deck. The ball drops into the deck this person really picked. The ring shows how deep the tiny network would have made that deck's well. When the ring sits below the ball, the network saw the pick coming better than NOVA did.</p>
+  </div>
+  <div class="hb-panel" data-step="2" hidden="">
+    <p>One player shows little. Across all 438 people in the larger sample, the network's wins pile up in one place: decks a person has already picked many times. Once a deck has been picked about 20 times, the network expects people to keep coming back to it more than NOVA does. In NOVA, a deck's pull fades after losses and while the deck is left alone. People seem to keep a pull that builds with each pick. That is the well the network had and NOVA lacked. The network's edge is not everywhere: on decks picked 5 to 9 times, it does worse than NOVA.</p>
+  </div>
+  <div class="hb-panel" data-step="3" hidden="">
+    <p>To give NOVA that well, I added one number per deck: how many times it has been picked so far. <b>Habit</b> adds that count, times one weight, to the deck's pull, and it never fades, so a deck picked again and again sinks deeper and deeper. Above, the solid line is NOVA + habit and the dashed line is plain NOVA: watch the deck this person keeps picking. Below, habit's bars rise where the network's do, most on decks picked 30 times or more. It misses part of the network's edge at 20 to 29 picks and costs a little at 5 to 19. In all, this one number recovered about half (46%) of what the networks had gained over NOVA.</p>
+  </div>
+
+  <div class="hb-landbox">
+    <div class="hb-landkey wp-key"></div>
+    <div class="hb-land"></div>
+    <div class="hb-read" aria-live="off">Loading…</div>
+    <div class="hb-strip" aria-label="One square per pick"></div>
+    <p class="hb-striplabel wp-sub"></p>
+    <div class="hb-controls wp-controls">
+      <button type="button" class="hb-play">Play</button>
+      <button type="button" class="hb-other">Another player</button>
+      <label class="hb-scrub">trial <input type="range" class="hb-slider" min="2" max="100" value="2" aria-label="Trial"></label>
+    </div>
+  </div>
+  <div class="hb-chartbox" hidden="">
+    <div class="wp-key"><span><i class="k-net"></i>network</span><span class="hb-habitkey"><i class="k-habit"></i>NOVA + habit</span></div>
+    <div class="hb-chart"></div>
+    <p class="wp-sub">Each bar: how much likelier the picks people actually made were than under NOVA (average per pick, 438 people). Point at a bar for its number of picks.</p>
+  </div>
+
+  <div class="hb-panel" data-step="4" hidden="">
+    <p>A pattern found by looking at data has to be tested on data it was not found in. So I wrote the predictions down and registered them before fitting habit to anyone new.</p>
+    <ul class="hb-cards">
+      <li><span class="v met">met</span><b>162 new people, same task.</b> NOVA + habit beat NOVA (<i>z</i> = 1.69, better for 85 of 162), a close call. In these people the network itself did not beat NOVA (<i>z</i> = −3.68), yet the idea it pointed to still carried over. <a href="https://doi.org/10.17605/OSF.IO/HKAR9">registration</a></li>
+      <li><span class="v met">met</span><b>125 people, a different version of the task.</b> Healthy controls and people in long-term abstinence from amphetamine or heroin (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>). NOVA + habit beat NOVA (<i>z</i> = 1.87, better for 65 of 125). <a href="https://doi.org/10.17605/OSF.IO/KVMXS">registration</a></li>
+      <li><span class="v not">not met</span><b>Inside the mix of models.</b> Added to the stacked mix, habit gained nothing in the 162 (<i>z</i> = 0.16).</li>
+      <li><span class="v part">partly failed</span><b>Can the fits find habit?</b> On simulated players, the fits understated habit by about a quarter and could not pin down each person's weight. So habit is described for the group, not person by person.</li>
+    </ul>
+  </div>
+
+  <div class="hb-nav wp-controls"><button type="button" class="hb-next">Next step</button></div>
+
+  <figcaption class="fig-note">The network is the tiny per-person network from the <a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistered study</a>. Every chance shown is held out: each pick is predicted by a fit, or a network, that did not see it. A well's depth is the logarithm of 4 × the deck's chance, so 25% sits on the flat line. The 24 players in the replay were drawn at random from the 438. The chart was made after habit was found, so it describes and does not test; the rise with the number of picks largely holds when only the middle or only the last third of the session is counted. Code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/main/rnn/habit_widget.py">rnn/habit_widget.py</a>.</figcaption>
+</figure>
+</section>
+<section id="where-habit-held-up" class="level2">
+<h2 data-anchor-id="where-habit-held-up">Where habit held up</h2>
+<p>I registered each test before fitting habit to anyone new.</p>
+<ul>
+<li><strong>162 people, the same task.</strong> NOVA + habit beat NOVA, a close call (<em>z</em> = 1.7).</li>
+<li><strong>125 people from another lab, on a version whose losses grow</strong> (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>): 47 healthy controls and 78 people in long-term abstinence from amphetamine or heroin. NOVA + habit beat NOVA again, narrowly (<em>z</em> = 1.9).</li>
+<li><strong>Inside the mix of models.</strong> Habit added nothing (<em>z</em> = 0.2).</li>
+<li><strong>On simulated players.</strong> The fits understate habit and cannot pin down its weight person by person, so I describe habit only for the group.</li>
+</ul>
+<p>Habit helped most when each choice was predicted only from the ones before it. There, NOVA + habit beat NOVA for 121 of 162 people (<em>z</em> = 8.1) and 298 of 438 (<em>z</em> = 9.5).</p>
+<p><strong>A lead, not a finding.</strong> In the sample of 125, habit’s gain came from the two groups of former users, not from the controls. That fits the idea that addiction moves control from goals to habits (<a href="https://doi.org/10.1038/nn1579">Everitt &amp; Robbins, 2005</a>). But I did not predict it, and I have not tested whether the groups really differ.</p>
+</section>
+<section id="what-is-still-missing" class="level2">
+<h2 data-anchor-id="what-is-still-missing">What is still missing</h2>
+<p><strong>Losses lose their grip.</strong> As a session goes on, people stay with a deck after a loss more and more often. The models move much less, and habit hardly helps. It holds within the same people (<em>z</em> = 5.9 in the 438, weaker in the 162), so with practice, choices seem to follow past choices more than outcomes.</p>
+<figure class="grip figure" aria-label="Share of choices on which people stayed with a deck after a loss, by third of the session, against two models.">
+<div class="igt-head">Losses lose their <span class="m">grip</span></div>
+<div class="wp-key"><span><i class="k-line"></i>people</span><span><i class="k-hab"></i>NOVA + habit</span><span><i class="k-ghost"></i>NOVA</span></div>
+<div class="gr-row"><div><div class="gr-name">438 people</div><svg viewbox="0 0 300 220" role="img" aria-label="438 people: share who stayed with a deck after a loss. people 22.9%, 27.2%, 31.7%; NOVA + habit 24.5%, 24.0%, 25.9%; NOVA 25.5%, 24.6%, 25.9% (early, middle, late)."><line class="g" x1="38" x2="290" y1="190.0" y2="190.0"></line><text x="32" y="194.0" text-anchor="end">15%</text><line class="g" x1="38" x2="290" y1="146.0" y2="146.0"></line><text x="32" y="150.0" text-anchor="end">20%</text><line class="g" x1="38" x2="290" y1="102.0" y2="102.0"></line><text x="32" y="106.0" text-anchor="end">25%</text><line class="g" x1="38" x2="290" y1="58.0" y2="58.0"></line><text x="32" y="62.0" text-anchor="end">30%</text><line class="g" x1="38" x2="290" y1="14.0" y2="14.0"></line><text x="32" y="18.0" text-anchor="end">35%</text><text x="62.0" y="212" text-anchor="middle">early</text><text x="164.0" y="212" text-anchor="middle">middle</text><text x="266.0" y="212" text-anchor="middle">late</text><polyline class="nova" points="62.0,97.2 164.0,105.3 266.0,93.7"></polyline><g class="pt nova"><title>NOVA, early: 25.5%</title><circle class="hit" cx="62.0" cy="97.2" r="11"></circle><circle cx="62.0" cy="97.2" r="4"></circle></g><g class="pt nova"><title>NOVA, middle: 24.6%</title><circle class="hit" cx="164.0" cy="105.3" r="11"></circle><circle cx="164.0" cy="105.3" r="4"></circle></g><g class="pt nova"><title>NOVA, late: 25.9%</title><circle class="hit" cx="266.0" cy="93.7" r="11"></circle><circle cx="266.0" cy="93.7" r="4"></circle></g><polyline class="habit" points="62.0,106.5 164.0,110.7 266.0,94.2"></polyline><g class="pt habit"><title>NOVA + habit, early: 24.5%</title><circle class="hit" cx="62.0" cy="106.5" r="11"></circle><circle cx="62.0" cy="106.5" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, middle: 24.0%</title><circle class="hit" cx="164.0" cy="110.7" r="11"></circle><circle cx="164.0" cy="110.7" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, late: 25.9%</title><circle class="hit" cx="266.0" cy="94.2" r="11"></circle><circle cx="266.0" cy="94.2" r="4"></circle></g><polyline class="people" points="62.0,120.5 164.0,82.3 266.0,43.2"></polyline><g class="pt people"><title>people, early: 22.9%</title><circle class="hit" cx="62.0" cy="120.5" r="11"></circle><circle cx="62.0" cy="120.5" r="4"></circle></g><g class="pt people"><title>people, middle: 27.2%</title><circle class="hit" cx="164.0" cy="82.3" r="11"></circle><circle cx="164.0" cy="82.3" r="4"></circle></g><g class="pt people"><title>people, late: 31.7%</title><circle class="hit" cx="266.0" cy="43.2" r="11"></circle><circle cx="266.0" cy="43.2" r="4"></circle></g><text class="v" x="62.0" y="139.5" text-anchor="middle">22.9%</text><text class="v" x="266.0" y="32.2" text-anchor="middle">31.7%</text></svg></div><div><div class="gr-name">162 people</div><svg viewbox="0 0 300 220" role="img" aria-label="162 people: share who stayed with a deck after a loss. people 18.9%, 23.0%, 25.4%; NOVA + habit 20.5%, 21.4%, 23.0%; NOVA 21.1%, 22.2%, 22.9% (early, middle, late)."><line class="g" x1="38" x2="290" y1="190.0" y2="190.0"></line><text x="32" y="194.0" text-anchor="end">15%</text><line class="g" x1="38" x2="290" y1="146.0" y2="146.0"></line><text x="32" y="150.0" text-anchor="end">20%</text><line class="g" x1="38" x2="290" y1="102.0" y2="102.0"></line><text x="32" y="106.0" text-anchor="end">25%</text><line class="g" x1="38" x2="290" y1="58.0" y2="58.0"></line><text x="32" y="62.0" text-anchor="end">30%</text><line class="g" x1="38" x2="290" y1="14.0" y2="14.0"></line><text x="32" y="18.0" text-anchor="end">35%</text><text x="62.0" y="212" text-anchor="middle">early</text><text x="164.0" y="212" text-anchor="middle">middle</text><text x="266.0" y="212" text-anchor="middle">late</text><polyline class="nova" points="62.0,136.4 164.0,126.8 266.0,120.1"></polyline><g class="pt nova"><title>NOVA, early: 21.1%</title><circle class="hit" cx="62.0" cy="136.4" r="11"></circle><circle cx="62.0" cy="136.4" r="4"></circle></g><g class="pt nova"><title>NOVA, middle: 22.2%</title><circle class="hit" cx="164.0" cy="126.8" r="11"></circle><circle cx="164.0" cy="126.8" r="4"></circle></g><g class="pt nova"><title>NOVA, late: 22.9%</title><circle class="hit" cx="266.0" cy="120.1" r="11"></circle><circle cx="266.0" cy="120.1" r="4"></circle></g><polyline class="habit" points="62.0,141.9 164.0,134.0 266.0,119.7"></polyline><g class="pt habit"><title>NOVA + habit, early: 20.5%</title><circle class="hit" cx="62.0" cy="141.9" r="11"></circle><circle cx="62.0" cy="141.9" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, middle: 21.4%</title><circle class="hit" cx="164.0" cy="134.0" r="11"></circle><circle cx="164.0" cy="134.0" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, late: 23.0%</title><circle class="hit" cx="266.0" cy="119.7" r="11"></circle><circle cx="266.0" cy="119.7" r="4"></circle></g><polyline class="people" points="62.0,155.5 164.0,119.8 266.0,98.7"></polyline><g class="pt people"><title>people, early: 18.9%</title><circle class="hit" cx="62.0" cy="155.5" r="11"></circle><circle cx="62.0" cy="155.5" r="4"></circle></g><g class="pt people"><title>people, middle: 23.0%</title><circle class="hit" cx="164.0" cy="119.8" r="11"></circle><circle cx="164.0" cy="119.8" r="4"></circle></g><g class="pt people"><title>people, late: 25.4%</title><circle class="hit" cx="266.0" cy="98.7" r="11"></circle><circle cx="266.0" cy="98.7" r="4"></circle></g><text class="v" x="62.0" y="174.5" text-anchor="middle">18.9%</text><text class="v" x="266.0" y="87.7" text-anchor="middle">25.4%</text></svg></div></div>
+<figcaption class="fig-note">How often people stayed with a deck right after losing on it, early (trials 2 to 34), middle (35 to 67) and late (68 to 100) in the session, and how often each model expected it. Both models were scored on choices they were not fit to. This was found by looking at the data, so it describes and does not test. Sources: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_replication438.txt">438 people</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_horstmann.txt">162 people</a>.</figcaption>
+</figure>
+<p><strong>People avoid a deck they just left after a loss.</strong> I registered two replacements for NOVA’s pull away from the last deck, a choice kernel and <strong>Ping Pong</strong> (<a href="https://doi.org/10.17605/OSF.IO/ETR4G">addendum</a>). Neither helped (<em>z</em> = −0.2 and −3.8). The loss seems to linger in the deck’s value, not in a memory of the choice.</p>
+<p><strong>People keep learning after the models stop.</strong> Late in the session they are still moving toward deck C, while every model levels off.</p>
+<p><strong>Centaur is still far ahead.</strong> Habit closed only 6–8% of NOVA’s gap to <a href="../research/psychohistory-for-one.html#against-centaur">the large language model</a>. These gaps are the starting point for <a href="../research/next.html">what comes next</a>.</p>
+</section>
+<section id="details" class="level2">
+<h2 data-anchor-id="details">Details</h2>
+<details class="spec">
+<summary>Details: the networks</summary>
+<p><strong>Design</strong> (<a href="https://doi.org/10.1038/s41586-025-09142-4">Ji-An et al., 2025</a>). All networks are gated recurrent units (GRUs). On each trial a network reads the deck chosen on the trial before (four indicators) and that trial’s win/100 and loss/100, and gives each deck a score; the probabilities are a softmax of the scores. The teacher is a plain 50-unit GRU trained on everyone. A version with an 8-number code for each person lost in every round, so the teacher knew nothing about a person but their history. Student types: plain GRUs with 1, 2, 3, 4, 8, 12 or 20 units; a diagonal type with 4; and deck-wise types with 1, 2 or 3 units per deck, in which each deck has its own state and all decks share one update rule.</p>
+<p><strong>Training.</strong> Ten rounds. In round <em>f</em>, fold <em>f</em> is scored, fold <em>f</em> + 1 stops training, and the other eight folds, about 80 choices per person, train. Each student learns the teacher’s probabilities on the person’s training trials (soft cross-entropy), and the type with the best validation score is that round’s student. Adam (learning rate .005), all sequences in one batch, loss = cross-entropy + 10<sup>−5</sup> × the summed absolute recurrent weights, stop after 200 epochs without improvement, three starts, seeds fixed in advance.</p>
+<p><strong>Check on simulated players, before registration</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/check_results.txt">results</a>). On players simulated from PVL-Delta and from NOVA, the students closed 83.1% and 80.0% of the gap between guessing and the true model, and the best size was four variables, one per deck. On players who chose at random, they did 25.6 nats worse than guessing (<em>z</em> = −3.3), so nothing leaks from scored choices into training.</p>
+<p><strong>Registered tests</strong> (<a href="https://doi.org/10.17605/OSF.IO/H3DSB">H3DSB</a>). N1, N2, N3 and N5 had to be met in both samples.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 30%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Prediction</th>
+<th style="text-align: left;">162</th>
+<th style="text-align: left;">438</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">N1</td>
+<td style="text-align: left;">Students − NOVA&nbsp;(group prior)</td>
+<td style="text-align: left;">−327.8, <em>z</em>&nbsp;−3.7, 67</td>
+<td style="text-align: left;">+277.6, <em>z</em>&nbsp;1.9, 227</td>
+<td style="text-align: left;">not&nbsp;met</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N2</td>
+<td style="text-align: left;">Students − mix of nine</td>
+<td style="text-align: left;">−697.2, <em>z</em>&nbsp;−8.1, 41</td>
+<td style="text-align: left;">−798.0, <em>z</em>&nbsp;−5.2, 181</td>
+<td style="text-align: left;">not&nbsp;met</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">N3</td>
+<td style="text-align: left;">Mix of ten&nbsp;(nine + students) − mix of nine</td>
+<td style="text-align: left;">+281.4, <em>z</em>&nbsp;10.1, 125</td>
+<td style="text-align: left;">+1,158.5, <em>z</em>&nbsp;18.4, 350</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">N4</td>
+<td style="text-align: left;">Loss-stay index, both samples&nbsp;(482 people)</td>
+<td style="text-align: left;">+176.4&nbsp;(21.6), <em>z</em>&nbsp;8.2, 281</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">N5</td>
+<td style="text-align: left;">Forward network − NOVA, forward</td>
+<td style="text-align: left;">+479.2, <em>z</em>&nbsp;4.3, 99</td>
+<td style="text-align: left;">+323.1, <em>z</em>&nbsp;1.8, 246</td>
+<td style="text-align: left;">met</td>
+</tr>
+</tbody>
+</table>
+<p><strong>N4’s index.</strong> For each person: the students’ mean gain over NOVA per choice on choices that stayed on the deck after a net loss, minus the same after a net gain. A positive index means the networks’ edge is larger after losses. The 118 people with no stay of one kind were left out.</p>
+<p><strong>More from the same run.</strong> The students took .31 (162) and .47 (438) of the mix of ten’s shared weight. In N5, the network trained on the 162, who all played payoff scheme 2, beat NOVA in the 438 only for the people who played scheme 2 (+332.8, <em>z</em> 3.2; scheme 1 −41.8, <em>z</em> −0.6; scheme 3 +32.1, <em>z</em> 0.3).</p>
+<p><strong>Shape and size (exploratory).</strong> Each network type held fixed across rounds, against NOVA (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/network_size.txt">results</a>). Plain networks with 1 to 20 units lost in both samples. Three units per deck, 12 numbers in all: +440.2 (SE 147.0), <em>z</em> = 3.00 in the 438; −312.5 (SE 89.3), <em>z</em> = −3.50 in the 162. A plain network with 12 units: −787.5 (SE 158.8), <em>z</em> = −4.96; −668.0 (SE 100.9), <em>z</em> = −6.62.</p>
+<p><strong>A smaller mix (exploratory).</strong> Members were dropped one at a time, smallest shared weight first, in an order set on the 438. The four left were NOVA, the networks, VSE-split and ORL-split + α. Four − ten: +0.5 (SE 11.7), <em>z</em> = 0.04 in the 162; −70.2 (SE 20.1), <em>z</em> = −3.49 in the 438; −5.5 (SE 9.2), <em>z</em> = −0.60 in Ahn et al.&nbsp;(<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/lean_stack_horstmann.txt">162</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/lean_stack_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/outside/ahn2014_results.txt">Ahn et al.</a>).</p>
+<p><strong>Against Centaur.</strong> Predicting each choice from the ones before it, on the people Centaur never saw, the forward networks fell short of it by 165.9 (SE 28.5), <em>z</em> = −5.82, in the 17 and by 933.7 (SE 89.3), <em>z</em> = −10.46, in the 87 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/network_size.txt">results</a>).</p>
+<p><strong>Sources.</strong> <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/real_results.txt">registered tests</a> · code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/rnn/igt_rnn.py">networks</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/64_rnn_score.R">scoring</a></p>
+</details>
+<details class="spec">
+<summary>Details: habit and what is left</summary>
+<p><strong>Habit.</strong> NOVA + habit adds β<sub>H</sub> × <em>n</em><sub>j</sub>(<em>t</em>) / 100 to deck <em>j</em>’s value, where <em>n</em><sub>j</sub>(<em>t</em>) is how many times deck <em>j</em> has been chosen before trial <em>t</em>. It never decays. The <strong>loss chaser</strong> instead adds a pull to stay on a deck after a net loss on it. Each adds one parameter.</p>
+<p><strong>Build, 438 people, by a rule fixed before fitting</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_replication438.txt">results</a>). NOVA + habit − NOVA: +126.8 (SE 39.9), <em>z</em> = 3.2, better for 223 of 438. Loss chaser − NOVA: −2.3 (SE 31.3), <em>z</em> = −0.1. Habit’s +126.8 is 46% of the students’ +277.6 over the same NOVA fits. Per choice it is small: the probability of the choice made rose from .3829 to .3841.</p>
+<p><strong>Registered tests.</strong> <a href="https://doi.org/10.17605/OSF.IO/HKAR9">HKAR9</a> tested habit on the 162 and on simulated players; <a href="https://doi.org/10.17605/OSF.IO/KVMXS">KVMXS</a> on <a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al.&nbsp;(2014)</a>, 125 people on a version whose losses grow over the session; <a href="https://doi.org/10.17605/OSF.IO/ETR4G">ETR4G</a> chose between two replacements for NOVA’s perseverance, on the 438.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 5%">
+<col style="width: 47%">
+<col style="width: 34%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Test</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">T1</td>
+<td style="text-align: left;">NOVA + habit − NOVA, the 162</td>
+<td style="text-align: left;">+41.5&nbsp;(24.6), <em>z</em>&nbsp;1.69, 85 of 162</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T1b</td>
+<td style="text-align: left;">Mix of nine with NOVA + habit − with NOVA, the 162</td>
+<td style="text-align: left;">+1.1&nbsp;(7.3), <em>z</em>&nbsp;0.16, 79 of 162</td>
+<td style="text-align: left;">not&nbsp;met</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R1</td>
+<td style="text-align: left;">Habit found in players simulated with habit</td>
+<td style="text-align: left;"><em>z</em>&nbsp;0.92</td>
+<td style="text-align: left;">failed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">R2</td>
+<td style="text-align: left;">β<sub>H</sub> recovered: Spearman ≥ .5, group mean within 25%</td>
+<td style="text-align: left;">.56; 1.03 against 1.38</td>
+<td style="text-align: left;">failed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R3</td>
+<td style="text-align: left;">No habit found in players simulated without it</td>
+<td style="text-align: left;"><em>z</em>&nbsp;−2.21</td>
+<td style="text-align: left;">passed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">T2</td>
+<td style="text-align: left;">NOVA + habit − NOVA, Ahn et al.</td>
+<td style="text-align: left;">+38.4&nbsp;(20.5), <em>z</em>&nbsp;1.87, 65 of 125</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">S1</td>
+<td style="text-align: left;">Mix of ten − mix of nine, Ahn et al.</td>
+<td style="text-align: left;">+340.1&nbsp;(32.8), <em>z</em>&nbsp;10.36, 109 of 125</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">S2</td>
+<td style="text-align: left;">NOVA and the students − mix of nine, Ahn et al.</td>
+<td style="text-align: left;">+255.8&nbsp;(46.0), <em>z</em>&nbsp;5.57, 90 of 125</td>
+<td style="text-align: left;">met</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Choice kernel − NOVA + habit, the 438</td>
+<td style="text-align: left;">−11.8&nbsp;(64.0), <em>z</em>&nbsp;−0.18</td>
+<td style="text-align: left;">no&nbsp;help</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Ping Pong − NOVA + habit, the 438</td>
+<td style="text-align: left;">−518.5&nbsp;(136.4), <em>z</em>&nbsp;−3.80</td>
+<td style="text-align: left;">no&nbsp;help</td>
+</tr>
+</tbody>
+</table>
+<p>Because R1 and R2 failed, β<sub>H</sub> is not read person by person; habit is described for the group. In Ahn et al., by group and not registered: controls −1.3 (<em>z</em> = −0.1), amphetamine +21.5 (<em>z</em> = 1.8), heroin +18.1 (<em>z</em> = 1.7); the difference between groups has not been tested. Both Ping Pong candidates have a choice trace with its own rate and weight: after each choice every deck’s trace fades and the chosen deck’s grows (<a href="https://doi.org/10.7554/eLife.49547">Wilson &amp; Collins, 2019</a>). In Ping Pong, the trace of the deck just left changes sign. Neither helped, so by the registered rule NOVA + habit stays, and its test on Ahn et al.&nbsp;was not run.</p>
+<p><strong>Forward</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_horstmann_prior-replication438_habit.rds">162</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_replication438_habit.rds">438</a>). NOVA + habit − NOVA: +131.9 (SE 16.4), <em>z</em> = 8.05, better for 121 of 162; +296.4 (SE 31.2), <em>z</em> = 9.51, better for 298 of 438. Against the mix of eight: −0.1 (<em>z</em> = 0.0) in the 162, −356.3 (<em>z</em> = −4.8) in the 438. On the 104 people Centaur never saw, habit closed 18.6 of NOVA’s 241.2 nats behind Centaur in the 17 (7.7%) and 53.9 of 962.2 in the 87 (5.6%) (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_horstmann_prior-replication438_habit_centaur.txt">17</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_replication_habit_centaur.txt">87</a>).</p>
+<p><strong>What is left (exploratory).</strong> Stayed after a loss, early, middle and late in the session, in the 438: people 22.9%, 27.2%, 31.7%; NOVA 25.5%, 24.6%, 25.9%; NOVA + habit 24.5%, 24.0%, 25.9%. In the 162: people 18.9%, 23.0%, 25.4%; NOVA 21.1%, 22.2%, 22.9%; NOVA + habit 20.5%, 21.4%, 23.0% (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_horstmann.txt">162</a>). Within each person, NOVA’s miss on staying after a loss (stayed − predicted) rose from the first third of the session to the last: +0.090 (SE 0.015), <em>z</em> = 5.9, in 387 people of the 438; +0.043, <em>z</em> = 1.7, in 127 of the 162; with habit, +0.080, <em>z</em> = 5.2 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_horstmann.txt">162</a>). Share of choices on deck C in trials 81–100, in the 438: observed .305; ORL + α .264, NOVA .248, NOVA + habit .239 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/block_rates.txt">blocks of 20 trials</a>). Both samples have now been looked at for these patterns, so neither can test them.</p>
+<p><strong>Sources.</strong> results: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_horstmann.txt">T1</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_stack_horstmann.txt">T1b</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/recovery_checks.txt">R1–R3</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/outside/ahn2014_results.txt">T2, S1, S2</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/pingpong_replication438.txt">Ping Pong</a> · code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/66_nova_variants.R">habit</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/68_pingpong.R">Ping Pong</a></p>
+</details>
+<div class="pn" role="navigation" aria-label="More research">
+<p><a href="../research/psychohistory-for-one.html" class="prev">← 2. Psychohistory for One</a> <a href="../research/next.html" class="next">What comes next →</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+Link previews: hovering over a link to another page of this site shows a small card with that page's
+shape art, title and first lines. It reads the page itself, so new pages and essays get previews with no
+extra work. An essay's preview uses its description: line if it has one, otherwise its first paragraph.
+Only on computers with a mouse (phones have no hover), and only for links in the page text, not the menu.
+-->
+<script>
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var C = { olive: "#74845A", clay: "#8A6A4F", slate: "#5F7C91", lavender: "#8B83BF", ochre: "#C47F4E", brick: "#A9533F" };
+  // Each section's shape and color, and the label shown above the title
+  var SECTIONS = {
+    "page-research": { shape: "rect", color: C.olive,    label: "research" },
+    "page-writing":  { shape: "circ", color: C.clay,     label: "writing" },
+    "page-recs":     { shape: "diam", color: C.slate,    label: "recommendations" },
+    "page-about":    { shape: "tri",  color: C.lavender, label: "about" },
+    "page-home":     { shape: "rect", color: C.clay,     label: "home" }
+  };
+  var OTHERS = [C.ochre, C.slate, C.brick, C.lavender, C.olive, C.clay].map(function (c) { return c.toUpperCase(); });
+
+  // One shape as SVG, sitting on the baseline (y = 84) with its left edge at x, w wide and h tall
+  function shape(kind, x, w, h, fill) {
+    var y = 84 - h, m = ' fill="' + fill + '" style="mix-blend-mode:multiply"';
+    if (kind === "circ") return '<circle cx="' + (x + w / 2) + '" cy="' + (84 - w / 2) + '" r="' + w / 2 + '"' + m + "/>";
+    if (kind === "tri")  return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + ",84 " + x + ',84"' + m + "/>";
+    if (kind === "diam") return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + "," + (y + h / 2) + " " + (x + w / 2) + ",84 " + x + "," + (y + h / 2) + '"' + m + "/>";
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + m + "/>";
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+
+  // The art: the four shapes, set like the home page's, with this section's shape in its color.
+  // The other three take other colors from the palette, picked by the link, so the same link always shows the same picture.
+  function art(sec, url, isBook, tint) {
+    var cols, main = (tint || sec.color).toUpperCase();
+    if (isBook) cols = { sq: C.slate, rect: C.lavender, circ: C.brick, last: C.olive };   // the book's cover
+    else {
+      var others = OTHERS.filter(function (c) { return c !== main; }), r = hash(url) % others.length;
+      others = others.slice(r).concat(others.slice(0, r));
+      var mainSlot = { rect: "rect", circ: "circ", tri: "last", diam: "last" }[sec.shape], j = 0;
+      cols = {}; ["sq", "rect", "circ", "last"].forEach(function (k) { cols[k] = k === mainSlot ? main : others[j++]; });
+    }
+    var s = 0.56, x = 150 - 125 * s, last = (sec.shape === "diam" && !isBook) ? "diam" : "tri";
+    var g = shape("rect", x, 26 * s, 26 * s, cols.sq) + shape("rect", x + 58 * s, 46 * s, 132 * s, cols.rect) +
+            shape("circ", x + 84 * s, 98 * s, 98 * s, cols.circ) + shape(last, x + 150 * s, (last === "diam" ? 88 : 100) * s, 88 * s, cols.last);
+    return '<svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + g + "</svg>";
+  }
+
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function clip(t, n) { t = t.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, t.lastIndexOf(" ", n)) + " …" : t; }
+
+  var cache = {};
+  function info(url) {
+    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, "text/html");
+      var key = Object.keys(SECTIONS).filter(function (k) { return d.body.classList.contains(k); })[0] || "page-home";
+      var sec = SECTIONS[key], isBook = /\/book\//.test(url), isEssay = /\/writing\//.test(url);
+      var t = d.querySelector("h1.title") || d.querySelector("h1.name");
+      var desc = d.querySelector("#title-block-header .description");
+      var p = desc || [].filter.call(d.querySelectorAll("main p"), function (e) {
+        return !e.closest("blockquote, #title-block-header, .status, .hero, .book, .quarto-title-meta") && e.textContent.trim().length > 40;
+      })[0];
+      var date = d.querySelector("#title-block-header .date");
+      var label = isBook ? "the book" : isEssay ? "essay" + (date ? " · " + date.textContent.trim() : "") : sec.label;
+      return { sec: sec, isBook: isBook, title: esc(t ? t.textContent.trim() : d.title), text: p ? esc(clip(p.textContent, 150)) : "", label: label };
+    });
+    return cache[url];
+  }
+
+  var card = document.createElement("div");
+  card.className = "peek"; card.setAttribute("aria-hidden", "true");
+  document.body.appendChild(card);
+  var timer = null, current = null;
+
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, m = 12;
+    var left = Math.min(Math.max(m, r.left), window.innerWidth - w - m);
+    var top = r.bottom + 10;
+    if (top + h > window.innerHeight - m) top = r.top - h - 10;
+    card.style.left = left + "px"; card.style.top = Math.max(m, top) + "px";
+  }
+  function show(a, url) {
+    info(url).then(function (x) {
+      if (current !== a) return;
+      // An essay in the Writing list takes its topic's color, from the dot beside it
+      var dot = a.querySelector(".dot"), tint = dot && /#[0-9a-f]{6}/i.test(dot.getAttribute("style")) ? dot.getAttribute("style").match(/#[0-9a-f]{6}/i)[0] : null;
+      card.style.setProperty("--peek", tint || x.sec.color);
+      card.innerHTML = '<div class="peek-art">' + art(x.sec, url, x.isBook, tint) + '</div><div class="peek-body"><div class="peek-label">' + x.label +
+        '</div><div class="peek-title">' + x.title + "</div>" + (x.text ? '<div class="peek-text">' + x.text + "</div>" : "") + "</div>";
+      place(a); card.classList.add("on");
+    }).catch(function () {});
+  }
+  function hide() { clearTimeout(timer); current = null; card.classList.remove("on"); }
+
+  function target(a) {
+    if (!a || !a.closest("main") || a.closest(".topics")) return null;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto|tel):/.test(href)) return null;
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var path = u.pathname.replace(/\/$/, "/index.html"), here = location.pathname.replace(/\/$/, "/index.html");
+    if (path === here || !/\.html$/.test(path)) return null;
+    return u.origin + path;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a || a === current) return;
+    var url = target(a); if (!url) return;
+    hide(); current = a; timer = setTimeout(function () { show(a, url); }, 350);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && a === current && !a.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+<!--
+The name in the menu bar. At the top of a page it reads "Alejandro Hinojosa"; once you scroll, the rest of each name
+slides away behind its initial and it reads "AH". The menu bar stays at the top of the screen (pinned: true in
+_quarto.yml), so the way home is always one click away. Pointing at "AH" brings the full name back for a moment.
+Phones always show "AH", so the menu fits on one line. The styles are under "Name in the menu bar" in styles.scss.
+-->
+<script>
+(function () {
+  var title = document.querySelector(".navbar-title");
+  if (!title) return;
+  var name = title.textContent.trim(), words = name.split(/\s+/);
+  if (words.length < 2) return;
+
+  // Each initial stays; the rest of each word (and the space after the first) can fold away
+  title.innerHTML = words.map(function (w, i) {
+    return '<span class="i">' + w.charAt(0) + '</span><span class="f">' + w.slice(1) + (i < words.length - 1 ? " " : "") + "</span>";
+  }).join("");
+  title.classList.add("split");
+  var link = title.closest("a");
+  if (link) link.setAttribute("aria-label", name + ", home");
+
+  // Each folding part needs its exact width, so it can shrink smoothly from that width to nothing
+  var parts = title.querySelectorAll(".f");
+  function measure() {
+    parts.forEach(function (p) { p.style.setProperty("--w", "auto"); p.style.setProperty("--w", p.scrollWidth + "px"); });
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  // Fold once the page has scrolled a little; unfold back near the top (two thresholds, so it doesn't flicker)
+  var short = false, waiting = false;
+  function update() {
+    waiting = false;
+    var y = window.scrollY, s = short ? y > 24 : y > 64;
+    if (s !== short) { short = s; document.body.classList.toggle("brand-short", s); }
+  }
+  window.addEventListener("scroll", function () { if (!waiting) { waiting = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alejandrohinojosa\.com");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Alejandro Hinojosa · 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

@@ -218,7 +218,7 @@
         else realStep(false);
       };
       if (REAL) return go();
-      fetch("realplayers.json").then(function (r) { return r.json(); })
+      fetch("/realplayers.json").then(function (r) { return r.json(); })
         .then(function (j) { REAL = j.players; go(); })
         .catch(function () { out.textContent = "Could not load the real players."; });
     }

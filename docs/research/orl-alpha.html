@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Paper 1. Each extra dollar won or lost counts for a little less.">
+
+<title>ORL + α – Alejandro Hinojosa</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4dcde7aeaa0fcc7cc32482bec75adff5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8f6e81db1599d3d89001d09ac3c7d4ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon-olive.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-olive-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../igt.js" defer=""></script>
+<script src="../predict.js" defer=""></script>
+<script src="../habit.js" defer=""></script>
+<script src="../research.js" defer=""></script>
+
+
+<link rel="stylesheet" href="../fonts.css">
+<meta property="og:title" content="ORL + α – Alejandro Hinojosa">
+<meta property="og:description" content="Paper 1. Each extra dollar won or lost counts for a little less.">
+<meta property="og:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta property="og:site_name" content="Alejandro Hinojosa">
+<meta property="og:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+<meta name="twitter:title" content="ORL + α – Alejandro Hinojosa">
+<meta name="twitter:description" content="Paper 1. Each extra dollar won or lost counts for a little less.">
+<meta name="twitter:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+</head>
+
+<body class="nav-fixed page-research fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alejandro Hinojosa</span>
+    </a>
+  </div>
+          <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../writing.html"> 
+<span class="menu-text">writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../recommendations.html"> 
+<span class="menu-text">recommendations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">about</span></a>
+  </li>  
+</ul>
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">ORL + α</h1>
+</div>
+
+<div>
+  <div class="description">
+    Paper 1. Each extra dollar won or lost counts for a little less.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="status">
+<p><a href="../papers/hinojosa-orl-alpha-preprint.pdf">preprint (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling">code and full write-up on GitHub</a></p>
+</div>
+<div class="finding">
+<p>The felt size of a win or a loss grows more slowly than its dollar amount. A learning model with that one change had the highest held-out score of the eight I compared, and met all five predictions I had written down for a second sample.</p>
+</div>
+<div class="jump" role="navigation" aria-label="On this page">
+<p><a href="../research.html" class="up">← All research</a> <a href="#the-task">The task</a> <a href="#the-finding">The finding</a> <a href="#details">Details</a></p>
+</div>
+<section id="the-task" class="level2">
+<h2 data-anchor-id="the-task">The task</h2>
+<p>The <strong>Iowa Gambling Task</strong> asks people to draw cards from four decks. Two decks pay well at first but lose money over time, and two pay less but come out ahead. The task is widely used to study decision-making, including in addiction and other clinical conditions. <strong>Computational models</strong> split each person’s choices into the processes behind them: how quickly they learn from wins and from losses, how strongly they stick with a deck, and how much they explore.</p>
+<figure class="igt-play figure">
+  <div class="igt-head"><span class="m">ORL + α</span> playing the Iowa Gambling Task <span class="live">live</span></div>
+  <div class="igt-grid" aria-hidden="true"></div>
+  <div class="igt-tally" aria-live="off"></div>
+  <figcaption class="fig-note">This is <strong>ORL + α</strong>, the model this research introduces, choosing 100 cards right now in your browser, one mark per card. Decks A <i class="s rect k0"></i> and B <i class="s circ k1"></i> pay $100 a card but lose more over time; C <i class="s tri k2"></i> and D <i class="s diam k3"></i> pay $50 and come out ahead. Its settings are drawn from the middle half of those fitted to the 162 participants, so every visit brings a new player.</figcaption>
+</figure>
+</section>
+<section id="the-finding" class="level2">
+<h2 data-anchor-id="the-finding">The finding</h2>
+<p>I implemented three standard models and fit them to <strong>162 healthy adults</strong>, then tested a series of extensions, writing my predictions down before each analysis. The one that held up best restores <strong>outcome curvature</strong> to the ORL model: the felt size of a win or a loss grows more slowly than its dollar amount. Of eight models, <strong>ORL + α</strong> gave the highest held-out score, statistically tied with ORL-split, a version with separate perseverance after wins and after losses, with and without α. On a second sample of <strong>70 people</strong>, all five predictions written in advance were met.</p>
+<figure class="alpha-fig figure" aria-label="Dot plot of each participant's alpha estimate in two samples; most fall below 1.">
+<div class="alpha-row">
+<div class="label"><span>first sample · N = 162</span><span><strong>81%</strong> below 1 · median 0.30</span></div>
+<div class="strip"><span class="one" style="left:50%"></span><i style="left:61.07%;top:38.0%"></i><i style="left:0.50%;top:26.3%"></i><i style="left:44.64%;top:60.3%"></i><i style="left:44.60%;top:20.9%"></i><i style="left:0.50%;top:52.4%"></i><i style="left:47.76%;top:40.9%"></i><i style="left:0.50%;top:19.9%"></i><i style="left:70.43%;top:50.5%"></i><i style="left:0.50%;top:18.5%"></i><i style="left:21.99%;top:45.5%"></i><i style="left:45.14%;top:20.8%"></i><i style="left:0.50%;top:22.2%"></i><i style="left:0.50%;top:44.9%"></i><i style="left:0.50%;top:72.2%"></i><i style="left:80.27%;top:24.4%"></i><i style="left:0.50%;top:31.2%"></i><i style="left:86.53%;top:58.7%"></i><i style="left:0.50%;top:80.4%"></i><i style="left:60.08%;top:55.2%"></i><i style="left:12.76%;top:43.0%"></i><i style="left:7.16%;top:82.4%"></i><i style="left:24.06%;top:19.2%"></i><i style="left:0.50%;top:74.4%"></i><i style="left:1.41%;top:35.7%"></i><i style="left:68.72%;top:25.8%"></i><i style="left:63.08%;top:24.0%"></i><i style="left:63.33%;top:37.0%"></i><i style="left:0.50%;top:71.5%"></i><i style="left:6.95%;top:28.3%"></i><i style="left:10.10%;top:55.5%"></i><i style="left:33.22%;top:59.4%"></i><i style="left:7.15%;top:41.3%"></i><i style="left:7.48%;top:53.2%"></i><i style="left:9.78%;top:20.3%"></i><i style="left:11.44%;top:20.1%"></i><i style="left:21.25%;top:30.0%"></i><i style="left:22.35%;top:62.3%"></i><i style="left:23.41%;top:45.1%"></i><i style="left:18.48%;top:37.4%"></i><i style="left:0.50%;top:55.8%"></i><i style="left:2.60%;top:46.8%"></i><i style="left:52.65%;top:36.4%"></i><i style="left:0.50%;top:70.0%"></i><i style="left:90.03%;top:63.5%"></i><i style="left:33.07%;top:32.6%"></i><i style="left:28.34%;top:55.1%"></i><i style="left:0.50%;top:51.7%"></i><i style="left:0.50%;top:75.5%"></i><i style="left:0.50%;top:65.6%"></i><i style="left:42.22%;top:35.6%"></i><i style="left:65.51%;top:82.7%"></i><i style="left:11.07%;top:24.0%"></i><i style="left:59.11%;top:44.4%"></i><i style="left:0.50%;top:67.5%"></i><i style="left:7.23%;top:26.3%"></i><i style="left:12.68%;top:49.2%"></i><i style="left:20.65%;top:18.7%"></i><i style="left:0.50%;top:61.4%"></i><i style="left:76.29%;top:68.0%"></i><i style="left:35.93%;top:55.0%"></i><i style="left:10.07%;top:75.5%"></i><i style="left:5.64%;top:37.3%"></i><i style="left:0.50%;top:63.3%"></i><i style="left:0.50%;top:56.4%"></i><i style="left:35.06%;top:55.4%"></i><i style="left:7.42%;top:47.0%"></i><i style="left:0.50%;top:73.1%"></i><i style="left:46.81%;top:80.2%"></i><i style="left:0.50%;top:48.2%"></i><i style="left:6.41%;top:61.2%"></i><i style="left:31.48%;top:20.1%"></i><i style="left:33.44%;top:63.7%"></i><i style="left:0.50%;top:60.0%"></i><i style="left:0.50%;top:83.5%"></i><i style="left:9.63%;top:71.9%"></i><i style="left:8.38%;top:35.4%"></i><i style="left:0.50%;top:42.2%"></i><i style="left:74.17%;top:61.5%"></i><i style="left:36.07%;top:17.5%"></i><i style="left:67.34%;top:47.4%"></i><i style="left:0.50%;top:27.4%"></i><i style="left:16.72%;top:24.0%"></i><i style="left:3.82%;top:20.0%"></i><i style="left:0.50%;top:68.2%"></i><i style="left:69.04%;top:24.8%"></i><i style="left:0.50%;top:32.8%"></i><i style="left:100.00%;top:42.6%"></i><i style="left:30.18%;top:75.3%"></i><i style="left:20.43%;top:21.5%"></i><i style="left:17.43%;top:46.5%"></i><i style="left:20.91%;top:53.4%"></i><i style="left:37.44%;top:76.1%"></i><i style="left:0.50%;top:71.7%"></i><i style="left:55.11%;top:74.8%"></i><i style="left:44.41%;top:34.9%"></i><i style="left:19.06%;top:44.2%"></i><i style="left:5.89%;top:40.4%"></i><i style="left:39.60%;top:76.1%"></i><i style="left:13.34%;top:81.1%"></i><i style="left:0.50%;top:26.3%"></i><i style="left:0.50%;top:28.0%"></i><i style="left:8.78%;top:31.8%"></i><i style="left:70.80%;top:31.9%"></i><i style="left:0.50%;top:49.0%"></i><i style="left:29.65%;top:56.1%"></i><i style="left:0.50%;top:33.9%"></i><i style="left:0.50%;top:16.3%"></i><i style="left:5.68%;top:44.5%"></i><i style="left:100.00%;top:41.1%"></i><i style="left:59.24%;top:54.5%"></i><i style="left:5.46%;top:80.8%"></i><i style="left:70.32%;top:63.0%"></i><i style="left:0.50%;top:51.1%"></i><i style="left:26.93%;top:58.0%"></i><i style="left:67.15%;top:62.0%"></i><i style="left:24.59%;top:19.7%"></i><i style="left:0.50%;top:77.2%"></i><i style="left:17.27%;top:69.0%"></i><i style="left:89.82%;top:75.5%"></i><i style="left:0.50%;top:70.3%"></i><i style="left:0.50%;top:42.7%"></i><i style="left:81.14%;top:43.1%"></i><i style="left:91.63%;top:23.0%"></i><i style="left:1.95%;top:59.1%"></i><i style="left:7.35%;top:20.2%"></i><i style="left:49.26%;top:20.6%"></i><i style="left:10.49%;top:30.2%"></i><i style="left:11.54%;top:27.0%"></i><i style="left:15.27%;top:39.1%"></i><i style="left:30.40%;top:19.6%"></i><i style="left:3.51%;top:16.0%"></i><i style="left:50.15%;top:26.3%"></i><i style="left:7.18%;top:22.9%"></i><i style="left:51.50%;top:40.7%"></i><i style="left:23.74%;top:17.7%"></i><i style="left:38.69%;top:75.5%"></i><i style="left:31.15%;top:57.8%"></i><i style="left:0.50%;top:26.1%"></i><i style="left:13.60%;top:33.2%"></i><i style="left:47.98%;top:39.6%"></i><i style="left:0.50%;top:40.8%"></i><i style="left:47.20%;top:24.4%"></i><i style="left:18.35%;top:73.7%"></i><i style="left:23.69%;top:83.5%"></i><i style="left:37.50%;top:47.7%"></i><i style="left:11.94%;top:48.9%"></i><i style="left:0.50%;top:21.8%"></i><i style="left:0.50%;top:22.9%"></i><i style="left:51.37%;top:39.3%"></i><i style="left:18.57%;top:34.0%"></i><i style="left:33.09%;top:72.4%"></i><i style="left:12.06%;top:27.0%"></i><i style="left:10.32%;top:17.6%"></i><i style="left:23.78%;top:80.7%"></i><i style="left:85.23%;top:51.9%"></i><i style="left:14.67%;top:26.0%"></i><i style="left:40.58%;top:52.9%"></i><i style="left:0.50%;top:17.8%"></i><i style="left:0.50%;top:51.9%"></i><i style="left:34.48%;top:82.5%"></i><i style="left:1.29%;top:74.7%"></i><i style="left:34.02%;top:63.3%"></i></div>
+</div>
+<div class="alpha-row">
+<div class="label"><span>held-out sample · N = 70</span><span><strong>89%</strong> below 1 · median 0.32</span></div>
+<div class="strip"><span class="one" style="left:50%"></span><i style="left:27.76%;top:33.8%"></i><i style="left:1.12%;top:40.9%"></i><i style="left:0.50%;top:27.4%"></i><i style="left:100.00%;top:68.5%"></i><i style="left:43.18%;top:52.2%"></i><i style="left:23.76%;top:69.0%"></i><i style="left:4.32%;top:38.4%"></i><i style="left:0.50%;top:31.2%"></i><i style="left:35.90%;top:71.2%"></i><i style="left:0.50%;top:83.0%"></i><i style="left:10.23%;top:74.0%"></i><i style="left:33.22%;top:70.8%"></i><i style="left:0.50%;top:71.6%"></i><i style="left:6.05%;top:66.3%"></i><i style="left:0.50%;top:31.4%"></i><i style="left:46.94%;top:51.2%"></i><i style="left:0.50%;top:40.2%"></i><i style="left:9.91%;top:18.0%"></i><i style="left:34.12%;top:17.9%"></i><i style="left:0.50%;top:35.0%"></i><i style="left:0.50%;top:33.6%"></i><i style="left:6.68%;top:63.1%"></i><i style="left:19.68%;top:81.0%"></i><i style="left:4.63%;top:46.4%"></i><i style="left:49.36%;top:79.7%"></i><i style="left:0.50%;top:83.2%"></i><i style="left:100.00%;top:80.9%"></i><i style="left:23.74%;top:40.8%"></i><i style="left:0.50%;top:31.0%"></i><i style="left:0.50%;top:31.4%"></i><i style="left:26.40%;top:29.4%"></i><i style="left:28.81%;top:29.9%"></i><i style="left:100.00%;top:58.4%"></i><i style="left:18.76%;top:77.2%"></i><i style="left:64.02%;top:73.1%"></i><i style="left:43.34%;top:48.6%"></i><i style="left:73.45%;top:60.4%"></i><i style="left:0.50%;top:70.4%"></i><i style="left:16.67%;top:21.8%"></i><i style="left:30.02%;top:60.9%"></i><i style="left:45.80%;top:77.9%"></i><i style="left:0.50%;top:69.2%"></i><i style="left:2.89%;top:67.0%"></i><i style="left:14.98%;top:48.5%"></i><i style="left:0.50%;top:28.1%"></i><i style="left:77.95%;top:69.7%"></i><i style="left:0.50%;top:38.6%"></i><i style="left:29.09%;top:70.5%"></i><i style="left:33.96%;top:82.1%"></i><i style="left:17.55%;top:42.9%"></i><i style="left:48.92%;top:43.3%"></i><i style="left:34.62%;top:80.4%"></i><i style="left:40.58%;top:65.3%"></i><i style="left:4.75%;top:27.6%"></i><i style="left:0.50%;top:24.6%"></i><i style="left:0.50%;top:26.3%"></i><i style="left:0.50%;top:77.5%"></i><i style="left:0.50%;top:70.8%"></i><i style="left:3.49%;top:25.9%"></i><i style="left:19.34%;top:72.2%"></i><i style="left:20.85%;top:82.7%"></i><i style="left:0.50%;top:60.7%"></i><i style="left:0.50%;top:39.8%"></i><i style="left:53.01%;top:53.3%"></i><i style="left:10.72%;top:24.9%"></i><i style="left:92.12%;top:17.0%"></i><i style="left:29.96%;top:82.0%"></i><i style="left:0.50%;top:60.2%"></i><i style="left:29.97%;top:51.8%"></i><i style="left:0.50%;top:79.5%"></i></div>
+</div>
+<div class="alpha-axis"><span style="left:0%">0</span><span style="left:25%">0.5</span><span class="one" style="left:50%">α = 1</span><span style="left:75%">1.5</span><span style="left:100%">2</span></div>
+<figcaption class="fig-note">Each dot is one person's α in ORL + α. At α = 1 (the vertical line), a win or loss counts in proportion to its size; below 1, large outcomes count for less than their size. About a quarter to a third of people sit at the lower limit, 0.01, where only whether an outcome was a gain or a loss matters. The fitting itself leans low: when the true α is 1, it puts 55% of estimates below 1, so the share below 1 is compared with 55%, not 50%. One person's α is not well measured; the pattern is the group's.</figcaption>
+</figure>
+<p>No single model described everyone well, though. Different people were predicted best by different models, which led to <a href="../research/psychohistory-for-one.html">paper 2</a>.</p>
+</section>
+<section id="details" class="level2">
+<h2 data-anchor-id="details">Details</h2>
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+<p><strong>Models.</strong> The cross-validated comparison used eight models, each fit to each person by maximum likelihood: ORL (<a href="https://doi.org/10.1111/cogs.12688">Haines et al., 2018</a>); ORL-split, with separate perseverance after gains and after losses; ORL + α and ORL-split + α; VSE (<a href="https://doi.org/10.1371/journal.pcbi.1006989">Ligneul, 2019</a>) and VSE-split; EEF (<a href="https://doi.org/10.3389/fpsyg.2025.1510151">Yang et al., 2025</a>); and win-stay/lose-shift (<a href="https://doi.org/10.3758/s13423-012-0324-9">Worthy et al., 2013</a>).</p>
+<p><strong>The change.</strong> ORL + α replaces each outcome <em>x</em> by its felt value <em>u</em>(<em>x</em>) = sign(<em>x</em>) × |<em>x</em>|<sup>α</sup> before learning, with α between 0.01 and 2. At α = 1 it is ORL; below 1, larger outcomes count for less than their size.</p>
+<p><strong>Cross-validation, 162 people.</strong> Summed held-out score, and the difference from ORL + α with its standard error:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">Held-out score</th>
+<th style="text-align: right;">Difference&nbsp;(SE)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ORL + α</td>
+<td style="text-align: right;">−16,455.5</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ORL-split + α</td>
+<td style="text-align: right;">−16,455.7</td>
+<td style="text-align: right;">−0.3&nbsp;(66.3)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ORL-split</td>
+<td style="text-align: right;">−16,488.7</td>
+<td style="text-align: right;">−33.2&nbsp;(97.6)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ORL</td>
+<td style="text-align: right;">−16,684.1</td>
+<td style="text-align: right;">−228.6&nbsp;(89.4)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Win-stay/lose-shift</td>
+<td style="text-align: right;">−17,766.6</td>
+<td style="text-align: right;">−1,311.1&nbsp;(155.1)</td>
+</tr>
+</tbody>
+</table>
+<p>VSE, VSE-split and EEF scored far lower because a few people’s folds collapsed: one held-out choice can cost thousands. Without the five people with a fold below −100, a cutoff chosen after seeing the results, ORL and its extensions kept the same order.</p>
+<p><strong>Held-out sample, 70 people.</strong> Five predictions were written before any α model was fit to it, and all five were met. ORL + α predicted held-out choices better than ORL (+139.3, SE 60.7, <em>z</em> = 2.3; better for 48 of 70). α was below 1 for 62 of 70 (89%), more than the 55% that the fitting alone puts below 1 when the true α is 1 (by simulation; binomial <em>p</em> &lt; .001). ORL-split + α and ORL + α differed by less than two standard errors (−15.9, SE 39.6). AIC favored ORL + α over ORL and over VSE.</p>
+<p><strong>Caution.</strong> α is poorly measured in any one person. In simulation it recovered at <em>r</em> = .57 in ORL-split + α (recovery was not run for ORL + α itself), and 27% of estimates in the 162 and 33% in the 70 sit at the lower limit, 0.01, where only whether an outcome is a gain or a loss matters. Read the dot plot as a group pattern.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-orl-alpha-preprint.pdf">Paper 1 (PDF)</a>, Results · code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/35_cv_mle.R">cross-validation</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/41_heldout_alpha.R">held-out test</a></p>
+</details>
+<div class="pn" role="navigation" aria-label="More research">
+<p><a href="../research.html" class="prev">← All research</a> <a href="../research/psychohistory-for-one.html" class="next">2. Psychohistory for One →</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+Link previews: hovering over a link to another page of this site shows a small card with that page's
+shape art, title and first lines. It reads the page itself, so new pages and essays get previews with no
+extra work. An essay's preview uses its description: line if it has one, otherwise its first paragraph.
+Only on computers with a mouse (phones have no hover), and only for links in the page text, not the menu.
+-->
+<script>
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var C = { olive: "#74845A", clay: "#8A6A4F", slate: "#5F7C91", lavender: "#8B83BF", ochre: "#C47F4E", brick: "#A9533F" };
+  // Each section's shape and color, and the label shown above the title
+  var SECTIONS = {
+    "page-research": { shape: "rect", color: C.olive,    label: "research" },
+    "page-writing":  { shape: "circ", color: C.clay,     label: "writing" },
+    "page-recs":     { shape: "diam", color: C.slate,    label: "recommendations" },
+    "page-about":    { shape: "tri",  color: C.lavender, label: "about" },
+    "page-home":     { shape: "rect", color: C.clay,     label: "home" }
+  };
+  var OTHERS = [C.ochre, C.slate, C.brick, C.lavender, C.olive, C.clay].map(function (c) { return c.toUpperCase(); });
+
+  // One shape as SVG, sitting on the baseline (y = 84) with its left edge at x, w wide and h tall
+  function shape(kind, x, w, h, fill) {
+    var y = 84 - h, m = ' fill="' + fill + '" style="mix-blend-mode:multiply"';
+    if (kind === "circ") return '<circle cx="' + (x + w / 2) + '" cy="' + (84 - w / 2) + '" r="' + w / 2 + '"' + m + "/>";
+    if (kind === "tri")  return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + ",84 " + x + ',84"' + m + "/>";
+    if (kind === "diam") return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + "," + (y + h / 2) + " " + (x + w / 2) + ",84 " + x + "," + (y + h / 2) + '"' + m + "/>";
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + m + "/>";
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+
+  // The art: the four shapes, set like the home page's, with this section's shape in its color.
+  // The other three take other colors from the palette, picked by the link, so the same link always shows the same picture.
+  function art(sec, url, isBook, tint) {
+    var cols, main = (tint || sec.color).toUpperCase();
+    if (isBook) cols = { sq: C.slate, rect: C.lavender, circ: C.brick, last: C.olive };   // the book's cover
+    else {
+      var others = OTHERS.filter(function (c) { return c !== main; }), r = hash(url) % others.length;
+      others = others.slice(r).concat(others.slice(0, r));
+      var mainSlot = { rect: "rect", circ: "circ", tri: "last", diam: "last" }[sec.shape], j = 0;
+      cols = {}; ["sq", "rect", "circ", "last"].forEach(function (k) { cols[k] = k === mainSlot ? main : others[j++]; });
+    }
+    var s = 0.56, x = 150 - 125 * s, last = (sec.shape === "diam" && !isBook) ? "diam" : "tri";
+    var g = shape("rect", x, 26 * s, 26 * s, cols.sq) + shape("rect", x + 58 * s, 46 * s, 132 * s, cols.rect) +
+            shape("circ", x + 84 * s, 98 * s, 98 * s, cols.circ) + shape(last, x + 150 * s, (last === "diam" ? 88 : 100) * s, 88 * s, cols.last);
+    return '<svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + g + "</svg>";
+  }
+
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function clip(t, n) { t = t.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, t.lastIndexOf(" ", n)) + " …" : t; }
+
+  var cache = {};
+  function info(url) {
+    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, "text/html");
+      var key = Object.keys(SECTIONS).filter(function (k) { return d.body.classList.contains(k); })[0] || "page-home";
+      var sec = SECTIONS[key], isBook = /\/book\//.test(url), isEssay = /\/writing\//.test(url);
+      var t = d.querySelector("h1.title") || d.querySelector("h1.name");
+      var desc = d.querySelector("#title-block-header .description");
+      var p = desc || [].filter.call(d.querySelectorAll("main p"), function (e) {
+        return !e.closest("blockquote, #title-block-header, .status, .hero, .book, .quarto-title-meta") && e.textContent.trim().length > 40;
+      })[0];
+      var date = d.querySelector("#title-block-header .date");
+      var label = isBook ? "the book" : isEssay ? "essay" + (date ? " · " + date.textContent.trim() : "") : sec.label;
+      return { sec: sec, isBook: isBook, title: esc(t ? t.textContent.trim() : d.title), text: p ? esc(clip(p.textContent, 150)) : "", label: label };
+    });
+    return cache[url];
+  }
+
+  var card = document.createElement("div");
+  card.className = "peek"; card.setAttribute("aria-hidden", "true");
+  document.body.appendChild(card);
+  var timer = null, current = null;
+
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, m = 12;
+    var left = Math.min(Math.max(m, r.left), window.innerWidth - w - m);
+    var top = r.bottom + 10;
+    if (top + h > window.innerHeight - m) top = r.top - h - 10;
+    card.style.left = left + "px"; card.style.top = Math.max(m, top) + "px";
+  }
+  function show(a, url) {
+    info(url).then(function (x) {
+      if (current !== a) return;
+      // An essay in the Writing list takes its topic's color, from the dot beside it
+      var dot = a.querySelector(".dot"), tint = dot && /#[0-9a-f]{6}/i.test(dot.getAttribute("style")) ? dot.getAttribute("style").match(/#[0-9a-f]{6}/i)[0] : null;
+      card.style.setProperty("--peek", tint || x.sec.color);
+      card.innerHTML = '<div class="peek-art">' + art(x.sec, url, x.isBook, tint) + '</div><div class="peek-body"><div class="peek-label">' + x.label +
+        '</div><div class="peek-title">' + x.title + "</div>" + (x.text ? '<div class="peek-text">' + x.text + "</div>" : "") + "</div>";
+      place(a); card.classList.add("on");
+    }).catch(function () {});
+  }
+  function hide() { clearTimeout(timer); current = null; card.classList.remove("on"); }
+
+  function target(a) {
+    if (!a || !a.closest("main") || a.closest(".topics")) return null;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto|tel):/.test(href)) return null;
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var path = u.pathname.replace(/\/$/, "/index.html"), here = location.pathname.replace(/\/$/, "/index.html");
+    if (path === here || !/\.html$/.test(path)) return null;
+    return u.origin + path;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a || a === current) return;
+    var url = target(a); if (!url) return;
+    hide(); current = a; timer = setTimeout(function () { show(a, url); }, 350);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && a === current && !a.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+<!--
+The name in the menu bar. At the top of a page it reads "Alejandro Hinojosa"; once you scroll, the rest of each name
+slides away behind its initial and it reads "AH". The menu bar stays at the top of the screen (pinned: true in
+_quarto.yml), so the way home is always one click away. Pointing at "AH" brings the full name back for a moment.
+Phones always show "AH", so the menu fits on one line. The styles are under "Name in the menu bar" in styles.scss.
+-->
+<script>
+(function () {
+  var title = document.querySelector(".navbar-title");
+  if (!title) return;
+  var name = title.textContent.trim(), words = name.split(/\s+/);
+  if (words.length < 2) return;
+
+  // Each initial stays; the rest of each word (and the space after the first) can fold away
+  title.innerHTML = words.map(function (w, i) {
+    return '<span class="i">' + w.charAt(0) + '</span><span class="f">' + w.slice(1) + (i < words.length - 1 ? " " : "") + "</span>";
+  }).join("");
+  title.classList.add("split");
+  var link = title.closest("a");
+  if (link) link.setAttribute("aria-label", name + ", home");
+
+  // Each folding part needs its exact width, so it can shrink smoothly from that width to nothing
+  var parts = title.querySelectorAll(".f");
+  function measure() {
+    parts.forEach(function (p) { p.style.setProperty("--w", "auto"); p.style.setProperty("--w", p.scrollWidth + "px"); });
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  // Fold once the page has scrolled a little; unfold back near the top (two thresholds, so it doesn't flicker)
+  var short = false, waiting = false;
+  function update() {
+    waiting = false;
+    var y = window.scrollY, s = short ? y > 24 : y > 64;
+    if (s !== short) { short = s; document.body.classList.toggle("brand-short", s); }
+  }
+  window.addEventListener("scroll", function () { if (!waiting) { waiting = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alejandrohinojosa\.com");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Alejandro Hinojosa · 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

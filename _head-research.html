@@ -1,6 +1,22 @@
 <link rel="icon" type="image/svg+xml" href="/favicon-olive.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-olive-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="igt.js" defer></script>
-<script src="predict.js" defer></script>
-<script src="habit.js" defer></script>
+<script>
+// The research page used to be one long page. A link to one of its old sections goes to that section's new page.
+(function () {
+  var p2 = "psychohistory-for-one.html", p3 = "weight-of-past-choices.html", MOVED = {
+    "reinforcement-learning-models-of-the-iowa-gambling-task": "orl-alpha.html",
+    "mixing-models-stacking": p2 + "#mixing-models",
+    "switching-between-strategies": p2 + "#switching-between-strategies",
+    "one-model-from-two-nova": p2 + "#one-model-from-two-nova",
+    "fitting-everyone-at-once": p2 + "#fitting-everyone-at-once",
+    "tiny-recurrent-neural-networks": p3,
+    "building-what-the-networks-found-into-nova": p3 + "#from-network-to-habit",
+    "one-learner-for-many-tasks": "next.html#one-learner-for-many-tasks",
+    "eeg-reading-the-learners-state-from-the-brain": "next.html#reading-the-learner-from-the-brain",
+    "data": "methods.html#data"
+  };
+  var to = MOVED[decodeURIComponent(location.hash.slice(1))];
+  if (to) location.replace("/research/" + to);
+})();
+</script>

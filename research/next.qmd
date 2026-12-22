@@ -1,0 +1,30 @@
+---
+title: "What comes next"
+description: "Two planned projects. Nothing here has been tested yet."
+---
+
+::: {.jump role="navigation" aria-label="On this page"}
+[← All research](../research.qmd){.up} [One learner for many tasks](#one-learner-for-many-tasks) [Reading the learner from the brain](#reading-the-learner-from-the-brain)
+:::
+
+## One learner for many tasks
+
+::: status
+planned · preregistration in preparation
+:::
+
+Every task in which people choose and learn has its own models. I plan to train one small network across a family of these tasks, a **disentangled RNN** ([Miller et al., 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/c194ced51c857ec2c1928b02250e0ac8-Abstract-Conference.html)) whose few hidden variables can each be read like a model's parameter. The tests ask whether it predicts how people play each task as well as a network trained on that task alone, and whether it can predict choices in a task it has never seen.
+
+[Paper 3](weight-of-past-choices.qmd#what-is-still-missing) hands it three questions: why losses lose their grip over a session, why people avoid a deck they left after a loss, and whether habit matters more in addiction.
+
+## Reading the learner from the brain
+
+::: status
+literature review done · planned
+:::
+
+With about 100 choices per person, behavior can only say so much about what someone is learning. The brain's response to feedback tracks prediction errors ([Sambrook & Goslin, 2015](https://doi.org/10.1037/bul0000006)), so part of the learner's state may be there to read in EEG. The strong test is whether the state read from the brain predicts a person's next choice better than their behavior alone.
+
+::: {.pn role="navigation" aria-label="More research"}
+[← 3. The Weight of Past Choices](weight-of-past-choices.qmd){.prev} [Scoring and data →](methods.qmd){.next}
+:::

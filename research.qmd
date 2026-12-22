@@ -1,395 +1,85 @@
 ---
 include-in-header: _head-research.html
-body-classes: page-research
+body-classes: page-research page-hub
 title: "Research"
 description: "Computational models of how people learn from wins and losses."
+aliases:
+  - research/index.html
 ---
 
-```{=html}
-<details class="spec method">
-<summary>How every result on this page is scored</summary>
-```
+<!--
+The front page of the research section. Each project has its own page in research/. Each project below is a block that
+starts with ::: proj and ends with ::: (its title links to the page, then one line, then its status and links).
+Links to the old one-page version (research.html#tiny-recurrent-neural-networks and so on) are sent to the new pages by
+the script in _head-research.html.
+-->
 
-**Data.** Each person made 100 choices among four decks. Most data come from the open "many labs" pool ([Steingroever et al., 2015](https://doi.org/10.5334/jopd.ak)). The *Horstmann* sample is one study in it (*N* = 162; [Horstmann et al., 2012](https://doi.org/10.3389/fnins.2012.00061)). The *replication* sample is the pool's eight other studies with at least 100 trials (*N* = 440; the first 100 trials of the two 150-trial studies). Two of its records turned out to be the same people entered twice, so analyses set after that was found use *N* = 438 ([check](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt)). Paper 1's held-out sample (*N* = 70) is one study of the replication sample ([Steingroever et al., 2018](https://doi.org/10.3758/s13423-017-1331-7)). Outside the pool: [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849), *N* = 125.
+## Papers
 
-**Held-out score.** Each person's trials are split into ten folds by trial number: fold *f* holds trials *f*, *f* + 10, …, *f* + 90. A model's parameters are fit to nine folds and the tenth fold's choices are scored, so no choice is scored by parameters fit to it. The model still runs through every trial in order, so its prediction for a held-out choice uses the person's real earlier choices and outcomes. Trial 1 is not scored. A choice's score is the natural log of the probability the model gave the deck chosen.
+::: proj
+### [1. ORL + α](research/orl-alpha.qmd)
 
-**Forward score.** Each choice is predicted from the earlier choices only. The models are refit after every choice, with a group prior from the other sample; Centaur reads the earlier choices as text; the forward networks are trained on the other sample and not fit to the person. Forward scores are compared only with forward scores.
-
-**Comparisons.** For each person *i*, *d*~*i*~ = their summed score under A minus their summed score under B, in nats. Then *z* = Σ*d* / (sd(*d*) × √*N*), and a positive *z* favors A. Results give Σ*d*, its standard error sd(*d*) × √*N* where shown, *z*, and how many people had *d* > 0. A registered prediction is one-sided and is met when *z* > 1.645. Registered tests were not corrected for their number, as registered; where it matters, the details say what a correction would change.
-
-**Probability of the choice made.** exp(mean score): the geometric mean of the probability given to the decks people chose. Guessing gives .25.
-
-**The mix (stacking).** One weight per model, each at least 0 and all summing to 1, chosen to maximize the summed held-out score of the weighted average of the models' probabilities ([Yao et al., 2018](https://doi.org/10.1214/17-BA1091); `loo::stacking_weights`). The weights that score a fold are fit to the other nine folds.
-
-**Personal weights.** Person *i*'s weights = λ × their own weights + (1 − λ) × the shared weights, with λ chosen by cross-validation from 0, 0.1, …, 1. In the registered replication λ was .7 in every fold, so each person's own weights moved 30% of the way toward the shared ones. This is shrinkage: a little bias for much less noise.
-
-**Group prior.** Empirical Bayes ([code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/54_pooled_cv.R)). Each parameter, mapped to an unbounded scale, gets a normal prior. The prior's mean and spread and every person's fit are updated in turn until they settle, from training trials only. People whose choices pin a parameter down keep about their own value; the others are shrunk toward the group.
-
-**Labels.** *Preregistered*: the predictions, the tests and the code were fixed, on OSF or in a dated commit, before the data they test were scored. *Exploratory*: found by looking at the data; a pattern to test, not a finding.
-
-```{=html}
-</details>
-```
-
-## Reinforcement-learning models of the Iowa Gambling Task
+Each extra dollar won or lost counts for a little less.
 
 ::: status
-[preprint (PDF)](papers/hinojosa-orl-alpha-preprint.pdf) · [code and full write-up on GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
+preprint · [PDF](papers/hinojosa-orl-alpha-preprint.pdf)
+:::
 :::
 
-The **Iowa Gambling Task** asks people to draw cards from four decks. Two decks pay well at first but lose money over time, and two pay less but come out ahead. The task is widely used to study decision-making, including in addiction and other clinical conditions. **Computational models** split each person's choices into the processes behind them: how quickly they learn from wins and from losses, how strongly they stick with a deck, and how much they explore.
+::: proj
+### [2. Psychohistory for One](research/psychohistory-for-one.qmd)
 
-```{=html}
-<figure class="igt-play">
-  <div class="igt-head"><span class="m">ORL + α</span> playing the Iowa Gambling Task <span class="live">live</span></div>
-  <div class="igt-grid" aria-hidden="true"></div>
-  <div class="igt-tally" aria-live="off"></div>
-  <figcaption class="fig-note">This is <strong>ORL + α</strong>, the model this research introduces, choosing 100 cards right now in your browser, one mark per card. Decks A <i class="s rect k0"></i> and B <i class="s circ k1"></i> pay $100 a card but lose more over time; C <i class="s tri k2"></i> and D <i class="s diam k3"></i> pay $50 and come out ahead. Its settings are drawn from the middle half of those fitted to the 162 participants, so every visit brings a new player.</figcaption>
-</figure>
-```
-
-I implemented three standard models and fit them to **162 healthy adults**, then tested a series of extensions, writing my predictions down before each analysis. The one that held up best restores **outcome curvature** to the ORL model: the felt size of a win or a loss grows more slowly than its dollar amount. Of eight models, **ORL + α** gave the highest held-out score, statistically tied with ORL-split, a version with separate perseverance after wins and after losses, with and without α. On a second sample of **70 people**, all five predictions written in advance were met.
-
-{{< include _alpha_fig.qmd >}}
-
-No single model described everyone well, though. Different people were predicted best by different models, which led to the next project.
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Models.** The cross-validated comparison used eight models, each fit to each person by maximum likelihood: ORL ([Haines et al., 2018](https://doi.org/10.1111/cogs.12688)); ORL-split, with separate perseverance after gains and after losses; ORL + α and ORL-split + α; VSE ([Ligneul, 2019](https://doi.org/10.1371/journal.pcbi.1006989)) and VSE-split; EEF ([Yang et al., 2025](https://doi.org/10.3389/fpsyg.2025.1510151)); and win-stay/lose-shift ([Worthy et al., 2013](https://doi.org/10.3758/s13423-012-0324-9)).
-
-**The change.** ORL + α replaces each outcome *x* by its felt value *u*(*x*) = sign(*x*) × \|*x*\|^α^ before learning, with α between 0.01 and 2. At α = 1 it is ORL; below 1, larger outcomes count for less than their size.
-
-**Cross-validation, 162 people.** Summed held-out score, and the difference from ORL + α with its standard error:
-
-| Model | Held-out score | Difference (SE) |
-|:-------------------|----------:|------------:|
-| ORL + α | −16,455.5 | — |
-| ORL-split + α | −16,455.7 | −0.3 (66.3) |
-| ORL-split | −16,488.7 | −33.2 (97.6) |
-| ORL | −16,684.1 | −228.6 (89.4) |
-| Win-stay/lose-shift | −17,766.6 | −1,311.1 (155.1) |
-
-VSE, VSE-split and EEF scored far lower because a few people's folds collapsed: one held-out choice can cost thousands. Without the five people with a fold below −100, a cutoff chosen after seeing the results, ORL and its extensions kept the same order.
-
-**Held-out sample, 70 people.** Five predictions were written before any α model was fit to it, and all five were met. ORL + α predicted held-out choices better than ORL (+139.3, SE 60.7, *z* = 2.3; better for 48 of 70). α was below 1 for 62 of 70 (89%), more than the 55% that the fitting alone puts below 1 when the true α is 1 (by simulation; binomial *p* < .001). ORL-split + α and ORL + α differed by less than two standard errors (−15.9, SE 39.6). AIC favored ORL + α over ORL and over VSE.
-
-**Caution.** α is poorly measured in any one person. In simulation it recovered at *r* = .57 in ORL-split + α (recovery was not run for ORL + α itself), and 27% of estimates in the 162 and 33% in the 70 sit at the lower limit, 0.01, where only whether an outcome is a gain or a loss matters. Read the dot plot as a group pattern.
-
-**Sources.** [Paper 1 (PDF)](papers/hinojosa-orl-alpha-preprint.pdf), Results · code: [cross-validation](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/35_cv_mle.R), [held-out test](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/41_heldout_alpha.R)
-
-```{=html}
-</details>
-```
-
-## Mixing models: stacking
+A mix of models predicts a person better than any one of them.
 
 ::: status
-found in 162 · confirmed in a preregistered replication of 440 · [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf)
+draft · [PDF](papers/hinojosa-psychohistory-for-one-draft.pdf)
+:::
 :::
 
-Picking one winning model throws away what the others get right. **Stacking** ([Yao et al., 2018](https://doi.org/10.1214/17-BA1091)) keeps all of them: each choice gets a probability from a weighted average of the eight models' predictions, with the weights chosen to predict held-out choices as well as possible. When one model is badly wrong about a choice, the others catch it.
+::: proj
+### [3. The Weight of Past Choices](research/weight-of-past-choices.qmd)
 
-One shared mix predicted held-out choices better than the best single model, ORL + α, for **124 of 162** people (*z* = 7.3). Across all held-out choices, the choice a person made was on average **3.7% more probable** under the mix.
-
-{{< include _weights_fig.qmd >}}
-
-People also differ in their mix. Each person's own weights are noisy, so I moved them 30% of the way toward the shared mix, a share chosen by cross-validation. These personal weights predicted better still (*z* = 4.3). The differences are real, but 100 choices are too few to pin down anyone's mix exactly.
-
-In a **preregistered replication** with **440 participants** from the other studies in the data pool ([registration](https://doi.org/10.17605/OSF.IO/U86SY)), all ten predictions were met. The shared mix beat ORL + α for **328 of 440** people (*z* = 12.5), and personal weights shrunk toward it predicted better still (*z* = 7.3). I call the whole procedure **Seldon**: predictions scored on held-out choices, the mix, the shrinkage toward the group, and the tests of switching below.
-
-
-```{=html}
-<figure class="wp" aria-label="Play the Iowa Gambling Task while eight models guess each choice">
-  <div class="igt-head">Play the task: <span class="m">eight models guess your next card</span> <span class="live">live</span></div>
-  <p class="wp-lede">Pick a deck. Before each choice, every model gives each deck a chance. The farther right a model runs, the more chance it gave the cards you actually took.</p>
-  <div class="wp-game">
-    <div class="wp-decks"></div>
-    <div class="wp-result" aria-live="polite"><span class="wp-out">Choose a deck to start.</span><span class="wp-bank">bank <b>$2,000</b></span></div>
-    <div class="wp-grid" aria-hidden="true"></div>
-    <div class="wp-controls"><button type="button" class="wp-watch">Watch a simulated player</button><button type="button" class="wp-real">Watch a real player</button><button type="button" class="wp-reset">Start over</button></div>
-  </div>
-  <div class="wp-board">
-    <div class="wp-board-head"><span class="t">Who predicts you best?</span><span class="wp-count">no choices yet</span></div>
-    <p class="wp-sub">Average chance each model gave the choices you made. The line marks guessing (25%).</p>
-    <div class="wp-race"></div>
-    <p class="wp-reveal" hidden></p>
-  </div>
-  <figcaption class="fig-note">Each model plays with the median settings fitted to the 162 participants; the mix combines all eight with the weights fitted to 440 people in the preregistered replication. Guessing at random scores 25%. The decks pay as in the original task (Bechara et al., 1994). Nothing you click leaves your browser. <em>Watch a real player</em> replays one of 40 people from a study Centaur never saw (<a href="https://doi.org/10.1073/pnas.0406666101">Maia &amp; McClelland, 2004</a>), with each model's predictions from the paper, refit after every choice; when the replay ends, one more contestant is revealed.</figcaption>
-</figure>
-```
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Registered tests** ([registration U86SY](https://doi.org/10.17605/OSF.IO/U86SY)). Each cell gives Σ*d* in nats (SE), *z*, and the number of people with *d* > 0. Each idea was found in the 162; the 440 is the registered test.
-
-| | Comparison | 162 | 440 |
-|:---|:----------------------------------|:----------------------|:-------------------------------|
-| H1 | Shared mix − ORL + α | +583.4, *z* 7.3, 124 | +1,538.1 (122.6), *z* 12.5, 328 |
-| H1b | Shared mix − ORL + α hedged with a guess | +347.9, *z* 7.1, 112 | +898.1 (77.5), *z* 11.6, 308 |
-| H2 | Personal weights − shared mix | +90.9, *z* 4.3, 97 | +249.3 (34.2), *z* 7.3, 269 |
-
-**How large.** H1 in the 440 is 3.5 nats per person, or 0.035 per scored choice. Across all held-out choices, the choice made was on average 3.6% more probable under the mix (geometric mean), and 2.2% for the median person; in the 162, 3.7% and 2.7%.
-
-**The hedge (H1b).** A mix could win only by never being too sure. H1b compares it with ORL + α mixed with a random guess, (1 − ε) × *p*~ORL+α~ + ε/4, with ε fit the way the weights are. The mix still won.
-
-**Sensitivity analyses.** Every registered test held without the 16 people with a held-out fold below −100 (*N* = 424; *z* from 4.4 to 12.9), without the two 150-trial studies (*N* = 342), and without the two duplicated records (*N* = 438). The mix beat ORL + α in each of the eight studies. With a Bonferroni correction for the ten registered predictions (*z* > 2.58), nine would still be met.
-
-**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the sizes](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [without the duplicates](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/46_prereg_stacking.R)
-
-```{=html}
-</details>
-```
-
-## Switching between strategies
+Tiny neural networks showed what the models miss. Part of it is habit.
 
 ::: status
-found in 162 · confirmed in a preregistered replication of 440
+results in · writing
+:::
 :::
 
-A fixed mix assumes a person's mix stays the same all session. A **switching** model lets one strategy be "in charge" of a run of choices before another takes over. It beat the fixed mix (*z* = 5.3), and it lost that edge when each person's choices were shuffled, so the gain depends on the order of the choices. The best fit redrew the strategy in charge about once every **19 trials** (16 in the replication).
+## Agentic papers in psychology
 
-In the replication, switching again beat the fixed mix (*z* = 6.6) and again needed the choices in their real order (*z* = 6.4). On simulated players who never switch, the method found no switching, so the gain is not an artifact of the method. Two cautions from exploratory follow-ups: part of the gain comes from runs of near-random choice, lapses rather than changes of strategy, and with 100 choices the method cannot say exactly when a switch happens.
+::: proj
+### [Papers that answer questions](https://osf.io/3zk5n)
 
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Model.** A hidden Markov model over the eight models. One model is in charge of each choice, and which one is inferred from the choices. After each choice, with probability δ, the model in charge is redrawn from the mix's weights; otherwise it stays. At δ = 1 this is the fixed mix. δ was fit on nine tenths of the people and scored on the rest: .053 in the 162, and .055 to .068 across the ten groups of the 440. 1/δ is the mean time between redraws. A redraw can return the same model, so a model's runs last longer than that.
-
-**Registered tests**, as above:
-
-| | Comparison | 162 | 440 |
-|:---|:----------------------------------|:----------------------|:-------------------------------|
-| H3 | Switching − fixed mix | +99.6, *z* 5.3, 110 | +172.8 (26.1), *z* 6.6, 263 |
-| H4 | Switching − the same on shuffled trials | +83.5, *z* 5.3, 98 | +141.5 (22.2), *z* 6.4, 270 |
-| H5 | Personal switching − personal weights | +32.3, *z* 2.8, 93 | +67.6 (14.2), *z* 4.8, 258 |
-| H7 | Switching − weights that drift | +89.6, *z* 4.7, 103 | +176.2 (26.9), *z* 6.5, 257 |
-
-H4 puts each person's trials in one random order, the same for all eight models: any gain that does not depend on order is shared by both, so only the gain from order is left. In H7, the weights move along a fitted curve from a set of early weights to a set of late weights, a gradual change with no switching back.
-
-**Simulated players (H6, registered).** Each of the 162 gave two simulated players who drew every choice from a fresh mix, with no switching (*N* = 324). For them the switching model fit δ = 1 in every group, and its gains per person were 0.000 over the fixed mix, 0.001 over shuffled trials and 0.013 for personal switching, against 0.615, 0.515 and 0.199 in the real 162 (*z* = 5.3, 5.3 and 2.6).
-
-**Not registered.** On 162 players simulated *with* switching at δ = .053, the gain over the fixed mix was 0.13 nats per person (95% interval −0.05 to 0.30), and δ came out at .035. With 100 choices, the method finds real switching only weakly.
-
-**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt) · [the 162 and the simulations](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/47_prereg_switching.R)
-
-```{=html}
-</details>
-```
-
-## One model from two: NOVA
+Can an AI agent on your own computer explain a psychology paper honestly, including which predictions failed? I am testing the [Agentic Publication Protocol](https://arxiv.org/abs/2606.27386) (Lu & Qi, 2026) on the three papers above.
 
 ::: status
-exploratory · predictions written in advance and met in the replication of 440
+registered · in progress
 :::
-
-VSE says people are drawn back to decks they haven't chosen in a while. ORL says they keep away from decks they just chose. These are the same term: VSE's exploration bonus is mathematically identical to ORL's perseverance with a negative weight, apart from a constant that is the same for every deck and so changes no choice. Drag VSE's recovery rate: when it matches ORL's decay, the two curves are the same curve.
-
-```{=html}
-<figure class="wp-curve">
-  <div class="wp-key" aria-hidden="true"><span><i class="orl"></i>ORL: perseverance below 0</span><span><i class="vse"></i>VSE: exploration bonus</span></div>
-  <svg viewBox="0 0 640 250" role="img" aria-label="ORL's perseverance and VSE's exploration bonus plotted against trials since a deck was last chosen"></svg>
-  <div class="wp-ctl"><label for="wp-eta">VSE recovery rate</label><input type="range" id="wp-eta" min="0.05" max="0.95" step="0.01" value="0.2"><span class="wp-read"></span><span class="wp-same">Same curve</span></div>
-  <figcaption class="fig-note wp-curve-note"></figcaption>
-</figure>
-```
-
-So a model that combines them needs that term only once. **NOVA** (Novelty, Outcome curvature, Value decay, Alternation) adds to ORL + α the two parts it lacked: optimism about decks not yet tried, and decay of the values of decks left alone. Fit one person at a time, NOVA predicts no better than ORL + α: with eight parameters and 100 choices, its fits fall apart for some people. Fit with a group prior, which shrinks each person's settings toward the group's, it beats ORL + α fit the same way (*z* = 6.4 in the replication of 440, predicted in advance). In the mix it is the most useful model: adding it improved the mix's predictions (*z* = 5.4), and five models with NOVA beat all eight (*z* = 3.9), as predicted before the analysis was run. Even so, NOVA alone falls well short of the mix (*z* = −8.3), so one better model does not replace several.
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**The identity.** VSE's exploration bonus for deck *j* resets to 0 when *j* is chosen; while it is not, the bonus closes a share η of its gap to a ceiling φ each trial. ORL's perseverance PS~j~ jumps when *j* is chosen and is multiplied by 1/(1 + *K*) each trial. If 1/(1 + *K*) = 1 − η, then on every trial and for every deck
-
-::: {.eq}
-(3^*c*^ − 1) Explore~j~(*t*) = (3^*c*^ − 1) φ − (3^*c*^ − 1) φ (1 + *K*) PS~j~(*t*)
 :::
-
-The left side is VSE's exploration term as it enters the choice rule. The first term on the right is the same for every deck, so it changes no probability. The second is ORL's perseverance term, β~P~ PS~j~, with β~P~ = −(3^*c*^ − 1) φ (1 + *K*), which is negative when φ and *c* are positive. The condition is not a special case: any η below 1 is matched by *K* = η / (1 − η). A script checked the identity on every choice of all 602 people with random parameters, and a proof in Lean shows it for every possible sequence of choices.
-
-**NOVA.** ORL + α plus two parts: a starting value *Q*~0~ for every deck, optimism about decks not yet tried ([Cockburn et al., 2022](https://doi.org/10.1016/j.neuron.2022.05.025)), and decay of the values of decks not chosen, each keeping a share ρ per trial. Eight parameters: *A*~rew~, *A*~pun~, *K*′, β~F~, β~P~, α, *Q*~0~ and ρ. It was built on the 162. Nine predictions for the 440 were committed before that sample was scored, and all nine were met.
-
-| Comparison | 162 | 440 |
-|:------------------------------------------|:---------------------|:------------------------------|
-| NOVA − ORL + α, each person fit alone | −55.8, *z* −0.4 | −284.1 (275.8), *z* −1.0 |
-| NOVA − ORL + α, both with a group prior | +228.8, *z* 4.6 | +462.2 (71.9), *z* 6.4 |
-| Shared mix with NOVA − mix of eight | +82.1, *z* 4.0 | +160.3 (29.8), *z* 5.4 |
-| Mix of five with NOVA − mix of eight | +75.7, *z* 3.3 | +133.6, *z* 3.9 |
-| NOVA alone (group prior) − mix of eight | −184.6, *z* −3.7 | −641.9, *z* −8.3 |
-
-NOVA was predicted not to beat ORL + α when each person is fit alone (first row) and not to beat the mix of eight (last row); both predictions were met. NOVA got the largest weight in the mix of nine: .36 in the 162 and .33 in the 440.
-
-**Sources.** [paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf) · [identity check](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/56_identity_check.R) · [Lean proof](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/proofs/Identity.lean) · [predictions](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/predictions/nova_replication.md) · [numbers](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt)
-
-```{=html}
-</details>
-```
-
-## Fitting everyone at once
-
-::: status
-preregistered addendum · stopped, not tested
-:::
-
-NOVA works only when each person's settings are shrunk toward the group's. So far that shrinkage has been a shortcut, empirical Bayes: it settles on one best guess of the group's settings and treats that guess as known. A **hierarchical Bayesian** model estimates both at once, in Stan, and carries the uncertainty in each through to the predictions. Before running it, I added seven predictions to the replication's registration ([addendum](https://osf.io/9fe4t)): for example, that NOVA fit this way beats NOVA fit one person at a time, and beats ORL + α fit the same way. The addendum also says in advance what happens if the fits fail to converge: a prediction that rests on a model whose fits fail the convergence rule counts as not tested, neither met nor failed. That rule decided it. For both NOVA and ORL + α, a fit still failed the rule after its rerun, so all seven predictions count as not tested. No fit still running could change that, so I stopped the runs on Baylor's Kodiak computing cluster.
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Setup** ([addendum](https://osf.io/9fe4t), registered November 27, 2026). Eight models, the seven learning models and NOVA, fit to all people at once in Stan, in the style of hBayesDM ([Ahn et al., 2017](https://doi.org/10.1162/CPSY_a_00002)). Group means had Normal(0, 1) priors, on the probit scale for bounded parameters; group spreads had half-Normal(0, 0.2) priors for bounded parameters and half-Cauchy(0, 1) priors for the others. Each fit ran four chains of 1,000 warm-up and 1,000 sampling iterations (adapt_delta .95), on the same ten folds, and each held-out choice was scored by its posterior predictive probability.
-
-**The rule, fixed in advance.** A fit passed if it had no divergent transitions and no R-hat above 1.05. A failed fit was rerun once, with 2,000 warm-up iterations and adapt_delta .99. If any fit of a model still had a group-level R-hat above 1.05, or more than 1% divergent transitions, that model's predictions counted as not tested.
-
-**Result.** In the 162, of 88 fits, 30 passed, 8 more passed on the rerun, 15 still failed only on some people's parameters, and 34 failed at the group level; one more failed and was not rerun. In the 440, 11 of the first 56 fits passed, and all four reruns failed at the group level, among them NOVA's (largest group-level R-hat 1.56) and ORL + α's (1.050). That made all seven predictions not tested, and no remaining fit could change it.
-
-**Sources.** [Paper 2, draft (PDF)](papers/hinojosa-psychohistory-for-one-draft.pdf), Table 3 · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/55_stan_fit.R)
-
-```{=html}
-</details>
-```
-
-## Tiny recurrent neural networks
-
-::: status
-preregistered · results in
-:::
-
-Every model here builds in a learning rule. **Tiny recurrent neural networks**, with only a few units and no rule built in, can learn people's choices directly, and they often predict those choices better than classic models do ([Ji-An, Benna & Mattar, 2025](https://doi.org/10.1038/s41586-025-09142-4)). Trained and tested on the same held-out choices as the models, they show how much predictable structure NOVA and the stacked mix still miss, and the strategies the networks learn can point to what is missing. A second benchmark is Centaur, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments ([Binz et al., 2025](https://doi.org/10.1038/s41586-025-09215-4)). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.
-
-So why not just use Centaur? A model's parameters are worth something only if they mean something: a learning rate or a pull toward the last deck can be measured in a person and compared between groups. Centaur's 70 billion parameters can't be read that way. How it reaches a prediction is still a black box, the problem mechanistic interpretability works on, so it can say what a person will do but not why. The gap between it and the models measures what the models still miss, and tiny networks are a way to find it.
-
-The design follows Ji-An et al.: a larger network learns from everyone (here 50 units, a size I fixed before any real choice was used), and a tiny network for each person learns to copy it on that person's choices. The predictions, the tests and the code were fixed before any network saw a real choice ([preregistration](https://doi.org/10.17605/OSF.IO/H3DSB); [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling/tree/68671da248e0ae4a7118f4064eef60c575804a4a)). First I checked the code on simulated players whose true strategy I knew. On players generated by two learning models, the tiny networks closed 80–83% of the gap between guessing and the true model, and four numbers carried from trial to trial, one per deck, were enough. On players who chose at random, they did no better than guessing, so nothing leaks from the scored choices into training.
-
-Then the real choices. Three of the five predictions were met ([results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/81f3acf3095502e38380cfe1d55df1f8d18c7839/output/rnn/real_results.txt)). On their own, the tiny networks did not beat NOVA: they did in the larger sample of 438 (*z* = 1.9) but not in the 162, and the prediction needed both. Nor did they beat the stacked mix. But adding them to the mix improved it in both samples (*z* = 10.1 and 18.4), and they took about a third of its weight in one sample and almost half in the other. So the networks know something none of the models do, even where they lose on their own. It is where the preregistration said it would be: the networks' edge over NOVA on choices that stayed on a deck was larger after a loss than after a gain (*z* = 8.2), the same place Centaur beat the models. And networks trained on one sample predicted the other sample's choices better than NOVA (*z* = 4.3 and 1.8), so part of what the models miss carries over from one group of people to another. Part of what carries over is the payoff schedule, though: the network trained on the 162 beat NOVA only for the people in the larger sample who played the same schedule.
-
-Next I looked for what that something is and built it into NOVA: on one sample first, then tested, under further preregistered addenda, on samples it was not built on.
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Design** ([Ji-An et al., 2025](https://doi.org/10.1038/s41586-025-09142-4)). All networks are gated recurrent units (GRUs). On each trial a network reads the deck chosen on the trial before (four indicators) and that trial's win/100 and loss/100, and gives each deck a score; the probabilities are a softmax of the scores. The teacher is a plain 50-unit GRU trained on everyone. A version with an 8-number code for each person lost in every round, so the teacher knew nothing about a person but their history. Student types: plain GRUs with 1, 2, 3, 4, 8, 12 or 20 units; a diagonal type with 4; and deck-wise types with 1, 2 or 3 units per deck, in which each deck has its own state and all decks share one update rule.
-
-**Training.** Ten rounds. In round *f*, fold *f* is scored, fold *f* + 1 stops training, and the other eight folds, about 80 choices per person, train. Each student learns the teacher's probabilities on the person's training trials (soft cross-entropy), and the type with the best validation score is that round's student. Adam (learning rate .005), all sequences in one batch, loss = cross-entropy + 10^−5^ × the summed absolute recurrent weights, stop after 200 epochs without improvement, three starts, seeds fixed in advance.
-
-**Check on simulated players, before registration** ([results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/check_results.txt)). On players simulated from PVL-Delta and from NOVA, the students closed 83.1% and 80.0% of the gap between guessing and the true model, and the best size was four variables, one per deck. On players who chose at random, they did 25.6 nats worse than guessing (*z* = −3.3), so nothing leaks from scored choices into training.
-
-**Registered tests** ([H3DSB](https://doi.org/10.17605/OSF.IO/H3DSB)). N1, N2, N3 and N5 had to be met in both samples.
-
-| | Prediction | 162 | 438 | |
-|:---|:----------------------------|:------------------------|:------------------------|:-----------|
-| N1 | Students − NOVA (group prior) | −327.8, *z* −3.7, 67 | +277.6, *z* 1.9, 227 | not met |
-| N2 | Students − mix of nine | −697.2, *z* −8.1, 41 | −798.0, *z* −5.2, 181 | not met |
-| N3 | Mix of ten (nine + students) − mix of nine | +281.4, *z* 10.1, 125 | +1,158.5, *z* 18.4, 350 | met |
-| N4 | Loss-stay index, both samples (482 people) | +176.4 (21.6), *z* 8.2, 281 | | met |
-| N5 | Forward network − NOVA, forward | +479.2, *z* 4.3, 99 | +323.1, *z* 1.8, 246 | met |
-
-**N4's index.** For each person: the students' mean gain over NOVA per choice on choices that stayed on the deck after a net loss, minus the same after a net gain. A positive index means the networks' edge is larger after losses. The 118 people with no stay of one kind were left out.
-
-**More from the same run.** The students took .31 (162) and .47 (438) of the mix of ten's shared weight. In N5, the network trained on the 162, who all played payoff scheme 2, beat NOVA in the 438 only for the people who played scheme 2 (+332.8, *z* 3.2; scheme 1 −41.8, *z* −0.6; scheme 3 +32.1, *z* 0.3).
-
-**Centaur** ([Binz et al., 2025](https://doi.org/10.1038/s41586-025-09215-4)), forward scores on the 104 people not in its training data (17 from the 162, 87 from the 440). Probability of the choice made: Centaur .439 and .407, the mix of eight .384 and .367. Centaur did better than the mix for 17 of 17 and 79 of 87. Its edge over NOVA per choice was largest after a loss when the person stayed (+0.68 nats, 95% interval 0.55 to 0.81, 88 people) and smallest after a loss when the person switched (+0.02).
-
-**Sources.** [registered tests](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/rnn/real_results.txt) · Centaur: [162](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_horstmann_centaur.txt), [440](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_replication_centaur.txt), [by situation](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt) · code: [networks](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/rnn/igt_rnn.py), [scoring](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/64_rnn_score.R)
-
-```{=html}
-</details>
-```
-
-## Building what the networks found into NOVA
-
-::: status
-three preregistered addenda · results in
-:::
-
-Where the networks beat NOVA pointed to two candidates, each one parameter more. **Habit** is a pull toward each deck that grows every time the deck is chosen and never fades. A **loss chaser** is a pull to stay on a deck after a loss. I built both on the larger sample of 438 and chose between them by a rule fixed before fitting. Habit helped (*z* = 3.2) and the loss chaser did not (*z* = −0.1). With one parameter, habit recovered 46% of what the tiny networks had gained over NOVA on the same choices.
-
-Before testing habit anywhere else, I registered the predictions ([addendum](https://doi.org/10.17605/OSF.IO/HKAR9)). On the 162, NOVA + habit beat NOVA, a close call (*z* = 1.7; [results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/9d64caf847cb99ec62515344bb60c462bef6c8a5/output/pooled/nova_variants_horstmann.txt)). Added to the stacked mix, it gained nothing (*z* = 0.2). Checks on simulated players showed that the fits understate habit and cannot pin down its weight person by person, so I describe habit only for the group.
-
-Then came data from outside the pool, named and registered before I downloaded them ([addendum](https://doi.org/10.17605/OSF.IO/KVMXS)): 125 people from [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849), 47 healthy controls and 78 people in long-term abstinence from amphetamine or heroin, on a version of the task whose losses grow over the session. All three predictions were met ([results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/9d64caf847cb99ec62515344bb60c462bef6c8a5/output/outside/ahn2014_results.txt)). Habit beat NOVA (*z* = 1.9), adding the networks improved the mix (*z* = 10.4), and NOVA with the networks beat the mix of nine models (*z* = 5.6). One pattern I did not predict: habit's gain came from the two groups of former users, not from the controls. It fits the idea that addiction moves control from goals to habits ([Everitt & Robbins, 2005](https://doi.org/10.1038/nn1579)), but it is a pattern to test, not a finding.
-
-{{< include _habit_fig.qmd >}}
-
-NOVA + habit still misses two things in both samples. People rarely go back to the deck they just left, and the longer they stay on a deck, the more likely they are to stay. NOVA's pull away from the last deck predicts the opposite of the first: ping-pong between two decks. I tested two replacements for that pull, both registered before either was fit ([addendum](https://doi.org/10.17605/OSF.IO/ETR4G)): a choice kernel that builds up over a run ([Wilson & Collins, 2019](https://doi.org/10.7554/eLife.49547)), and **Ping Pong**, which also pushes away from the deck just left. Neither helped (*z* = −0.2 and −3.8; [results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/9d64caf847cb99ec62515344bb60c462bef6c8a5/output/pooled/pingpong_replication438.txt)), so NOVA + habit stays as it is. The returns people avoid came mostly after a loss on that deck, so the loss seems to linger in the deck's value, not in a trace of the choice.
-
-Habit matters most when each choice is predicted only from the ones before it, the way Centaur was tested. There NOVA + habit beat NOVA for 121 of 162 people (*z* = 8.1) and 298 of 438 (*z* = 9.5), and on its own it matched the mix of eight models in the 162. But it closed only 6–8% of NOVA's gap to Centaur, which stays far ahead.
-
-What is left points to the next project. Within the same people, losses lose their grip over a session: early on, people leave a deck after a loss more than NOVA predicts, and late in the session they stay more (*z* = 5.9 in the 438, weaker in the 162). Habit barely changes this. Late in the session, people also keep moving toward deck C while every model levels off. Both suggest that with practice, choices come to follow past choices more than outcomes. NOVA cannot change that way during a session, and a model that can is part of what comes next.
-
-```{=html}
-<details class="spec">
-<summary>Details: methods, numbers and sources</summary>
-```
-
-**Habit.** NOVA + habit adds β~H~ × *n*~j~(*t*) / 100 to deck *j*'s value, where *n*~j~(*t*) is how many times deck *j* has been chosen before trial *t*. It never decays. The **loss chaser** instead adds a pull to stay on a deck after a net loss on it. Each adds one parameter.
-
-**Build, 438 people, by a rule fixed before fitting** ([results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_replication438.txt)). NOVA + habit − NOVA: +126.8 (SE 39.9), *z* = 3.2, better for 223 of 438. Loss chaser − NOVA: −2.3 (SE 31.3), *z* = −0.1. Habit's +126.8 is 46% of the students' +277.6 over the same NOVA fits. Per choice it is small: the probability of the choice made rose from .3829 to .3841.
-
-**Registered tests.** [HKAR9](https://doi.org/10.17605/OSF.IO/HKAR9) tested habit on the 162 and on simulated players; [KVMXS](https://doi.org/10.17605/OSF.IO/KVMXS) on [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849), 125 people on a version whose losses grow over the session; [ETR4G](https://doi.org/10.17605/OSF.IO/ETR4G) chose between two replacements for NOVA's perseverance, on the 438.
-
-| | Test | Result | |
-|:----|:------------------------------------------|:------------------------------|:----------|
-| T1 | NOVA + habit − NOVA, the 162 | +41.5 (24.6), *z* 1.69, 85 of 162 | met |
-| T1b | Mix of nine with NOVA + habit − with NOVA, the 162 | +1.1 (7.3), *z* 0.16, 79 of 162 | not met |
-| R1 | Habit found in players simulated with habit | *z* 0.92 | failed |
-| R2 | β~H~ recovered: Spearman ≥ .5, group mean within 25% | .56; 1.03 against 1.38 | failed |
-| R3 | No habit found in players simulated without it | *z* −2.21 | passed |
-| T2 | NOVA + habit − NOVA, Ahn et al. | +38.4 (20.5), *z* 1.87, 65 of 125 | met |
-| S1 | Mix of ten − mix of nine, Ahn et al. | +340.1 (32.8), *z* 10.36, 109 of 125 | met |
-| S2 | NOVA and the students − mix of nine, Ahn et al. | +255.8 (46.0), *z* 5.57, 90 of 125 | met |
-| | Choice kernel − NOVA + habit, the 438 | −11.8 (64.0), *z* −0.18 | no help |
-| | Ping Pong − NOVA + habit, the 438 | −518.5 (136.4), *z* −3.80 | no help |
-
-Because R1 and R2 failed, β~H~ is not read person by person; habit is described for the group. In Ahn et al., by group and not registered: controls −1.3 (*z* = −0.1), amphetamine +21.5 (*z* = 1.8), heroin +18.1 (*z* = 1.7); the difference between groups has not been tested. Both Ping Pong candidates have a choice trace with its own rate and weight: after each choice every deck's trace fades and the chosen deck's grows ([Wilson & Collins, 2019](https://doi.org/10.7554/eLife.49547)). In Ping Pong, the trace of the deck just left changes sign. Neither helped, so by the registered rule NOVA + habit stays, and its test on Ahn et al. was not run.
-
-**Forward** ([162](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_horstmann_prior-replication438_habit.rds), [438](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_replication438_habit.rds)). NOVA + habit − NOVA: +131.9 (SE 16.4), *z* = 8.05, better for 121 of 162; +296.4 (SE 31.2), *z* = 9.51, better for 298 of 438. Against the mix of eight: −0.1 (*z* = 0.0) in the 162, −356.3 (*z* = −4.8) in the 438. On the 104 people Centaur never saw, habit closed 18.6 of NOVA's 241.2 nats behind Centaur in the 17 (7.7%) and 53.9 of 962.2 in the 87 (5.6%) ([17](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_horstmann_prior-replication438_habit_centaur.txt), [87](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_replication_habit_centaur.txt)).
-
-**What is left (exploratory).** Within each person, NOVA's miss on staying after a loss (stayed − predicted) rose from the first third of the session to the last: +0.090 (SE 0.015), *z* = 5.9, in 387 people of the 438; +0.043, *z* = 1.7, in 127 of the 162; with habit, +0.080, *z* = 5.2 ([438](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_replication438.txt), [162](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_horstmann.txt)). Share of choices on deck C in trials 81–100, in the 438: observed .305; ORL + α .264, NOVA .248, NOVA + habit .239 ([blocks of 20 trials](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/block_rates.txt)). Both samples have now been looked at for these patterns, so neither can test them.
-
-**Sources.** results: [T1](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_horstmann.txt), [T1b](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_stack_horstmann.txt), [R1–R3](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/recovery_checks.txt), [T2, S1, S2](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/outside/ahn2014_results.txt), [Ping Pong](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/pingpong_replication438.txt) · code: [habit](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/66_nova_variants.R), [Ping Pong](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/68_pingpong.R)
-
-```{=html}
-</details>
-```
 
 ## Next
 
-### One learner for many tasks
+::: proj
+### [One learner for many tasks](research/next.qmd#one-learner-for-many-tasks)
+
+One small, readable network across a family of tasks.
 
 ::: status
-planned · preregistration in preparation
+planned
+:::
 :::
 
-The Iowa Gambling Task is one of a family of tasks in which people choose among options and learn from what they get: payoffs that drift, losses as well as gains, short and long runs of choices. Each task has its own models. I plan to train one small network across the family, with a single goal: to predict how people actually play, mistakes included, not how they should play. The network is a **disentangled RNN** ([Miller et al., 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/c194ced51c857ec2c1928b02250e0ac8-Abstract-Conference.html)): each hidden variable has a cost, so the network keeps only the ones that pay for themselves, and each one can be read like a model's parameter.
+::: proj
+### [Reading the learner from the brain](research/next.qmd#reading-the-learner-from-the-brain)
 
-Training uses open data only: a restless bandit, the Horizon task ([Wilson et al., 2014](https://doi.org/10.1037/a0038199)), a task with losses, and a task whose payoffs switch between stable and volatile periods ([Gagne et al., 2020](https://doi.org/10.7554/eLife.61387)). The registered tests ask whether the one network predicts each task as well as a network trained on that task alone, and better than that task's own model, and whether, without ever seeing the Iowa Gambling Task, it predicts people's choices in it better than a simple win-stay, lose-shift rule. Then the pieces it learned are added to NOVA one at a time and tested on Iowa Gambling Task data that stay unopened until a second registration.
-
-Paper 3 hands it specific questions: whether people fall into types of learner or differ along a few dimensions; why losses lose their grip over a session; why people avoid a deck they left after a loss; and whether habit matters more in addiction, tested on clinical data not yet used. If suitable clinical data are found, a last test asks whether what the models measure in each person separates patient and healthy groups better than plain scores, such as net gains and deck shares.
-
-### EEG: reading the learner's state from the brain
+Can EEG show what a person has learned, trial by trial?
 
 ::: status
-literature review done · planned
+planned
+:::
 :::
 
-With about 100 choices per person, behavior alone can only say so much about what someone is doing. The brain's response to feedback, the **reward positivity**, tracks prediction errors ([Sambrook & Goslin, 2015](https://doi.org/10.1037/bul0000006)), so part of the learner's state is there to read. The plan: fit the readable network from the project above to people's choices, so that its few hidden variables give each person's state on every trial; then decode those variables from EEG recorded on the same trials, with a **graph network** over the electrodes as the decoder. The strong test is whether the state read from EEG predicts the next choice better than behavior alone. A first search of the literature found work on each piece but not this combination; a systematic search comes before any claim that it is new.
-
-The decoding tests will be registered before any EEG is opened. Open data already exist: 59 people who did the Iowa Gambling Task during EEG recording, 200 choices each ([Chávez-Sánchez et al., 2026](https://doi.org/10.1038/s41597-026-06662-0); its choices are the unopened test set above, and its EEG stays unopened until this project's registration), 20 more on the same task ([Giustiniani et al., 2015](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4472228/)), and 53 hazardous drinkers and controls on a three-armed bandit ([Campbell & Cavanagh, 2023](https://doi.org/10.5334/cpsy.96)). A study of my own would follow, with a longer task or two sessions so that each person makes more choices.
-
-## Data
-
-All data are open. Most come from the "many labs" Iowa Gambling Task pool ([Steingroever et al., 2015](https://doi.org/10.5334/jopd.ak); [data](https://osf.io/8t7rm)), which combines ten studies: [Fridberg et al. (2010)](https://doi.org/10.1016/j.jmp.2009.10.002), not used because its sessions have 95 trials; [Horstmann et al. (2012)](https://doi.org/10.3389/fnins.2012.00061); [Kjome et al. (2010)](https://doi.org/10.1016/j.psychres.2009.11.024); [Maia & McClelland (2004)](https://doi.org/10.1073/pnas.0406666101); [Premkumar et al. (2008)](https://doi.org/10.1016/j.neuropsychologia.2008.01.022); [Steingroever et al. (2018)](https://doi.org/10.3758/s13423-017-1331-7); Steingroever, Wetzels and Wagenmakers (2011, unpublished, first released in the pool); [Wetzels et al. (2010)](https://doi.org/10.1016/j.jmp.2008.12.001); [Wood et al. (2005)](https://doi.org/10.1037/0882-7974.20.2.220); and [Worthy et al. (2013)](https://doi.org/10.3389/fpsyg.2013.00640). Outside the pool: [Ahn et al. (2014)](https://doi.org/10.3389/fpsyg.2014.00849). Code and every result file: [GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling).
+::: hubfoot
+[How results are scored](research/methods.qmd#how-results-are-scored) · [Data](research/methods.qmd#data) · [Code](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
+:::

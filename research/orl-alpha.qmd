@@ -1,0 +1,74 @@
+---
+title: "ORL + α"
+description: "Paper 1. Each extra dollar won or lost counts for a little less."
+---
+
+::: status
+[preprint (PDF)](../papers/hinojosa-orl-alpha-preprint.pdf) · [code and full write-up on GitHub](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
+:::
+
+::: finding
+The felt size of a win or a loss grows more slowly than its dollar amount. A learning model with that one change had the highest held-out score of the eight I compared, and met all five predictions I had written down for a second sample.
+:::
+
+::: {.jump role="navigation" aria-label="On this page"}
+[← All research](../research.qmd){.up} [The task](#the-task) [The finding](#the-finding) [Details](#details)
+:::
+
+## The task
+
+The **Iowa Gambling Task** asks people to draw cards from four decks. Two decks pay well at first but lose money over time, and two pay less but come out ahead. The task is widely used to study decision-making, including in addiction and other clinical conditions. **Computational models** split each person's choices into the processes behind them: how quickly they learn from wins and from losses, how strongly they stick with a deck, and how much they explore.
+
+```{=html}
+<figure class="igt-play">
+  <div class="igt-head"><span class="m">ORL + α</span> playing the Iowa Gambling Task <span class="live">live</span></div>
+  <div class="igt-grid" aria-hidden="true"></div>
+  <div class="igt-tally" aria-live="off"></div>
+  <figcaption class="fig-note">This is <strong>ORL + α</strong>, the model this research introduces, choosing 100 cards right now in your browser, one mark per card. Decks A <i class="s rect k0"></i> and B <i class="s circ k1"></i> pay $100 a card but lose more over time; C <i class="s tri k2"></i> and D <i class="s diam k3"></i> pay $50 and come out ahead. Its settings are drawn from the middle half of those fitted to the 162 participants, so every visit brings a new player.</figcaption>
+</figure>
+```
+
+## The finding
+
+I implemented three standard models and fit them to **162 healthy adults**, then tested a series of extensions, writing my predictions down before each analysis. The one that held up best restores **outcome curvature** to the ORL model: the felt size of a win or a loss grows more slowly than its dollar amount. Of eight models, **ORL + α** gave the highest held-out score, statistically tied with ORL-split, a version with separate perseverance after wins and after losses, with and without α. On a second sample of **70 people**, all five predictions written in advance were met.
+
+{{< include ../_alpha_fig.qmd >}}
+
+No single model described everyone well, though. Different people were predicted best by different models, which led to [paper 2](psychohistory-for-one.qmd).
+
+## Details
+
+```{=html}
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+```
+
+**Models.** The cross-validated comparison used eight models, each fit to each person by maximum likelihood: ORL ([Haines et al., 2018](https://doi.org/10.1111/cogs.12688)); ORL-split, with separate perseverance after gains and after losses; ORL + α and ORL-split + α; VSE ([Ligneul, 2019](https://doi.org/10.1371/journal.pcbi.1006989)) and VSE-split; EEF ([Yang et al., 2025](https://doi.org/10.3389/fpsyg.2025.1510151)); and win-stay/lose-shift ([Worthy et al., 2013](https://doi.org/10.3758/s13423-012-0324-9)).
+
+**The change.** ORL + α replaces each outcome *x* by its felt value *u*(*x*) = sign(*x*) × \|*x*\|^α^ before learning, with α between 0.01 and 2. At α = 1 it is ORL; below 1, larger outcomes count for less than their size.
+
+**Cross-validation, 162 people.** Summed held-out score, and the difference from ORL + α with its standard error:
+
+| Model | Held-out score | Difference (SE) |
+|:-------------------|----------:|------------:|
+| ORL + α | −16,455.5 | — |
+| ORL-split + α | −16,455.7 | −0.3 (66.3) |
+| ORL-split | −16,488.7 | −33.2 (97.6) |
+| ORL | −16,684.1 | −228.6 (89.4) |
+| Win-stay/lose-shift | −17,766.6 | −1,311.1 (155.1) |
+
+VSE, VSE-split and EEF scored far lower because a few people's folds collapsed: one held-out choice can cost thousands. Without the five people with a fold below −100, a cutoff chosen after seeing the results, ORL and its extensions kept the same order.
+
+**Held-out sample, 70 people.** Five predictions were written before any α model was fit to it, and all five were met. ORL + α predicted held-out choices better than ORL (+139.3, SE 60.7, *z* = 2.3; better for 48 of 70). α was below 1 for 62 of 70 (89%), more than the 55% that the fitting alone puts below 1 when the true α is 1 (by simulation; binomial *p* < .001). ORL-split + α and ORL + α differed by less than two standard errors (−15.9, SE 39.6). AIC favored ORL + α over ORL and over VSE.
+
+**Caution.** α is poorly measured in any one person. In simulation it recovered at *r* = .57 in ORL-split + α (recovery was not run for ORL + α itself), and 27% of estimates in the 162 and 33% in the 70 sit at the lower limit, 0.01, where only whether an outcome is a gain or a loss matters. Read the dot plot as a group pattern.
+
+**Sources.** [Paper 1 (PDF)](../papers/hinojosa-orl-alpha-preprint.pdf), Results · code: [cross-validation](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/35_cv_mle.R), [held-out test](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/41_heldout_alpha.R)
+
+```{=html}
+</details>
+```
+
+::: {.pn role="navigation" aria-label="More research"}
+[← All research](../research.qmd){.prev} [2. Psychohistory for One →](psychohistory-for-one.qmd){.next}
+:::

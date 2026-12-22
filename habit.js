@@ -208,7 +208,7 @@
   function init() {
     var fig = document.querySelector(".hb");
     if (!fig) return;
-    fetch("habit.json").then(function (r) { return r.json(); })
+    fetch("/habit.json").then(function (r) { return r.json(); })
       .then(function (d) { build(fig, d); })
       .catch(function () { var r = fig.querySelector(".hb-read"); if (r) r.textContent = "Could not load the data for this figure."; });
   }

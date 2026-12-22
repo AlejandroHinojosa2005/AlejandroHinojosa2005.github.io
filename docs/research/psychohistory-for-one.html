@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Paper 2. A mix of models predicts a person better than any one of them.">
+
+<title>Psychohistory for One – Alejandro Hinojosa</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4dcde7aeaa0fcc7cc32482bec75adff5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8f6e81db1599d3d89001d09ac3c7d4ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="icon" type="image/svg+xml" href="../favicon-olive.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-olive-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script src="../igt.js" defer=""></script>
+<script src="../predict.js" defer=""></script>
+<script src="../habit.js" defer=""></script>
+<script src="../research.js" defer=""></script>
+
+
+<link rel="stylesheet" href="../fonts.css">
+<meta property="og:title" content="Psychohistory for One – Alejandro Hinojosa">
+<meta property="og:description" content="Paper 2. A mix of models predicts a person better than any one of them.">
+<meta property="og:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta property="og:site_name" content="Alejandro Hinojosa">
+<meta property="og:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+<meta name="twitter:title" content="Psychohistory for One – Alejandro Hinojosa">
+<meta name="twitter:description" content="Paper 2. A mix of models predicts a person better than any one of them.">
+<meta name="twitter:image" content="https://alejandrohinojosa.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Alejandro Hinojosa, A Website: a curious mind in search of truth">
+</head>
+
+<body class="nav-fixed page-research fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Alejandro Hinojosa</span>
+    </a>
+  </div>
+          <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../research.html"> 
+<span class="menu-text">research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../writing.html"> 
+<span class="menu-text">writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../recommendations.html"> 
+<span class="menu-text">recommendations</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">about</span></a>
+  </li>  
+</ul>
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Psychohistory for One</h1>
+</div>
+
+<div>
+  <div class="description">
+    Paper 2. A mix of models predicts a person better than any one of them.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="status">
+<p><a href="../papers/hinojosa-psychohistory-for-one-draft.pdf">draft (PDF)</a> · <a href="https://doi.org/10.17605/OSF.IO/U86SY">registration</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling">code</a></p>
+</div>
+<div class="finding">
+<p>No single model fits everyone, so I mixed eight of them. The mix predicted people’s choices better than the best single model, and people also seem to switch strategies partway through. I found both in 162 people. Then I registered the predictions and tested them on 440 others: all ten were met.</p>
+</div>
+<div class="jump" role="navigation" aria-label="On this page">
+<p><a href="../research.html" class="up">← All research</a> <a href="#mixing-models">Mixing</a> <a href="#switching-between-strategies">Switching</a> <a href="#one-model-from-two-nova">NOVA</a> <a href="#against-centaur">Centaur</a> <a href="#fitting-everyone-at-once">Not tested</a></p>
+</div>
+<div class="read">
+<p>A registered prediction is met when <em>z</em> is above 1.645. <a href="../research/methods.html">How results are scored →</a></p>
+</div>
+<section id="mixing-models" class="level2">
+<h2 data-anchor-id="mixing-models">Mixing models</h2>
+<p>Picking one winning model throws away what the others get right. <strong>Stacking</strong> (<a href="https://doi.org/10.1214/17-BA1091">Yao et al., 2018</a>) keeps all of them: each choice gets a probability from a weighted average of the eight models’ predictions, with the weights chosen to predict held-out choices as well as possible. When one model is badly wrong about a choice, the others catch it.</p>
+<p>One shared mix predicted held-out choices better than the best single model, ORL + α, for <strong>124 of 162</strong> people (<em>z</em> = 7.3). Across all held-out choices, the choice a person made was on average <strong>3.7% more probable</strong> under the mix.</p>
+<figure class="weights figure" aria-label="Bar chart of the weight each model gets in the shared stacking mix of the registered replication.">
+<div class="wrow"><span class="wlabel">VSE-split</span><span class="wtrack"><span class="wbar" style="width:93.6%"></span></span><span class="wval">.234</span></div>
+<div class="wrow"><span class="wlabel">ORL + α</span><span class="wtrack"><span class="wbar" style="width:78.4%"></span></span><span class="wval">.196</span></div>
+<div class="wrow"><span class="wlabel">ORL-split + α</span><span class="wtrack"><span class="wbar" style="width:68.4%"></span></span><span class="wval">.171</span></div>
+<div class="wrow"><span class="wlabel">VSE</span><span class="wtrack"><span class="wbar" style="width:46.4%"></span></span><span class="wval">.116</span></div>
+<div class="wrow"><span class="wlabel">EEF</span><span class="wtrack"><span class="wbar" style="width:44.4%"></span></span><span class="wval">.111</span></div>
+<div class="wrow"><span class="wlabel">ORL-split</span><span class="wtrack"><span class="wbar" style="width:30.8%"></span></span><span class="wval">.077</span></div>
+<div class="wrow"><span class="wlabel">win-stay/lose-shift</span><span class="wtrack"><span class="wbar" style="width:24.0%"></span></span><span class="wval">.060</span></div>
+<div class="wrow"><span class="wlabel">ORL</span><span class="wtrack"><span class="wbar" style="width:14.4%"></span></span><span class="wval">.036</span></div>
+<figcaption class="fig-note">Weight each model gets in the shared mix of the registered replication (440 people; the weights add up to 1). VSE-split, a version of VSE in which a loss changes how soon a deck is chosen again, gets the most weight, although on its own it was one of the weakest models in the 162: it gets right some choices the other models miss. ORL itself gets little once its extensions are in the mix. <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt">Source</a>.</figcaption>
+</figure>
+<p>People also differ in their mix. Each person’s own weights are noisy, so I moved them 30% of the way toward the shared mix, a share chosen by cross-validation. These personal weights predicted better still (<em>z</em> = 4.3). The differences are real, but 100 choices are too few to pin down anyone’s mix exactly.</p>
+<p>In a <strong>preregistered replication</strong> with <strong>440 participants</strong> from the other studies in the data pool (<a href="https://doi.org/10.17605/OSF.IO/U86SY">registration</a>), all ten predictions were met. The shared mix beat ORL + α for <strong>328 of 440</strong> people (<em>z</em> = 12.5), and personal weights shrunk toward it predicted better still (<em>z</em> = 7.3). I call the whole procedure <strong>Seldon</strong>: predictions scored on held-out choices, the mix, the shrinkage toward the group, and the tests of switching below.</p>
+<figure class="wp figure" aria-label="Play the Iowa Gambling Task while eight models guess each choice">
+  <div class="igt-head">Play the task: <span class="m">eight models guess your next card</span> <span class="live">live</span></div>
+  <p class="wp-lede">Pick a deck. Before each choice, every model gives each deck a chance. The farther right a model runs, the more chance it gave the cards you actually took.</p>
+  <div class="wp-game">
+    <div class="wp-decks"></div>
+    <div class="wp-result" aria-live="polite"><span class="wp-out">Choose a deck to start.</span><span class="wp-bank">bank <b>$2,000</b></span></div>
+    <div class="wp-grid" aria-hidden="true"></div>
+    <div class="wp-controls"><button type="button" class="wp-watch">Watch a simulated player</button><button type="button" class="wp-real">Watch a real player</button><button type="button" class="wp-reset">Start over</button></div>
+  </div>
+  <div class="wp-board">
+    <div class="wp-board-head"><span class="t">Who predicts you best?</span><span class="wp-count">no choices yet</span></div>
+    <p class="wp-sub">Average chance each model gave the choices you made. The line marks guessing (25%).</p>
+    <div class="wp-race"></div>
+    <p class="wp-reveal" hidden=""></p>
+  </div>
+  <figcaption class="fig-note">Each model plays with the median settings fitted to the 162 participants; the mix combines all eight with the weights fitted to 440 people in the preregistered replication. Guessing at random scores 25%. The decks pay as in the original task (Bechara et al., 1994). Nothing you click leaves your browser. <em>Watch a real player</em> replays one of 40 people from a study Centaur never saw (<a href="https://doi.org/10.1073/pnas.0406666101">Maia &amp; McClelland, 2004</a>), with each model's predictions from the paper, refit after every choice; when the replay ends, one more contestant is revealed.</figcaption>
+</figure>
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+<p><strong>Registered tests</strong> (<a href="https://doi.org/10.17605/OSF.IO/U86SY">registration U86SY</a>). Each cell gives Σ<em>d</em> in nats (SE), <em>z</em>, and the number of people with <em>d</em> &gt; 0. Each idea was found in the 162; the 440 is the registered test.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 37%">
+<col style="width: 24%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: left;">162</th>
+<th style="text-align: left;">440</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">H1</td>
+<td style="text-align: left;">Shared mix − ORL + α</td>
+<td style="text-align: left;">+583.4, <em>z</em>&nbsp;7.3, 124</td>
+<td style="text-align: left;">+1,538.1&nbsp;(122.6), <em>z</em>&nbsp;12.5, 328</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">H1b</td>
+<td style="text-align: left;">Shared mix − ORL + α hedged with a guess</td>
+<td style="text-align: left;">+347.9, <em>z</em>&nbsp;7.1, 112</td>
+<td style="text-align: left;">+898.1&nbsp;(77.5), <em>z</em>&nbsp;11.6, 308</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">H2</td>
+<td style="text-align: left;">Personal weights − shared mix</td>
+<td style="text-align: left;">+90.9, <em>z</em>&nbsp;4.3, 97</td>
+<td style="text-align: left;">+249.3&nbsp;(34.2), <em>z</em>&nbsp;7.3, 269</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How large.</strong> H1 in the 440 is 3.5 nats per person, or 0.035 per scored choice. Across all held-out choices, the choice made was on average 3.6% more probable under the mix (geometric mean), and 2.2% for the median person; in the 162, 3.7% and 2.7%.</p>
+<p><strong>The hedge (H1b).</strong> A mix could win only by never being too sure. H1b compares it with ORL + α mixed with a random guess, (1 − ε) × <em>p</em><sub>ORL+α</sub> + ε/4, with ε fit the way the weights are. The mix still won.</p>
+<p><strong>Sensitivity analyses.</strong> Every registered test held without the 16 people with a held-out fold below −100 (<em>N</em> = 424; <em>z</em> from 4.4 to 12.9), without the two 150-trial studies (<em>N</em> = 342), and without the two duplicated records (<em>N</em> = 438). The mix beat ORL + α in each of the eight studies. With a Bonferroni correction for the ten registered predictions (<em>z</em> &gt; 2.58), nine would still be met.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-psychohistory-for-one-draft.pdf">paper 2, draft (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt">registered tests</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt">the 162 and the sizes</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log58_duplicates.txt">without the duplicates</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/46_prereg_stacking.R">code</a></p>
+</details>
+</section>
+<section id="switching-between-strategies" class="level2">
+<h2 data-anchor-id="switching-between-strategies">Switching between strategies</h2>
+<p>A fixed mix assumes a person’s mix stays the same all session. A <strong>switching</strong> model lets one strategy be “in charge” of a run of choices before another takes over. It beat the fixed mix (<em>z</em> = 5.3), and it lost that edge when each person’s choices were shuffled, so the gain depends on the order of the choices. The best fit redrew the strategy in charge about once every <strong>19 trials</strong> (16 in the replication).</p>
+<p>In the replication, switching again beat the fixed mix (<em>z</em> = 6.6) and again needed the choices in their real order (<em>z</em> = 6.4). On simulated players who never switch, the method found no switching, so the gain is not an artifact of the method. Two cautions from exploratory follow-ups: part of the gain comes from runs of near-random choice, lapses rather than changes of strategy, and with 100 choices the method cannot say exactly when a switch happens.</p>
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+<p><strong>Model.</strong> A hidden Markov model over the eight models. One model is in charge of each choice, and which one is inferred from the choices. After each choice, with probability δ, the model in charge is redrawn from the mix’s weights; otherwise it stays. At δ = 1 this is the fixed mix. δ was fit on nine tenths of the people and scored on the rest: .053 in the 162, and .055 to .068 across the ten groups of the 440. 1/δ is the mean time between redraws. A redraw can return the same model, so a model’s runs last longer than that.</p>
+<p><strong>Registered tests</strong>, as above:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 37%">
+<col style="width: 24%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: left;">162</th>
+<th style="text-align: left;">440</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">H3</td>
+<td style="text-align: left;">Switching − fixed mix</td>
+<td style="text-align: left;">+99.6, <em>z</em>&nbsp;5.3, 110</td>
+<td style="text-align: left;">+172.8&nbsp;(26.1), <em>z</em>&nbsp;6.6, 263</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">H4</td>
+<td style="text-align: left;">Switching − the same on shuffled trials</td>
+<td style="text-align: left;">+83.5, <em>z</em>&nbsp;5.3, 98</td>
+<td style="text-align: left;">+141.5&nbsp;(22.2), <em>z</em>&nbsp;6.4, 270</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">H5</td>
+<td style="text-align: left;">Personal switching − personal weights</td>
+<td style="text-align: left;">+32.3, <em>z</em>&nbsp;2.8, 93</td>
+<td style="text-align: left;">+67.6&nbsp;(14.2), <em>z</em>&nbsp;4.8, 258</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">H7</td>
+<td style="text-align: left;">Switching − weights that drift</td>
+<td style="text-align: left;">+89.6, <em>z</em>&nbsp;4.7, 103</td>
+<td style="text-align: left;">+176.2&nbsp;(26.9), <em>z</em>&nbsp;6.5, 257</td>
+</tr>
+</tbody>
+</table>
+<p>H4 puts each person’s trials in one random order, the same for all eight models: any gain that does not depend on order is shared by both, so only the gain from order is left. In H7, the weights move along a fitted curve from a set of early weights to a set of late weights, a gradual change with no switching back.</p>
+<p><strong>Simulated players (H6, registered).</strong> Each of the 162 gave two simulated players who drew every choice from a fresh mix, with no switching (<em>N</em> = 324). For them the switching model fit δ = 1 in every group, and its gains per person were 0.000 over the fixed mix, 0.001 over shuffled trials and 0.013 for personal switching, against 0.615, 0.515 and 0.199 in the real 162 (<em>z</em> = 5.3, 5.3 and 2.6).</p>
+<p><strong>Not registered.</strong> On 162 players simulated <em>with</em> switching at δ = .053, the gain over the fixed mix was 0.13 nats per person (95% interval −0.05 to 0.30), and δ came out at .035. With 100 choices, the method finds real switching only weakly.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-psychohistory-for-one-draft.pdf">paper 2, draft (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/prereg/log48.txt">registered tests</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt">the 162 and the simulations</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/47_prereg_switching.R">code</a></p>
+</details>
+</section>
+<section id="one-model-from-two-nova" class="level2">
+<h2 data-anchor-id="one-model-from-two-nova">One model from two: NOVA</h2>
+<div class="status">
+<p>exploratory · predictions written in advance and met in the replication of 440</p>
+</div>
+<p>VSE says people are drawn back to decks they haven’t chosen in a while. ORL says they keep away from decks they just chose. These are the same term: VSE’s exploration bonus is mathematically identical to ORL’s perseverance with a negative weight, apart from a constant that is the same for every deck and so changes no choice. Drag VSE’s recovery rate: when it matches ORL’s decay, the two curves are the same curve.</p>
+<figure class="wp-curve figure">
+  <div class="wp-key" aria-hidden="true"><span><i class="orl"></i>ORL: perseverance below 0</span><span><i class="vse"></i>VSE: exploration bonus</span></div>
+  <svg viewbox="0 0 640 250" role="img" aria-label="ORL's perseverance and VSE's exploration bonus plotted against trials since a deck was last chosen"></svg>
+  <div class="wp-ctl"><label for="wp-eta">VSE recovery rate</label><input type="range" id="wp-eta" min="0.05" max="0.95" step="0.01" value="0.2"><span class="wp-read"></span><span class="wp-same">Same curve</span></div>
+  <figcaption class="fig-note wp-curve-note"></figcaption>
+</figure>
+<p>So a model that combines them needs that term only once. <strong>NOVA</strong> (Novelty, Outcome curvature, Value decay, Alternation) adds to ORL + α the two parts it lacked: optimism about decks not yet tried, and decay of the values of decks left alone. Fit one person at a time, NOVA predicts no better than ORL + α: with eight parameters and 100 choices, its fits fall apart for some people. Fit with a group prior, which shrinks each person’s settings toward the group’s, it beats ORL + α fit the same way (<em>z</em> = 6.4 in the replication of 440, predicted in advance). In the mix it is the most useful model: adding it improved the mix’s predictions (<em>z</em> = 5.4), and five models with NOVA beat all eight (<em>z</em> = 3.9), as predicted before the analysis was run. Even so, NOVA alone falls well short of the mix (<em>z</em> = −8.3), so one better model does not replace several.</p>
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+<p><strong>The identity.</strong> VSE’s exploration bonus for deck <em>j</em> resets to 0 when <em>j</em> is chosen; while it is not, the bonus closes a share η of its gap to a ceiling φ each trial. ORL’s perseverance PS<sub>j</sub> jumps when <em>j</em> is chosen and is multiplied by 1/(1 + <em>K</em>) each trial. If 1/(1 + <em>K</em>) = 1 − η, then on every trial and for every deck</p>
+<div class="eq">
+<p>(3<sup><em>c</em></sup> − 1) Explore<sub>j</sub>(<em>t</em>) = (3<sup><em>c</em></sup> − 1) φ − (3<sup><em>c</em></sup> − 1) φ (1 + <em>K</em>) PS<sub>j</sub>(<em>t</em>)</p>
+</div>
+<p>The left side is VSE’s exploration term as it enters the choice rule. The first term on the right is the same for every deck, so it changes no probability. The second is ORL’s perseverance term, β<sub>P</sub> PS<sub>j</sub>, with β<sub>P</sub> = −(3<sup><em>c</em></sup> − 1) φ (1 + <em>K</em>), which is negative when φ and <em>c</em> are positive. The condition is not a special case: any η below 1 is matched by <em>K</em> = η / (1 − η). A script checked the identity on every choice of all 602 people with random parameters, and a proof in Lean shows it for every possible sequence of choices.</p>
+<p><strong>NOVA.</strong> ORL + α plus two parts: a starting value <em>Q</em><sub>0</sub> for every deck, optimism about decks not yet tried (<a href="https://doi.org/10.1016/j.neuron.2022.05.025">Cockburn et al., 2022</a>), and decay of the values of decks not chosen, each keeping a share ρ per trial. Eight parameters: <em>A</em><sub>rew</sub>, <em>A</em><sub>pun</sub>, <em>K</em>′, β<sub>F</sub>, β<sub>P</sub>, α, <em>Q</em><sub>0</sub> and ρ. It was built on the 162. Nine predictions for the 440 were committed before that sample was scored, and all nine were met.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 22%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Comparison</th>
+<th style="text-align: left;">162</th>
+<th style="text-align: left;">440</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NOVA − ORL + α, each person fit alone</td>
+<td style="text-align: left;">−55.8, <em>z</em>&nbsp;−0.4</td>
+<td style="text-align: left;">−284.1&nbsp;(275.8), <em>z</em>&nbsp;−1.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NOVA − ORL + α, both with a group prior</td>
+<td style="text-align: left;">+228.8, <em>z</em>&nbsp;4.6</td>
+<td style="text-align: left;">+462.2&nbsp;(71.9), <em>z</em>&nbsp;6.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Shared mix with NOVA − mix of eight</td>
+<td style="text-align: left;">+82.1, <em>z</em>&nbsp;4.0</td>
+<td style="text-align: left;">+160.3&nbsp;(29.8), <em>z</em>&nbsp;5.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mix of five with NOVA − mix of eight</td>
+<td style="text-align: left;">+75.7, <em>z</em>&nbsp;3.3</td>
+<td style="text-align: left;">+133.6, <em>z</em>&nbsp;3.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NOVA alone&nbsp;(group prior) − mix of eight</td>
+<td style="text-align: left;">−184.6, <em>z</em>&nbsp;−3.7</td>
+<td style="text-align: left;">−641.9, <em>z</em>&nbsp;−8.3</td>
+</tr>
+</tbody>
+</table>
+<p>NOVA was predicted not to beat ORL + α when each person is fit alone (first row) and not to beat the mix of eight (last row); both predictions were met. NOVA got the largest weight in the mix of nine: .36 in the 162 and .33 in the 440.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-psychohistory-for-one-draft.pdf">paper 2, draft (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/56_identity_check.R">identity check</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/proofs/Identity.lean">Lean proof</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/predictions/nova_replication.md">predictions</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt">numbers</a></p>
+</details>
+</section>
+<section id="against-centaur" class="level2">
+<h2 data-anchor-id="against-centaur">Against Centaur</h2>
+<div class="status">
+<p>exploratory</p>
+</div>
+<p>How much is left to find? As a benchmark I ran <strong>Centaur</strong>, a language model with 70 billion parameters, fine-tuned on choices from 160 experiments (<a href="https://doi.org/10.1038/s41586-025-09215-4">Binz et al., 2025</a>). On the 104 participants it never saw, predicting each choice only from the ones before it, it gave the choice people made 41% on average, against 37% for the mix of all eight models, and it beat the mix for 96 of them. Its edge over NOVA is largest after losses and when people stay with a deck.</p>
+<p>So why not just use Centaur? A model’s parameters are worth something only if they mean something: a learning rate or a pull toward the last deck can be measured in a person and compared between groups. Centaur’s 70 billion parameters can’t be read that way. How it reaches a prediction is still a black box, the problem mechanistic interpretability works on, so it can say what a person will do but not why. The gap between it and the models measures what the models still miss. <a href="../research/weight-of-past-choices.html">Paper 3</a> looks for it with networks small enough to read.</p>
+<details class="spec">
+<summary>Details: numbers and sources</summary>
+<p><strong>Centaur</strong> (<a href="https://doi.org/10.1038/s41586-025-09215-4">Binz et al., 2025</a>), forward scores on the 104 people not in its training data (17 from the 162, 87 from the 440). Probability of the choice made: Centaur .439 and .407, the mix of eight .384 and .367. Centaur did better than the mix for 17 of 17 and 79 of 87. Its edge over NOVA per choice was largest after a loss when the person stayed (+0.68 nats, 95% interval 0.55 to 0.81, 88 people) and smallest after a loss when the person switched (+0.02).</p>
+<p><strong>Sources.</strong> Centaur: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_horstmann_centaur.txt">162</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_replication_centaur.txt">440</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/figures/paper2/log60.txt">by situation</a></p>
+</details>
+</section>
+<section id="fitting-everyone-at-once" class="level2">
+<h2 data-anchor-id="fitting-everyone-at-once">Fitting everyone at once</h2>
+<div class="status">
+<p>preregistered addendum · stopped, not tested</p>
+</div>
+<p>I also registered seven predictions about a fuller way to fit the group, a hierarchical Bayesian model in Stan (<a href="https://osf.io/9fe4t">addendum</a>). Fits of both NOVA and ORL + α failed the convergence rule I had set in advance, so all seven count as not tested, neither met nor failed, and I stopped the runs.</p>
+<details class="spec">
+<summary>Details: methods, numbers and sources</summary>
+<p><strong>Setup</strong> (<a href="https://osf.io/9fe4t">addendum</a>, registered November 27, 2026). Eight models, the seven learning models and NOVA, fit to all people at once in Stan, in the style of hBayesDM (<a href="https://doi.org/10.1162/CPSY_a_00002">Ahn et al., 2017</a>). Group means had Normal(0, 1) priors, on the probit scale for bounded parameters; group spreads had half-Normal(0, 0.2) priors for bounded parameters and half-Cauchy(0, 1) priors for the others. Each fit ran four chains of 1,000 warm-up and 1,000 sampling iterations (adapt_delta .95), on the same ten folds, and each held-out choice was scored by its posterior predictive probability.</p>
+<p><strong>The rule, fixed in advance.</strong> A fit passed if it had no divergent transitions and no R-hat above 1.05. A failed fit was rerun once, with 2,000 warm-up iterations and adapt_delta .99. If any fit of a model still had a group-level R-hat above 1.05, or more than 1% divergent transitions, that model’s predictions counted as not tested.</p>
+<p><strong>Result.</strong> In the 162, of 88 fits, 30 passed, 8 more passed on the rerun, 15 still failed only on some people’s parameters, and 34 failed at the group level; one more failed and was not rerun. In the 440, 11 of the first 56 fits passed, and all four reruns failed at the group level, among them NOVA’s (largest group-level R-hat 1.56) and ORL + α’s (1.050). That made all seven predictions not tested, and no remaining fit could change it.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-psychohistory-for-one-draft.pdf">Paper 2, draft (PDF)</a>, Table 3 · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/55_stan_fit.R">code</a></p>
+</details>
+<div class="pn" role="navigation" aria-label="More research">
+<p><a href="../research/orl-alpha.html" class="prev">← 1. ORL + α</a> <a href="../research/weight-of-past-choices.html" class="next">3. The Weight of Past Choices →</a></p>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!--
+Link previews: hovering over a link to another page of this site shows a small card with that page's
+shape art, title and first lines. It reads the page itself, so new pages and essays get previews with no
+extra work. An essay's preview uses its description: line if it has one, otherwise its first paragraph.
+Only on computers with a mouse (phones have no hover), and only for links in the page text, not the menu.
+-->
+<script>
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var C = { olive: "#74845A", clay: "#8A6A4F", slate: "#5F7C91", lavender: "#8B83BF", ochre: "#C47F4E", brick: "#A9533F" };
+  // Each section's shape and color, and the label shown above the title
+  var SECTIONS = {
+    "page-research": { shape: "rect", color: C.olive,    label: "research" },
+    "page-writing":  { shape: "circ", color: C.clay,     label: "writing" },
+    "page-recs":     { shape: "diam", color: C.slate,    label: "recommendations" },
+    "page-about":    { shape: "tri",  color: C.lavender, label: "about" },
+    "page-home":     { shape: "rect", color: C.clay,     label: "home" }
+  };
+  var OTHERS = [C.ochre, C.slate, C.brick, C.lavender, C.olive, C.clay].map(function (c) { return c.toUpperCase(); });
+
+  // One shape as SVG, sitting on the baseline (y = 84) with its left edge at x, w wide and h tall
+  function shape(kind, x, w, h, fill) {
+    var y = 84 - h, m = ' fill="' + fill + '" style="mix-blend-mode:multiply"';
+    if (kind === "circ") return '<circle cx="' + (x + w / 2) + '" cy="' + (84 - w / 2) + '" r="' + w / 2 + '"' + m + "/>";
+    if (kind === "tri")  return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + ",84 " + x + ',84"' + m + "/>";
+    if (kind === "diam") return '<polygon points="' + (x + w / 2) + "," + y + " " + (x + w) + "," + (y + h / 2) + " " + (x + w / 2) + ",84 " + x + "," + (y + h / 2) + '"' + m + "/>";
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + m + "/>";
+  }
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+
+  // The art: the four shapes, set like the home page's, with this section's shape in its color.
+  // The other three take other colors from the palette, picked by the link, so the same link always shows the same picture.
+  function art(sec, url, isBook, tint) {
+    var cols, main = (tint || sec.color).toUpperCase();
+    if (isBook) cols = { sq: C.slate, rect: C.lavender, circ: C.brick, last: C.olive };   // the book's cover
+    else {
+      var others = OTHERS.filter(function (c) { return c !== main; }), r = hash(url) % others.length;
+      others = others.slice(r).concat(others.slice(0, r));
+      var mainSlot = { rect: "rect", circ: "circ", tri: "last", diam: "last" }[sec.shape], j = 0;
+      cols = {}; ["sq", "rect", "circ", "last"].forEach(function (k) { cols[k] = k === mainSlot ? main : others[j++]; });
+    }
+    var s = 0.56, x = 150 - 125 * s, last = (sec.shape === "diam" && !isBook) ? "diam" : "tri";
+    var g = shape("rect", x, 26 * s, 26 * s, cols.sq) + shape("rect", x + 58 * s, 46 * s, 132 * s, cols.rect) +
+            shape("circ", x + 84 * s, 98 * s, 98 * s, cols.circ) + shape(last, x + 150 * s, (last === "diam" ? 88 : 100) * s, 88 * s, cols.last);
+    return '<svg viewBox="0 0 300 84" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' + g + "</svg>";
+  }
+
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function clip(t, n) { t = t.replace(/\s+/g, " ").trim(); return t.length > n ? t.slice(0, t.lastIndexOf(" ", n)) + " …" : t; }
+
+  var cache = {};
+  function info(url) {
+    if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var d = new DOMParser().parseFromString(html, "text/html");
+      var key = Object.keys(SECTIONS).filter(function (k) { return d.body.classList.contains(k); })[0] || "page-home";
+      var sec = SECTIONS[key], isBook = /\/book\//.test(url), isEssay = /\/writing\//.test(url);
+      var t = d.querySelector("h1.title") || d.querySelector("h1.name");
+      var desc = d.querySelector("#title-block-header .description");
+      var p = desc || [].filter.call(d.querySelectorAll("main p"), function (e) {
+        return !e.closest("blockquote, #title-block-header, .status, .hero, .book, .quarto-title-meta") && e.textContent.trim().length > 40;
+      })[0];
+      var date = d.querySelector("#title-block-header .date");
+      var label = isBook ? "the book" : isEssay ? "essay" + (date ? " · " + date.textContent.trim() : "") : sec.label;
+      return { sec: sec, isBook: isBook, title: esc(t ? t.textContent.trim() : d.title), text: p ? esc(clip(p.textContent, 150)) : "", label: label };
+    });
+    return cache[url];
+  }
+
+  var card = document.createElement("div");
+  card.className = "peek"; card.setAttribute("aria-hidden", "true");
+  document.body.appendChild(card);
+  var timer = null, current = null;
+
+  function place(a) {
+    var r = a.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, m = 12;
+    var left = Math.min(Math.max(m, r.left), window.innerWidth - w - m);
+    var top = r.bottom + 10;
+    if (top + h > window.innerHeight - m) top = r.top - h - 10;
+    card.style.left = left + "px"; card.style.top = Math.max(m, top) + "px";
+  }
+  function show(a, url) {
+    info(url).then(function (x) {
+      if (current !== a) return;
+      // An essay in the Writing list takes its topic's color, from the dot beside it
+      var dot = a.querySelector(".dot"), tint = dot && /#[0-9a-f]{6}/i.test(dot.getAttribute("style")) ? dot.getAttribute("style").match(/#[0-9a-f]{6}/i)[0] : null;
+      card.style.setProperty("--peek", tint || x.sec.color);
+      card.innerHTML = '<div class="peek-art">' + art(x.sec, url, x.isBook, tint) + '</div><div class="peek-body"><div class="peek-label">' + x.label +
+        '</div><div class="peek-title">' + x.title + "</div>" + (x.text ? '<div class="peek-text">' + x.text + "</div>" : "") + "</div>";
+      place(a); card.classList.add("on");
+    }).catch(function () {});
+  }
+  function hide() { clearTimeout(timer); current = null; card.classList.remove("on"); }
+
+  function target(a) {
+    if (!a || !a.closest("main") || a.closest(".topics")) return null;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto|tel):/.test(href)) return null;
+    var u = new URL(href, location.href);
+    if (u.origin !== location.origin) return null;
+    var path = u.pathname.replace(/\/$/, "/index.html"), here = location.pathname.replace(/\/$/, "/index.html");
+    if (path === here || !/\.html$/.test(path)) return null;
+    return u.origin + path;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var a = e.target.closest && e.target.closest("a"); if (!a || a === current) return;
+    var url = target(a); if (!url) return;
+    hide(); current = a; timer = setTimeout(function () { show(a, url); }, 350);
+  });
+  document.addEventListener("mouseout", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && a === current && !a.contains(e.relatedTarget)) hide();
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+<!--
+The name in the menu bar. At the top of a page it reads "Alejandro Hinojosa"; once you scroll, the rest of each name
+slides away behind its initial and it reads "AH". The menu bar stays at the top of the screen (pinned: true in
+_quarto.yml), so the way home is always one click away. Pointing at "AH" brings the full name back for a moment.
+Phones always show "AH", so the menu fits on one line. The styles are under "Name in the menu bar" in styles.scss.
+-->
+<script>
+(function () {
+  var title = document.querySelector(".navbar-title");
+  if (!title) return;
+  var name = title.textContent.trim(), words = name.split(/\s+/);
+  if (words.length < 2) return;
+
+  // Each initial stays; the rest of each word (and the space after the first) can fold away
+  title.innerHTML = words.map(function (w, i) {
+    return '<span class="i">' + w.charAt(0) + '</span><span class="f">' + w.slice(1) + (i < words.length - 1 ? " " : "") + "</span>";
+  }).join("");
+  title.classList.add("split");
+  var link = title.closest("a");
+  if (link) link.setAttribute("aria-label", name + ", home");
+
+  // Each folding part needs its exact width, so it can shrink smoothly from that width to nothing
+  var parts = title.querySelectorAll(".f");
+  function measure() {
+    parts.forEach(function (p) { p.style.setProperty("--w", "auto"); p.style.setProperty("--w", p.scrollWidth + "px"); });
+  }
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+  // Fold once the page has scrolled a little; unfold back near the top (two thresholds, so it doesn't flicker)
+  var short = false, waiting = false;
+  function update() {
+    waiting = false;
+    var y = window.scrollY, s = short ? y > 24 : y > 64;
+    if (s !== short) { short = s; document.body.classList.toggle("brand-short", s); }
+  }
+  window.addEventListener("scroll", function () { if (!waiting) { waiting = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alejandrohinojosa\.com");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Alejandro Hinojosa · 2026</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

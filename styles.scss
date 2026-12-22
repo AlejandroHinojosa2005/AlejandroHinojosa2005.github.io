@@ -135,7 +135,7 @@ a:hover, a:focus-visible { color: var(--accent); text-decoration-color: var(--ac
 .navbar .nav-link[href$="writing.html"] .menu-text::before { width: 0.56em; height: 0.56em; border-radius: 50%; }
 .navbar .nav-link[href$="recommendations.html"] .menu-text::before { width: 0.64em; height: 0.64em; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); vertical-align: -0.04em; }
 .navbar .nav-link[href$="about.html"] .menu-text::before { width: 0.64em; height: 0.56em; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.navbar .nav-link.active {
+.navbar .nav-link.active, .page-research .navbar .nav-link[href$="research.html"] {
   color: $ink !important;
   font-weight: 700;
   text-decoration: underline;
@@ -1010,3 +1010,58 @@ details.spec .eq { margin: 0.2rem 0 0.9rem; padding-left: 1.4rem; color: $ink; }
   details.spec table td, details.spec table th { white-space: nowrap; }
   details.spec table td:nth-child(2) { white-space: normal; min-width: 11rem; }
 }
+
+// Research section. The front page (research.qmd, .page-hub) lists the projects; each project has a page in research/.
+.page-hub main section.level2 > h2 { font-family: $font-family-sans-serif; font-weight: 400; font-size: 0.92rem; letter-spacing: 0.02em; color: darken($olive, 12%); margin: 2.4rem 0 0.7rem; }
+.page-hub main section.level2::before, .page-hub main section.level2::after { display: none !important; }
+.proj { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; column-gap: 1.6rem; padding: 1rem 0; border-top: 1px solid $rule; }
+.proj section, .proj > h3 { display: contents; }
+.proj h3 { grid-column: 1; font-size: 1.2rem; line-height: 1.35; margin: 0 0 0.25rem; }
+.proj h3 a { text-decoration: none; }
+.proj h3 a:hover, .proj h3 a:focus-visible { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent); }
+.proj p { grid-column: 1 / -1; margin: 0; line-height: 1.7; }
+.proj .status { grid-column: 2; grid-row: 1; text-align: right; margin: 0.2rem 0 0; }
+.hubfoot { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid $rule; font-size: 0.86rem; color: $muted; }
+@media (max-width: 767.98px) {
+  .proj { grid-template-columns: minmax(0, 1fr); }
+  .proj .status { grid-column: 1; grid-row: auto; text-align: left; margin-top: 0.3rem; }
+}
+
+// A project's page: the main finding in larger type, the row of links that stays at the top (research.js marks the
+// section being read), and the links to the projects before and after at the bottom.
+.finding p { font-size: 1.12rem; line-height: 1.8; color: $ink; }
+.read { font-size: 0.86rem; color: $muted; }
+.jump { position: sticky; top: var(--menu, 4rem); z-index: 5; margin: 1.6rem 0 1.4rem; background: $paper; border-bottom: 1px solid $rule; }
+.jump p { display: flex; gap: 0 1.3rem; margin: 0; padding: 0.55rem 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: 0.86rem; }
+.jump p::-webkit-scrollbar { display: none; }
+.jump a { color: $text; text-decoration: none; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.jump a:hover, .jump a:focus-visible { color: var(--accent); }
+.jump a.on { color: $ink; font-weight: 700; border-bottom-color: var(--accent); }
+.jump .up { color: $muted; }
+// A link to a section stops with its heading just under the row of links. Sections after the first start with the
+// four small shapes, which slide under the row, so they need less room
+.page-research main section[id] { scroll-margin-top: calc(var(--jump, 0px) + 0.6rem); }
+.page-research main section.level2 ~ section.level2 { scroll-margin-top: 0.9rem; }
+.page-research:not(.page-hub) main section.level2 > h2 { margin-top: 2.8rem; margin-bottom: 0.7rem; }
+.pn { margin-top: 3.2rem; padding-top: 1.1rem; border-top: 1px solid $rule; }
+.pn p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin: 0; font-family: $headings-font-family; font-weight: 700; }
+.pn a { text-decoration: none; }
+.pn .next { margin-left: auto; text-align: right; }
+
+// Paper 3's figure "Losses lose their grip" (_grip_fig.qmd, made by scripts/73_grip_site_fig.py in IGT-Modeling)
+.grip { margin: 2.2rem 0 2.4rem; }
+.grip .igt-head { margin-bottom: 0.5rem; }
+.gr-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 2rem; margin-top: 0.8rem; }
+.gr-name { font-size: 0.82rem; color: $muted; margin-bottom: 0.2rem; }
+.grip svg { display: block; width: 100%; height: auto; overflow: visible; }
+.grip svg text { font-family: $font-family-sans-serif; font-size: 10.5px; fill: $muted; }
+.grip svg text.v { font-weight: 700; fill: $ink; }
+.grip .g { stroke: $rule; stroke-width: 1; }
+.grip polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.grip polyline.people { stroke: $ink; } .grip polyline.habit { stroke: $olive; }
+.grip polyline.nova { stroke: $muted; stroke-dasharray: 5 4; }
+.grip .pt circle { stroke: $paper; stroke-width: 1.5; }
+.grip .pt.people circle { fill: $ink; } .grip .pt.habit circle { fill: $olive; } .grip .pt.nova circle { fill: $muted; }
+.grip .pt circle.hit { fill: transparent; stroke: none; }
+.wp-key i.k-hab { display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: $olive; }
+@media (max-width: 575.98px) { .gr-row { grid-template-columns: minmax(0, 1fr); } }

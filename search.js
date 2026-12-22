@@ -11,8 +11,12 @@
   // Add a line for a new place. A line whose link no longer exists on the site is skipped.
   var KEYWORDS = {
     "index.html": "home start",
-    "research.html": "orl alpha model iowa gambling task igt paper preprint demo code github",
-    "research.html#next": "rnn recurrent neural networks eeg plans future",
+    "research.html": "papers projects iowa gambling task igt research",
+    "research/orl-alpha.html": "orl alpha model iowa gambling task igt paper 1 preprint demo code github outcome curvature",
+    "research/psychohistory-for-one.html": "paper 2 seldon nova stacking mixing switching centaur play the task demo",
+    "research/weight-of-past-choices.html": "paper 3 rnn recurrent neural networks habit ping pong addiction",
+    "research/next.html": "disentangled rnn eeg plans future",
+    "research/methods.html": "scoring method data samples stacking cross-validation",
     "writing.html": "essays writing",
     "book/index.html": "book novel fiction young man's game chapters",
     "recommendations.html": "books reading list recommend",
@@ -20,7 +24,7 @@
     "about.html#contact": "contact email reach get in touch orcid github"
   };
   // The places shown when someone clicks into the box before typing, in this order
-  var SUGGESTED = ["research.html", "writing.html", "book/index.html", "recommendations.html", "about.html#contact"];
+  var SUGGESTED = ["research.html", "research/weight-of-past-choices.html", "writing.html", "book/index.html", "recommendations.html", "about.html#contact"];
 
   // How much each kind of match counts. Names and headings count most; words inside the text count a little,
   // so the search goes to places rather than acting like a find-on-page.
@@ -33,7 +37,7 @@
   // Each section's shape, color and label, as in the link previews (_peek.html)
   var C = { olive: "#74845A", clay: "#8A6A4F", slate: "#5F7C91", lavender: "#8B83BF", ochre: "#C47F4E", brick: "#A9533F", ink: "#33312E" };
   function kind(href) {
-    if (/^research\.html/.test(href)) return { shape: "rect", color: C.olive, label: "research" };
+    if (/^research(\.html|\/)/.test(href)) return { shape: "rect", color: C.olive, label: "research" };
     if (/^writing\//.test(href)) return { shape: "circ", color: C.clay, label: "essay" };
     if (/^writing\.html/.test(href)) return { shape: "circ", color: C.clay, label: "writing" };
     if (/^book\//.test(href)) return { shape: "circ", color: C.clay, label: "the book" };
