@@ -39,10 +39,10 @@ draft · [PDF](papers/hinojosa-psychohistory-for-one-draft.pdf)
 ::: proj
 ### [3. The Weight of Past Choices](research/weight-of-past-choices.qmd)
 
-Tiny neural networks showed what the models miss. Part of it is habit.
+Tiny networks show the models miss something. Part of it looks like habit.
 
 ::: status
-results in · writing
+draft · [PDF](papers/hinojosa-weight-of-past-choices-draft.pdf)
 :::
 :::
 
