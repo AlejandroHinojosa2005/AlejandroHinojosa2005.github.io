@@ -37,6 +37,8 @@ The models in papers 1 and 2 all have a learning rule built in. **Tiny recurrent
 
 Where the networks beat NOVA pointed to two candidates, each one parameter more. **Habit** is a pull toward each deck that grows every time the deck is chosen and never fades. A **loss chaser** is a pull to stay on a deck after a loss. I built both on the 438 and chose between them by a rule fixed before fitting. Habit helped (*z* = 3.2) and the loss chaser did not (*z* = −0.1). The gain was small, and of the same order as what the tiny networks had gained over NOVA on the same choices.
 
+Habit is added to NOVA's short pull from the last deck, not put in its place. That short pull brings some people back to the deck they just chose and pushes others away from it, and a count of all past choices cannot say which deck came last. With habit in its place, the model predicts far worse.
+
 {{< include ../_habit_fig.qmd >}}
 
 ## Where habit held up
@@ -66,7 +68,7 @@ So NOVA misses two things: steady likings, and something that grows with choosin
 
 {{< include ../_grip_fig.qmd >}}
 
-**People avoid a deck they just left after a loss.** I registered two replacements for NOVA's pull away from the last deck, a choice kernel and **Ping Pong** ([addendum](https://doi.org/10.17605/OSF.IO/ETR4G)). Neither helped (*z* = −0.2 and −3.8). The loss seems to linger in the deck's value, not in a memory of the choice.
+**People avoid a deck they just left after a loss.** I registered two replacements for NOVA's short pull from the last deck, a choice kernel and **Ping Pong** ([addendum](https://doi.org/10.17605/OSF.IO/ETR4G)). Neither helped (*z* = −0.2 and −3.8). The loss seems to linger in the deck's value, not in a memory of the choice.
 
 **People keep learning after the models stop.** Late in the session they are still moving toward deck C, while every model levels off.
 
