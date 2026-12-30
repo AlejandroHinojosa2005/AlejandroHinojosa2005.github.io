@@ -4,18 +4,16 @@ description: "Two planned projects. Nothing here has been tested yet."
 ---
 
 ::: {.jump role="navigation" aria-label="On this page"}
-[← All research](../research.qmd){.up} [One learner for many tasks](#one-learner-for-many-tasks) [Reading the learner from the brain](#reading-the-learner-from-the-brain)
+[← All research](../research.qmd){.up} [Learning from a language model](#learning-from-a-language-model) [Reading the learner from the brain](#reading-the-learner-from-the-brain)
 :::
 
-## One learner for many tasks
+## Learning from a language model
 
 ::: status
-planned · preregistration in preparation
+planned · a short paper
 :::
 
-Every task in which people choose and learn has its own models. I plan to train one small network across a family of these tasks, a **disentangled RNN** ([Miller et al., 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/c194ced51c857ec2c1928b02250e0ac8-Abstract-Conference.html)) whose few hidden variables can each be read like a model's parameter. The tests ask whether it predicts how people play each task as well as a network trained on that task alone, and whether it can predict choices in a task it has never seen.
-
-[Paper 3](weight-of-past-choices.qmd#what-is-still-missing) hands it three questions: why losses lose their grip over a session, why people avoid a deck they left after a loss, and whether habit matters more in addiction.
+Centaur, a large language model trained on people's choices, predicts them better than any of my models ([paper 2](psychohistory-for-one.qmd#against-centaur)). But nobody can say how it does it. It could still be useful as a teacher. Before each card, [Minitaur](https://huggingface.co/marcelbinz/Llama-3.1-Minitaur-8B), its smaller version, says how likely the person is to pick each of the four decks. The person shows only the one deck they picked. The test asks whether a small network, one whose parts can be understood, learns more from Minitaur's four probabilities than from the same people's own picks.
 
 ## Reading the learner from the brain
 
@@ -23,8 +21,8 @@ Every task in which people choose and learn has its own models. I plan to train 
 literature review done · planned
 :::
 
-With about 100 choices per person, behavior can only say so much about what someone is learning. The brain's response to feedback tracks prediction errors ([Sambrook & Goslin, 2015](https://doi.org/10.1037/bul0000006)), so part of the learner's state may be there to read in EEG. The strong test is whether the state read from the brain predicts a person's next choice better than their behavior alone.
+With about 100 choices per person, behavior can only say so much about what someone is learning. The brain's response to feedback tracks how much better or worse an outcome was than expected ([Sambrook & Goslin, 2015](https://doi.org/10.1037/bul0000006)), so part of the learner's state may be there to read in EEG, recorded from the scalp while people play. The strong test is whether the state read from the brain predicts a person's next choice better than their behavior alone.
 
 ::: {.pn role="navigation" aria-label="More research"}
-[← 3. The Weight of Past Choices](weight-of-past-choices.qmd){.prev} [Scoring and data →](methods.qmd){.next}
+[← 5. Solving for Heterogeneity](solving-for-heterogeneity.qmd){.prev} [Scoring and data →](methods.qmd){.next}
 :::

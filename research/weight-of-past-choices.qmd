@@ -164,5 +164,5 @@ Both terms against habit alone, forward: +191.7, *z* = 6.08.
 ```
 
 ::: {.pn role="navigation" aria-label="More research"}
-[← 2. Psychohistory for One](psychohistory-for-one.qmd){.prev} [What comes next →](next.qmd){.next}
+[← 2. Psychohistory for One](psychohistory-for-one.qmd){.prev} [4. One Law for Many Choice Games →](one-law-for-many-games.qmd){.next}
 :::

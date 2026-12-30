@@ -147,24 +147,23 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="jump" role="navigation" aria-label="On this page">
-<p><a href="../research.html" class="up">← All research</a> <a href="#one-learner-for-many-tasks">One learner for many tasks</a> <a href="#reading-the-learner-from-the-brain">Reading the learner from the brain</a></p>
+<p><a href="../research.html" class="up">← All research</a> <a href="#learning-from-a-language-model">Learning from a language model</a> <a href="#reading-the-learner-from-the-brain">Reading the learner from the brain</a></p>
 </div>
-<section id="one-learner-for-many-tasks" class="level2">
-<h2 data-anchor-id="one-learner-for-many-tasks">One learner for many tasks</h2>
+<section id="learning-from-a-language-model" class="level2">
+<h2 data-anchor-id="learning-from-a-language-model">Learning from a language model</h2>
 <div class="status">
-<p>planned · preregistration in preparation</p>
+<p>planned · a short paper</p>
 </div>
-<p>Every task in which people choose and learn has its own models. I plan to train one small network across a family of these tasks, a <strong>disentangled RNN</strong> (<a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/c194ced51c857ec2c1928b02250e0ac8-Abstract-Conference.html">Miller et al., 2023</a>) whose few hidden variables can each be read like a model’s parameter. The tests ask whether it predicts how people play each task as well as a network trained on that task alone, and whether it can predict choices in a task it has never seen.</p>
-<p><a href="../research/weight-of-past-choices.html#what-is-still-missing">Paper 3</a> hands it three questions: why losses lose their grip over a session, why people avoid a deck they left after a loss, and whether habit matters more in addiction.</p>
+<p>Centaur, a large language model trained on people’s choices, predicts them better than any of my models (<a href="../research/psychohistory-for-one.html#against-centaur">paper 2</a>). But nobody can say how it does it. It could still be useful as a teacher. Before each card, <a href="https://huggingface.co/marcelbinz/Llama-3.1-Minitaur-8B">Minitaur</a>, its smaller version, says how likely the person is to pick each of the four decks. The person shows only the one deck they picked. The test asks whether a small network, one whose parts can be understood, learns more from Minitaur’s four probabilities than from the same people’s own picks.</p>
 </section>
 <section id="reading-the-learner-from-the-brain" class="level2">
 <h2 data-anchor-id="reading-the-learner-from-the-brain">Reading the learner from the brain</h2>
 <div class="status">
 <p>literature review done · planned</p>
 </div>
-<p>With about 100 choices per person, behavior can only say so much about what someone is learning. The brain’s response to feedback tracks prediction errors (<a href="https://doi.org/10.1037/bul0000006">Sambrook &amp; Goslin, 2015</a>), so part of the learner’s state may be there to read in EEG. The strong test is whether the state read from the brain predicts a person’s next choice better than their behavior alone.</p>
+<p>With about 100 choices per person, behavior can only say so much about what someone is learning. The brain’s response to feedback tracks how much better or worse an outcome was than expected (<a href="https://doi.org/10.1037/bul0000006">Sambrook &amp; Goslin, 2015</a>), so part of the learner’s state may be there to read in EEG, recorded from the scalp while people play. The strong test is whether the state read from the brain predicts a person’s next choice better than their behavior alone.</p>
 <div class="pn" role="navigation" aria-label="More research">
-<p><a href="../research/weight-of-past-choices.html" class="prev">← 3. The Weight of Past Choices</a> <a href="../research/methods.html" class="next">Scoring and data →</a></p>
+<p><a href="../research/solving-for-heterogeneity.html" class="prev">← 5. Solving for Heterogeneity</a> <a href="../research/methods.html" class="next">Scoring and data →</a></p>
 </div>
 
 

@@ -1,0 +1,73 @@
+---
+title: "Solving for Heterogeneity"
+description: "Paper 5. How much can a game tell about one person?"
+---
+
+::: status
+planned · simulations done · registration in preparation
+:::
+
+::: finding
+A game can describe a group well and still say little about one person. This paper asks **how much a game can tell about a single player**, and how to make one that tells more. So far there are only simulations.
+:::
+
+::: {.jump role="navigation" aria-label="On this page"}
+[← All research](../research.qmd){.up} [Why it matters](#why-it-matters) [One person's change](#how-much-must-one-person-change) [What comes next](#what-comes-next) [Details](#details)
+:::
+
+## Why it matters
+
+People differ, and that is the part a clinic cares about. A model gives each person a few numbers, such as how much a loss weighs or how fast they learn. If those numbers are to help one patient, the game has to measure them well, and it has to show when they have really changed.
+
+## How much must one person change?
+
+::: status
+simulated players only
+:::
+
+I made up players who play a card game, wait four weeks, and play it again. For some of them, one setting changed in between. For the others nothing changed, except that everybody's settings move a little from day to day, as moods do. Then I asked how often the choices give the change away. In the table I knew beforehand which setting might change. The change is one standard deviation, the usual distance between a person and the average.
+
+| Game | Choices, before and again after | Changes found |
+|:-------------------------------|:--------------------|:---------:|
+| Iowa Gambling Task | 200 in one day | 13% |
+| Iowa Gambling Task | 25 a day for 8 days | 26% |
+| Iowa Gambling Task | 100 a day for 8 days | 34% |
+| The same task, decks tuned to tell more | 200 in one day | 18% |
+| The same task, decks tuned to tell more | 25 a day for 8 days | 30% |
+| A perfect game that shows every setting | one day | 29% |
+| A perfect game that shows every setting | 8 days | 66% |
+
+**One sitting is not enough.** If people vary from day to day as much as I assumed, even a perfect game misses most changes of this size in a single day.
+
+**Spreading the choices helps.** In the Iowa Gambling Task, the same 200 choices found twice as many changes over eight days as in one.
+
+**Better decks help less than I had hoped.** Tuning them found only a few more changes in one day: 18% against 13%.
+
+**The wrong model gives false alarms.** It gets harder when nobody says beforehand which setting might change, and the players follow another rule than the model expects. Then, with 200 choices in one day, 13% of the unchanged players were called changed in the Iowa Gambling Task and 20% with the tuned decks. The aim is 5%. A game with drifting payoffs came close to it (7%), but it found few real changes.
+
+## What comes next
+
+The first study uses open data on real people. Do they differ in the settings of one rule, or do they follow different rules? And does what a game says about a person still hold in a second session six weeks later? It will be registered before those choices are scored.
+
+After that comes the game itself: one that picks its next round to learn as much as it can about the person who is playing.
+
+## Details
+
+```{=html}
+<details class="spec">
+<summary>How the simulation works, and its files</summary>
+```
+
+The players follow five learning rules, with settings taken from fits to 438 real people. A setting has a lasting part and a mood; settings on days that are far apart correlate .7. The model fits all days together and calls a person changed when the choices fit clearly better with one setting allowed to differ. The table is for a setting that was named beforehand. The limit is set so that about 5% of unchanged people are called changed (5.5% to 5.8% in the two card games). There were 300 players for each rule, and 100 for the false alarms with the wrong model. The rules for reading the results were written before the run.
+
+It cannot say how much treatment changes real people, or how much real people vary from day to day. Those are assumptions here.
+
+**Sources.** [results](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/2634884aad885a2b28737019feda10e1fcf67580/output/p5/change/summary.txt) · [script](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/2634884aad885a2b28737019feda10e1fcf67580/scripts/138_p5_change.py)
+
+```{=html}
+</details>
+```
+
+::: {.pn role="navigation" aria-label="More research"}
+[← 4. One Law for Many Choice Games](one-law-for-many-games.qmd){.prev} [What comes next →](next.qmd){.next}
+:::

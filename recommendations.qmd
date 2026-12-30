@@ -228,6 +228,14 @@ by the artist's birth year
 
 ## Travel
 
-::: status
-first picks coming soon
-:::
+```{=html}
+<div class="travel-grid">
+  <figure><img src="travel/2026-paris.jpg" alt="Alejandro on a Paris street, the Eiffel Tower behind him" loading="lazy"><figcaption><b>Paris</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-cannes.jpg" alt="A group photo on a street in Cannes" loading="lazy"><figcaption><b>Cannes</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-monaco-1.jpg" alt="A mirror selfie in a hall of arches, busts and chandeliers in Monaco" loading="lazy"><figcaption><b>Monaco</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-monaco-2.jpg" alt="Two friends on the Monaco Grand Prix circuit" loading="lazy"><figcaption><b>Monaco</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-san-diego.jpg" alt="A group in front of the San Diego California Temple" loading="lazy"><figcaption><b>San Diego</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-new-york-1.jpg" alt="The Empire State Building at night, seen from a rooftop" loading="lazy"><figcaption><b>New York</b>, 2026</figcaption></figure>
+  <figure><img src="travel/2026-new-york-2.jpg" alt="A robotic arm drawing lines in sand, behind glass" loading="lazy"><figcaption><b>New York</b>, 2026</figcaption></figure>
+</div>
+```

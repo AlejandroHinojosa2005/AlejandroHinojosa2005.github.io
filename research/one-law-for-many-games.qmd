@@ -1,0 +1,91 @@
+---
+title: "One Law for Many Choice Games"
+description: "Paper 4. Can one equation with one set of numbers predict people and games it has never seen?"
+---
+
+::: status
+registered · not scored yet · [registration](https://osf.io/nxe5z) · [code](https://github.com/AlejandroHinojosa2005/IGT-Modeling)
+:::
+
+::: finding
+Models of choice are usually built for one game and fitted again in the next. This paper asks whether **one equation with one set of numbers** can predict people in many games, including games it has never met. The equation is frozen and the tests are registered. None of them has been scored yet.
+:::
+
+::: {.jump role="navigation" aria-label="On this page"}
+[← All research](../research.qmd){.up} [The question](#the-question) [The law](#the-law) [So far](#what-exploring-showed) [The tests](#the-five-tests) [Details](#details)
+:::
+
+## The question
+
+Every game in which people choose and learn has its own models, and each model gets new numbers in every new game. But the players are people each time. If something about how they learn is general, it should carry over from one game to the next. That claim is easy to break: take one equation, fix all of its numbers, go to a new game, and fit nothing there.
+
+## The law
+
+For each option, the law remembers what that option has paid, in four copies that learn at different speeds. It does not take an outcome as it is. It compares each outcome with what the person has seen so far: the usual level and the usual spread. It also remembers what the person did.
+
+- **Momentum** is a pull to stay that grows when the person has stayed often lately.
+- **Routes** are a memory of where the person went the last times they left an option.
+
+It has five more parts. Three are about learning: it can go back to the last three outcomes, learn about options that were not chosen, and learn faster after a surprise. The other two are a bent scale of value and a second state in which the last option pulls the person back.
+
+There are three kinds of player, and a person's earlier choices in the same round tell which kind fits. Each kind has 99 numbers. With a few that all kinds share, that makes 303, the same in every game.
+
+## What exploring showed
+
+::: status
+exploratory
+:::
+
+I built the law on six open games, with one group of people to fit it and a second group to judge it. A third group in each game stays closed until the tests. The scores below come from the second group. 0% is guessing. 100% is a neural network trained on that game alone, my yardstick for how much can be predicted; a model can pass it.
+
+| Game | The law, one set of numbers | The law, never fitted to that game | Hand-built model, fitted to that game |
+|:-------------------------------|:---------:|:---------:|:---------:|
+| Four options whose payoffs drift over time | 93.9% | 90.9% | 86.8% |
+| The same kind of game, a second study | 96.9% | 92.9% | 91.3% |
+| Four options with losses | 93.5% | 64.3% | 72.7% |
+| Two options, short rounds | 90.1% | 75.0% | 93.7% |
+| Two options, a few set choices and then 1 or 6 free ones (Horizon task) | 96.4% | 94.6% | 98.8% |
+| Two options with wins and losses, short rounds | 96.1% | 89.9% | 97.4% |
+
+**One set of numbers is enough for six games.** It keeps at least 90% in each. It beats the hand-built model in the three long games and falls a little behind in the three short ones.
+
+**Going to a new game is harder.** When the law was fitted to five of the games and judged in the sixth, it kept 64% to 95%. So part of it travels, and part of it does not yet. These people also helped me choose the law, so the numbers are probably a little too good. That is why the tests use new people and new games.
+
+## The five tests
+
+::: status
+preregistered · not scored yet
+:::
+
+Each test is scored once, by a script that was committed before the registration.
+
+1. **A new game (the main test).** 862 people played a four-option game whose payoffs drift over time ([Eckstein et al., 2026](https://osf.io/8xz3w)). The law, with nothing fitted there, should predict them better than the best hand-built model that was fitted there.
+2. **New people.** The law should beat the hand-built models in the three long games, on people that none of my models has met.
+3. **Win or nothing.** In games where a choice either wins or pays nothing (Zid et al., 2026), I expect the law to fail with its frozen numbers, and to work again when the same equation gets new numbers there.
+4. **A known end.** In a game that tells players how many choices are left ([Dubois & Hauser, 2022](https://github.com/MagDub/MFweb-data)), the law should still do well, but worse than the best hand-built model fitted there, because it has no way to use that number.
+5. **The Iowa Gambling Task**, the card game of papers 1 to 3. Three memories are added to [NOVA](psychohistory-for-one.qmd#one-model-from-two-nova), my model of that task, one after the other: momentum, routes, and routes that look two steps back. Each should improve its predictions for people from a new study ([Chávez-Sánchez et al., 2026](https://doi.org/10.1038/s41597-026-06662-0)).
+
+If the main test fails, the paper will say that the law is a good summary of six games and not a law. Ten smaller predictions are registered too, and all of them will be reported in one table, right or wrong.
+
+## Details
+
+```{=html}
+<details class="spec">
+<summary>Data, numbers and files</summary>
+```
+
+**The six games.** Four options with drifting payoffs: [Bahrami & Navajas (2020)](https://osf.io/f3t2a). The second study, the two options in short rounds and the Horizon task: [Witte, Thalmann & Schulz (2025)](https://osf.io/ra7su), first session. Two options with wins and losses: [Fan, Gershman & Phelps (2023)](https://osf.io/y6urc). Four options with losses: [Aylward et al. (2019)](https://osf.io/ub6j7) and [Mkrtchian, Valton & Roiser (2023)](https://osf.io/n7czx).
+
+**The table.** Share kept = (loss of guessing − loss of the model) / (loss of guessing − loss of the network), on validation people. The law with one set of numbers against the hand-built models: *z* = 11.6, 3.7 and 5.1 in the three long games (the first three rows) and −2.5, −3.3 and −2.7 in the three short ones. Files: [one set of numbers](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/2634884aad885a2b28737019feda10e1fcf67580/output/p4/exam/0_validation.txt); [never-met games](https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/2634884aad885a2b28737019feda10e1fcf67580/output/p4/first_looks/summary.txt).
+
+**The numbers.** 99 for each of the three kinds of player, three for how common the kinds are, and three for the yardstick that everybody starts with. After registering, and before anything is scored, I also test how few numbers the law needs, only on the people it was built with. That part is exploratory, and no test depends on it.
+
+**Frozen.** The scripts, the settings and the law are at commit [bac1028](https://github.com/AlejandroHinojosa2005/IGT-Modeling/tree/bac10280ab47f469185aa489ed582ea7844e3080). The scoring scripts stop if a frozen file has changed.
+
+```{=html}
+</details>
+```
+
+::: {.pn role="navigation" aria-label="More research"}
+[← 3. The Weight of Past Choices](weight-of-past-choices.qmd){.prev} [5. Solving for Heterogeneity →](solving-for-heterogeneity.qmd){.next}
+:::

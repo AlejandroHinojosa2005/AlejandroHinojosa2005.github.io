@@ -39,10 +39,30 @@ draft · [PDF](papers/hinojosa-psychohistory-for-one-draft.pdf)
 ::: proj
 ### [3. The Weight of Past Choices](research/weight-of-past-choices.qmd)
 
-Tiny networks show the models miss something. Part of it looks like habit.
+Tiny networks show the models miss something. A small part of it may be habit.
 
 ::: status
 draft · [PDF](papers/hinojosa-weight-of-past-choices-draft.pdf)
+:::
+:::
+
+::: proj
+### [4. One Law for Many Choice Games](research/one-law-for-many-games.qmd)
+
+Can one equation, with one set of numbers, predict people in games it has never met?
+
+::: status
+registered · [OSF](https://osf.io/nxe5z)
+:::
+:::
+
+::: proj
+### [5. Solving for Heterogeneity](research/solving-for-heterogeneity.qmd)
+
+How much can a game tell about one person, and can it see that person change?
+
+::: status
+planned
 :::
 :::
 
@@ -51,7 +71,7 @@ draft · [PDF](papers/hinojosa-weight-of-past-choices-draft.pdf)
 ::: proj
 ### [Papers that answer questions](https://osf.io/3zk5n)
 
-Can an AI agent on your own computer explain a psychology paper honestly, including which predictions failed? I am testing the [Agentic Publication Protocol](https://arxiv.org/abs/2606.27386) (Lu & Qi, 2026) on the three papers above.
+Can an AI agent on your own computer explain a psychology paper honestly, including which predictions failed? I am testing the [Agentic Publication Protocol](https://arxiv.org/abs/2606.27386) (Lu & Qi, 2026) on papers 1 to 3.
 
 ::: status
 registered · in progress
@@ -61,9 +81,9 @@ registered · in progress
 ## Next
 
 ::: proj
-### [One learner for many tasks](research/next.qmd#one-learner-for-many-tasks)
+### [Learning from a language model](research/next.qmd#learning-from-a-language-model)
 
-One small, readable network across a family of tasks.
+Can a model too large to read teach a small one that can be read?
 
 ::: status
 planned

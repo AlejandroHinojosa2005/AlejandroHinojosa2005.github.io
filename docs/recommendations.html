@@ -42,7 +42,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-4dcde7aeaa0fcc7cc32482bec75adff5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-384905316371859660e0907ac065c4f5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8f6e81db1599d3d89001d09ac3c7d4ad.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -75,7 +75,8 @@ document.addEventListener('DOMContentLoaded', function () {
   secs.forEach(function (sec) {
     var h = sec.querySelector(':scope > h2, :scope > h3'); if (!h) return;
     var top = sec.classList.contains('level2') ? sec : sec.closest('section.level2');
-    var n = sec.querySelectorAll('li').length + sec.querySelectorAll('figure.film, figure.art').length;
+    var n = sec.querySelectorAll('li').length + sec.querySelectorAll('figure.film, figure.art').length +
+      new Set(Array.prototype.map.call(sec.querySelectorAll('.travel-grid figcaption b'), function (b) { return b.textContent; })).size;   // travel: each place once
     var w = noun[top && top.id] || ['pick', 'picks'];
     var d = document.createElement('details'); d.className = 'fold';
     if (sec.classList.contains('open')) d.open = true;
@@ -506,8 +507,14 @@ The Art Story (https://www.theartstory.org/artist/...); artists it doesn't cover
 </section>
 <section id="travel" class="level2">
 <h2 data-anchor-id="travel">Travel</h2>
-<div class="status">
-<p>first picks coming soon</p>
+<div class="travel-grid">
+  <figure class="figure"><img src="travel/2026-paris.jpg" alt="Alejandro on a Paris street, the Eiffel Tower behind him" loading="lazy" class="figure-img"><figcaption><b>Paris</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-cannes.jpg" alt="A group photo on a street in Cannes" loading="lazy" class="figure-img"><figcaption><b>Cannes</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-monaco-1.jpg" alt="A mirror selfie in a hall of arches, busts and chandeliers in Monaco" loading="lazy" class="figure-img"><figcaption><b>Monaco</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-monaco-2.jpg" alt="Two friends on the Monaco Grand Prix circuit" loading="lazy" class="figure-img"><figcaption><b>Monaco</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-san-diego.jpg" alt="A group in front of the San Diego California Temple" loading="lazy" class="figure-img"><figcaption><b>San Diego</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-new-york-1.jpg" alt="The Empire State Building at night, seen from a rooftop" loading="lazy" class="figure-img"><figcaption><b>New York</b>, 2026</figcaption></figure>
+  <figure class="figure"><img src="travel/2026-new-york-2.jpg" alt="A robotic arm drawing lines in sand, behind glass" loading="lazy" class="figure-img"><figcaption><b>New York</b>, 2026</figcaption></figure>
 </div>
 
 
