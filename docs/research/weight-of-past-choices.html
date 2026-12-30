@@ -169,7 +169,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="from-network-to-habit" class="level2">
 <h2 data-anchor-id="from-network-to-habit">From network to habit</h2>
-<p>Where the networks beat NOVA pointed to two candidates, each one parameter more. <strong>Habit</strong> is a pull toward each deck that grows every time the deck is chosen and never fades. A <strong>loss chaser</strong> is a pull to stay on a deck after a loss. I built both on the 438 and chose between them by a rule fixed before fitting. Habit helped (<em>z</em> = 3.2) and the loss chaser did not (<em>z</em> = −0.1). The gain was small, and of the same order as what the tiny networks had gained over NOVA on the same choices.</p>
+<p>Where the networks beat NOVA pointed to two candidates, each one parameter more. <strong>Habit</strong> is a pull toward each deck that grows every time the deck is chosen and never fades. A <strong>loss chaser</strong> is a pull to stay on a deck after a loss. I built both on the 438 and chose between them by a rule fixed before fitting. Habit helped (<em>z</em> = 4.8) and the loss chaser did not (<em>z</em> = 0.6). The gain was small, and of the same order as what the tiny networks had gained over NOVA on the same choices.</p>
 <p>Habit is added to NOVA’s short pull from the last deck, not put in its place. That short pull brings some people back to the deck they just chose and pushes others away from it, and a count of all past choices cannot say which deck came last. With habit in its place, the model predicts far worse.</p>
 <figure class="hb figure" aria-label="How a tiny network pointed to habit, in four steps: look, find, name, test.">
   <div class="igt-head">How a network pointed to <span class="m">habit</span> <span class="live">live</span></div>
@@ -211,34 +211,35 @@ ul.task-list li input[type="checkbox"] {
   <div class="hb-panel" data-step="4" hidden="">
     <p>A pattern found by looking at data has to be tested on data it was not found in. So I wrote the predictions down and registered them before fitting habit to anyone new.</p>
     <ul class="hb-cards">
-      <li><span class="v met">met</span><b>162 new people, same task.</b> NOVA + habit beat NOVA (<i>z</i> = 1.69, better for 85 of 162), a close call. In these people the network itself did not beat NOVA (<i>z</i> = −3.68), yet the idea it pointed to still carried over. <a href="https://doi.org/10.17605/OSF.IO/HKAR9">registration</a></li>
-      <li><span class="v met">met</span><b>125 people, a different version of the task.</b> Healthy controls and people in long-term abstinence from amphetamine or heroin (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>). NOVA + habit beat NOVA (<i>z</i> = 1.87, better for 65 of 125). <a href="https://doi.org/10.17605/OSF.IO/KVMXS">registration</a></li>
-      <li><span class="v not">not met</span><b>Inside the mix of models.</b> Added to the stacked mix, habit gained nothing in the 162 (<i>z</i> = 0.16).</li>
-      <li><span class="v part">partly failed</span><b>Can the fits find habit?</b> On simulated players, the fits understated habit by about a quarter and could not pin down each person's weight. So habit is described for the group, not person by person.</li>
+      <li><span class="v part">depends on the fit</span><b>162 new people, same task.</b> From one starting point of the fits NOVA + habit beat NOVA (<i>z</i> = 2.32), and from the other it did not (<i>z</i> = 1.37). As registered it was a close call (<i>z</i> = 1.69). I count it as not met. <a href="https://doi.org/10.17605/OSF.IO/HKAR9">registration</a></li>
+      <li><span class="v met">met</span><b>125 people, a different version of the task.</b> Healthy controls and people in long-term abstinence from amphetamine or heroin (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>). NOVA + habit beat NOVA from both starting points (<i>z</i> = 2.78 and 3.30; as registered, 1.87). <a href="https://doi.org/10.17605/OSF.IO/KVMXS">registration</a></li>
+      <li><span class="v not">not met</span><b>Inside the mix of models.</b> Added to the stacked mix, habit fell just short in the 162 (<i>z</i> = 1.64; as registered, 0.16).</li>
+      <li><span class="v part">for the group</span><b>Can the fits find habit?</b> On simulated players, the fits found habit where it was and not where it was not, but they pin down each person's weight only roughly. So habit is described for the group, not person by person.</li>
     </ul>
   </div>
 
   <div class="hb-nav wp-controls"><button type="button" class="hb-next">Next step</button></div>
 
-  <figcaption class="fig-note">The network is the tiny per-person network from the <a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistered study</a>. Every chance shown is held out: each pick is predicted by a fit, or a network, that did not see it. A well's depth is the logarithm of 4 × the deck's chance, so 25% sits on the flat line. The 24 players in the replay were drawn at random from the 438. The chart was made after habit was found, so it describes and does not test; the rise with the number of picks largely holds when only the middle or only the last third of the session is counted. Code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/main/rnn/habit_widget.py">rnn/habit_widget.py</a>.</figcaption>
+  <figcaption class="fig-note">The network is the tiny per-person network from the <a href="https://doi.org/10.17605/OSF.IO/H3DSB">preregistered study</a>. Every chance shown is held out: each pick is predicted by a fit, or a network, that did not see it. A well's depth is the logarithm of 4 × the deck's chance, so 25% sits on the flat line. The 24 players in the replay were drawn at random from the 438. The replay and the bars use the registered fits. The chart was made after habit was found, so it describes and does not test; the rise with the number of picks largely holds when only the middle or only the last third of the session is counted. Code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/main/rnn/habit_widget.py">rnn/habit_widget.py</a>.</figcaption>
 </figure>
 </section>
 <section id="where-habit-held-up" class="level2">
 <h2 data-anchor-id="where-habit-held-up">Where habit held up</h2>
-<p>I registered each test before fitting habit to anyone new. The first two were met narrowly.</p>
+<p>I registered each test before fitting habit to anyone new. The registered fits had a fault: they stopped before they had settled. So I fit every model again, from two starting points, until nothing moved. Where the two disagree, I lead with the one that is worse for habit.</p>
 <ul>
-<li><strong>162 people, the same task.</strong> NOVA + habit beat NOVA (<em>z</em> = 1.7).</li>
-<li><strong>125 people from another lab, on a version whose losses grow</strong> (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>): 47 healthy controls and 78 people in long-term abstinence from amphetamine or heroin. NOVA + habit beat NOVA again (<em>z</em> = 1.9).</li>
-<li><strong>Inside the mix of models.</strong> Habit added nothing (<em>z</em> = 0.2).</li>
-<li><strong>On simulated players.</strong> The fits understate habit and cannot pin down its weight person by person, so I describe habit only for the group.</li>
+<li><strong>125 people from another lab, on a version whose losses grow</strong> (<a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al., 2014</a>): 47 healthy controls and 78 people in long-term abstinence from amphetamine or heroin. NOVA + habit beat NOVA from both starts (<em>z</em> = 2.8 and 3.3; as registered, 1.9).</li>
+<li><strong>162 people, the same task.</strong> Here the answer depends on the start (<em>z</em> = 1.4 or 2.3; as registered, 1.7). I count this test as not met.</li>
+<li><strong>Both new samples together.</strong> The gain is the same from either start (<em>z</em> = 3.3 and 3.6). This was not registered.</li>
+<li><strong>Inside the mix of models.</strong> Habit fell just short (<em>z</em> = 1.64; as registered, 0.2).</li>
+<li><strong>On simulated players.</strong> The fits find habit where it is and not where it is not. They pin down one person’s weight only roughly, so I describe habit only for the group.</li>
 </ul>
-<p>The size repeated: per person, habit gained about the same in the 438 where I chose it and in the two new samples (0.29, 0.26 and 0.31). About half of the new people gained, so habit is strong in some and absent in many.</p>
-<p>Habit helped most when each choice was predicted only from the ones before it. There, NOVA + habit beat NOVA for 121 of 162 people (<em>z</em> = 8.1) and 298 of 438 (<em>z</em> = 9.5).</p>
-<p><strong>A lead, not a finding.</strong> In the sample of 125, habit’s gain came from the two groups of former users, not from the controls. That fits the idea that addiction moves control from goals to habits (<a href="https://doi.org/10.1038/nn1579">Everitt &amp; Robbins, 2005</a>). But I did not predict it, and the difference between the groups is not itself clear (<em>z</em> = 1.6).</p>
+<p>The size was similar: per person, habit gained 0.38 in the 438 where I chose it, and 0.28 and 0.41 in the two new samples. From the other start it was 0.34, 0.18 and 0.54. About half of the new people gained, so habit is strong in some and absent in many.</p>
+<p>Habit helped most when each choice was predicted only from the ones before it. There, NOVA + habit beat NOVA for 117 of 162 people (<em>z</em> = 7.2) and 265 of 438 (<em>z</em> = 7.5).</p>
+<p><strong>A lead, not a finding.</strong> In the sample of 125, habit’s gain came mostly from the two groups of former users, not from the controls. That fits the idea that addiction moves control from goals to habits (<a href="https://doi.org/10.1038/nn1579">Everitt &amp; Robbins, 2005</a>). But I did not predict it, and the difference between the groups is not itself clear (<em>z</em> = 1.5).</p>
 </section>
 <section id="is-it-habit" class="level2">
 <h2 data-anchor-id="is-it-habit">Is it habit?</h2>
-<p>A count of past choices could stand in for something else, so I compared habit with four rivals, by rules written before any of them was fit. Habit predicted better than three: people who grow more consistent with practice, a record of each deck’s wins and losses, and a long memory for what each deck paid. It did not beat the fourth, a <strong>steady liking</strong> for some decks that is the same all session. When each choice is predicted from the ones before it, the two are even (<em>z</em> = −0.1), and a model with both beats either one alone (<em>z</em> = 6.4 and 4.1).</p>
+<p>A count of past choices could stand in for something else, so I compared habit with four rivals, by rules written before any of them was fit. Habit predicted better than three: people who grow more consistent with practice, a record of each deck’s wins and losses, and a long memory for what each deck paid. It did not beat the fourth, a <strong>steady liking</strong> for some decks that is the same all session. When each choice is predicted from the ones before it, neither is clearly better (<em>z</em> = −1.4), and a model with both beats either one alone (<em>z</em> = 7.0 and 6.1).</p>
 <p>So NOVA misses two things: steady likings, and something that grows with choosing. How much of what I call habit is really the first, these data cannot settle.</p>
 </section>
 <section id="what-is-still-missing" class="level2">
@@ -250,9 +251,9 @@ ul.task-list li input[type="checkbox"] {
 <div class="gr-row"><div><div class="gr-name">438 people</div><svg viewbox="0 0 300 220" role="img" aria-label="438 people: share who stayed with a deck after a loss. people 22.9%, 27.2%, 31.7%; NOVA + habit 24.5%, 24.0%, 25.9%; NOVA 25.5%, 24.6%, 25.9% (early, middle, late)."><line class="g" x1="38" x2="290" y1="190.0" y2="190.0"></line><text x="32" y="194.0" text-anchor="end">15%</text><line class="g" x1="38" x2="290" y1="146.0" y2="146.0"></line><text x="32" y="150.0" text-anchor="end">20%</text><line class="g" x1="38" x2="290" y1="102.0" y2="102.0"></line><text x="32" y="106.0" text-anchor="end">25%</text><line class="g" x1="38" x2="290" y1="58.0" y2="58.0"></line><text x="32" y="62.0" text-anchor="end">30%</text><line class="g" x1="38" x2="290" y1="14.0" y2="14.0"></line><text x="32" y="18.0" text-anchor="end">35%</text><text x="62.0" y="212" text-anchor="middle">early</text><text x="164.0" y="212" text-anchor="middle">middle</text><text x="266.0" y="212" text-anchor="middle">late</text><polyline class="nova" points="62.0,97.2 164.0,105.3 266.0,93.7"></polyline><g class="pt nova"><title>NOVA, early: 25.5%</title><circle class="hit" cx="62.0" cy="97.2" r="11"></circle><circle cx="62.0" cy="97.2" r="4"></circle></g><g class="pt nova"><title>NOVA, middle: 24.6%</title><circle class="hit" cx="164.0" cy="105.3" r="11"></circle><circle cx="164.0" cy="105.3" r="4"></circle></g><g class="pt nova"><title>NOVA, late: 25.9%</title><circle class="hit" cx="266.0" cy="93.7" r="11"></circle><circle cx="266.0" cy="93.7" r="4"></circle></g><polyline class="habit" points="62.0,106.5 164.0,110.7 266.0,94.2"></polyline><g class="pt habit"><title>NOVA + habit, early: 24.5%</title><circle class="hit" cx="62.0" cy="106.5" r="11"></circle><circle cx="62.0" cy="106.5" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, middle: 24.0%</title><circle class="hit" cx="164.0" cy="110.7" r="11"></circle><circle cx="164.0" cy="110.7" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, late: 25.9%</title><circle class="hit" cx="266.0" cy="94.2" r="11"></circle><circle cx="266.0" cy="94.2" r="4"></circle></g><polyline class="people" points="62.0,120.5 164.0,82.3 266.0,43.2"></polyline><g class="pt people"><title>people, early: 22.9%</title><circle class="hit" cx="62.0" cy="120.5" r="11"></circle><circle cx="62.0" cy="120.5" r="4"></circle></g><g class="pt people"><title>people, middle: 27.2%</title><circle class="hit" cx="164.0" cy="82.3" r="11"></circle><circle cx="164.0" cy="82.3" r="4"></circle></g><g class="pt people"><title>people, late: 31.7%</title><circle class="hit" cx="266.0" cy="43.2" r="11"></circle><circle cx="266.0" cy="43.2" r="4"></circle></g><text class="v" x="62.0" y="139.5" text-anchor="middle">22.9%</text><text class="v" x="266.0" y="32.2" text-anchor="middle">31.7%</text></svg></div><div><div class="gr-name">162 people</div><svg viewbox="0 0 300 220" role="img" aria-label="162 people: share who stayed with a deck after a loss. people 18.9%, 23.0%, 25.4%; NOVA + habit 20.5%, 21.4%, 23.0%; NOVA 21.1%, 22.2%, 22.9% (early, middle, late)."><line class="g" x1="38" x2="290" y1="190.0" y2="190.0"></line><text x="32" y="194.0" text-anchor="end">15%</text><line class="g" x1="38" x2="290" y1="146.0" y2="146.0"></line><text x="32" y="150.0" text-anchor="end">20%</text><line class="g" x1="38" x2="290" y1="102.0" y2="102.0"></line><text x="32" y="106.0" text-anchor="end">25%</text><line class="g" x1="38" x2="290" y1="58.0" y2="58.0"></line><text x="32" y="62.0" text-anchor="end">30%</text><line class="g" x1="38" x2="290" y1="14.0" y2="14.0"></line><text x="32" y="18.0" text-anchor="end">35%</text><text x="62.0" y="212" text-anchor="middle">early</text><text x="164.0" y="212" text-anchor="middle">middle</text><text x="266.0" y="212" text-anchor="middle">late</text><polyline class="nova" points="62.0,136.4 164.0,126.8 266.0,120.1"></polyline><g class="pt nova"><title>NOVA, early: 21.1%</title><circle class="hit" cx="62.0" cy="136.4" r="11"></circle><circle cx="62.0" cy="136.4" r="4"></circle></g><g class="pt nova"><title>NOVA, middle: 22.2%</title><circle class="hit" cx="164.0" cy="126.8" r="11"></circle><circle cx="164.0" cy="126.8" r="4"></circle></g><g class="pt nova"><title>NOVA, late: 22.9%</title><circle class="hit" cx="266.0" cy="120.1" r="11"></circle><circle cx="266.0" cy="120.1" r="4"></circle></g><polyline class="habit" points="62.0,141.9 164.0,134.0 266.0,119.7"></polyline><g class="pt habit"><title>NOVA + habit, early: 20.5%</title><circle class="hit" cx="62.0" cy="141.9" r="11"></circle><circle cx="62.0" cy="141.9" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, middle: 21.4%</title><circle class="hit" cx="164.0" cy="134.0" r="11"></circle><circle cx="164.0" cy="134.0" r="4"></circle></g><g class="pt habit"><title>NOVA + habit, late: 23.0%</title><circle class="hit" cx="266.0" cy="119.7" r="11"></circle><circle cx="266.0" cy="119.7" r="4"></circle></g><polyline class="people" points="62.0,155.5 164.0,119.8 266.0,98.7"></polyline><g class="pt people"><title>people, early: 18.9%</title><circle class="hit" cx="62.0" cy="155.5" r="11"></circle><circle cx="62.0" cy="155.5" r="4"></circle></g><g class="pt people"><title>people, middle: 23.0%</title><circle class="hit" cx="164.0" cy="119.8" r="11"></circle><circle cx="164.0" cy="119.8" r="4"></circle></g><g class="pt people"><title>people, late: 25.4%</title><circle class="hit" cx="266.0" cy="98.7" r="11"></circle><circle cx="266.0" cy="98.7" r="4"></circle></g><text class="v" x="62.0" y="174.5" text-anchor="middle">18.9%</text><text class="v" x="266.0" y="87.7" text-anchor="middle">25.4%</text></svg></div></div>
 <figcaption class="fig-note">How often people stayed with a deck right after losing on it, early (trials 2 to 34), middle (35 to 67) and late (68 to 100) in the session, and how often each model expected it. Both models were scored on choices they were not fit to. This was found by looking at the data, so it describes and does not test. Sources: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_replication438.txt">438 people</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_horstmann.txt">162 people</a>.</figcaption>
 </figure>
-<p><strong>People avoid a deck they just left after a loss.</strong> I registered two replacements for NOVA’s short pull from the last deck, a choice kernel and <strong>Ping Pong</strong> (<a href="https://doi.org/10.17605/OSF.IO/ETR4G">addendum</a>). Neither helped (<em>z</em> = −0.2 and −3.8). The loss seems to linger in the deck’s value, not in a memory of the choice.</p>
+<p><strong>People avoid a deck they just left after a loss.</strong> I registered two replacements for NOVA’s short pull from the last deck, a choice kernel and <strong>Ping Pong</strong> (<a href="https://doi.org/10.17605/OSF.IO/ETR4G">addendum</a>). Neither helped (<em>z</em> = 0.1 and −3.8). The loss seems to linger in the deck’s value, not in a memory of the choice.</p>
 <p><strong>People keep learning after the models stop.</strong> Late in the session they are still moving toward deck C, while every model levels off.</p>
-<p><strong>Centaur is still far ahead.</strong> Habit closed only 6–8% of NOVA’s gap to <a href="../research/psychohistory-for-one.html#against-centaur">the large language model</a>. These gaps are the starting point for <a href="../research/next.html">what comes next</a>.</p>
+<p><strong>Centaur is still far ahead.</strong> Habit closed only 4–6% of NOVA’s gap to <a href="../research/psychohistory-for-one.html#against-centaur">the large language model</a>. These gaps are the starting point for <a href="../research/next.html">what comes next</a>.</p>
 </section>
 <section id="details" class="level2">
 <h2 data-anchor-id="details">Details</h2>
@@ -327,20 +328,25 @@ ul.task-list li input[type="checkbox"] {
 <details class="spec">
 <summary>Details: habit and what is left</summary>
 <p><strong>Habit.</strong> NOVA + habit adds β<sub>H</sub> × <em>n</em><sub>j</sub>(<em>t</em>) / 100 to deck <em>j</em>’s value, where <em>n</em><sub>j</sub>(<em>t</em>) is how many times deck <em>j</em> has been chosen before trial <em>t</em>. It never decays. The <strong>loss chaser</strong> instead adds a pull to stay on a deck after a net loss on it. Each adds one parameter.</p>
-<p><strong>Build, 438 people, by a rule fixed before fitting</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_replication438.txt">results</a>). NOVA + habit − NOVA: +126.8 (SE 39.9), <em>z</em> = 3.2, better for 223 of 438. Loss chaser − NOVA: −2.3 (SE 31.3), <em>z</em> = −0.1. Habit’s +126.8 is 46% of the students’ +277.6 over the same NOVA fits, but both numbers are uncertain: drawing people again gives that share a 95% interval from −0.96 to 2.79, so it says only that the two gains are of the same order. Per choice it is small: the probability of the choice made rose from .3829 to .3841.</p>
+<p><strong>Two ways of fitting.</strong> The registered fits of every model with a new term began with group spreads that were too narrow and stopped when a round moved nothing by more than .01, before the spreads had grown back. The settled fits went on until a round moved nothing by .001, for NOVA too, from two starts: the full spreads and the narrow ones. The two starts did not agree in any comparison to within a tenth of its standard error, so by a rule written before these fits, both are given and the one worse for habit leads. Everything below that is not marked “as registered” is settled (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/settled.txt">results</a>).</p>
+<p><strong>Build, 438 people, by a rule fixed before fitting.</strong> NOVA + habit − NOVA: +147.7 (SE 30.5), <em>z</em> = 4.84, better for 218 of 438, from the narrow start; +167.8 (SE 32.4), <em>z</em> = 5.18, better for 225, from the full start; as registered, +126.8 (SE 39.9), <em>z</em> = 3.18. Loss chaser − NOVA: +14.6 (<em>z</em> = 0.60) and +10.1 (<em>z</em> = 0.50); as registered, −2.3 (<em>z</em> = −0.07). Per choice habit’s gain is small: the probability of the choice made rose from .3829 to .3844.</p>
 <p><strong>Registered tests.</strong> <a href="https://doi.org/10.17605/OSF.IO/HKAR9">HKAR9</a> tested habit on the 162 and on simulated players; <a href="https://doi.org/10.17605/OSF.IO/KVMXS">KVMXS</a> on <a href="https://doi.org/10.3389/fpsyg.2014.00849">Ahn et al.&nbsp;(2014)</a>, 125 people on a version whose losses grow over the session; <a href="https://doi.org/10.17605/OSF.IO/ETR4G">ETR4G</a> chose between two replacements for NOVA’s perseverance, on the 438.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 5%">
-<col style="width: 47%">
-<col style="width: 34%">
-<col style="width: 12%">
+<col style="width: 33%">
+<col style="width: 21%">
+<col style="width: 9%">
+<col style="width: 21%">
+<col style="width: 9%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;"></th>
 <th style="text-align: left;">Test</th>
-<th style="text-align: left;">Result</th>
+<th style="text-align: left;">As registered</th>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Settled, narrow and full start</th>
 <th style="text-align: left;"></th>
 </tr>
 </thead>
@@ -348,68 +354,88 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td style="text-align: left;">T1</td>
 <td style="text-align: left;">NOVA + habit − NOVA, the 162</td>
-<td style="text-align: left;">+41.5&nbsp;(24.6), <em>z</em>&nbsp;1.69, 85 of 162</td>
+<td style="text-align: left;">+41.5 (24.6), <em>z</em> 1.69</td>
 <td style="text-align: left;">met</td>
+<td style="text-align: left;">+28.6, <em>z</em> 1.37; +45.7, <em>z</em> 2.32</td>
+<td style="text-align: left;">not met</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T1b</td>
 <td style="text-align: left;">Mix of nine with NOVA + habit − with NOVA, the 162</td>
-<td style="text-align: left;">+1.1&nbsp;(7.3), <em>z</em>&nbsp;0.16, 79 of 162</td>
-<td style="text-align: left;">not&nbsp;met</td>
+<td style="text-align: left;">+1.1 (7.3), <em>z</em> 0.16</td>
+<td style="text-align: left;">not met</td>
+<td style="text-align: left;">full only: +10.5, <em>z</em> 1.64</td>
+<td style="text-align: left;">not met</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R1</td>
 <td style="text-align: left;">Habit found in players simulated with habit</td>
-<td style="text-align: left;"><em>z</em>&nbsp;0.92</td>
+<td style="text-align: left;"><em>z</em> 0.92</td>
 <td style="text-align: left;">failed</td>
+<td style="text-align: left;">full only: <em>z</em> 2.59</td>
+<td style="text-align: left;">passed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">R2</td>
 <td style="text-align: left;">β<sub>H</sub> recovered: Spearman ≥ .5, group mean within 25%</td>
 <td style="text-align: left;">.56; 1.03 against 1.38</td>
 <td style="text-align: left;">failed</td>
+<td style="text-align: left;">full only: .56; 1.07 against 1.38</td>
+<td style="text-align: left;">passed</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">R3</td>
 <td style="text-align: left;">No habit found in players simulated without it</td>
-<td style="text-align: left;"><em>z</em>&nbsp;−2.21</td>
+<td style="text-align: left;"><em>z</em> −2.21</td>
+<td style="text-align: left;">passed</td>
+<td style="text-align: left;">full only: <em>z</em> −1.14</td>
 <td style="text-align: left;">passed</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">T2</td>
 <td style="text-align: left;">NOVA + habit − NOVA, Ahn et al.</td>
-<td style="text-align: left;">+38.4&nbsp;(20.5), <em>z</em>&nbsp;1.87, 65 of 125</td>
+<td style="text-align: left;">+38.4 (20.5), <em>z</em> 1.87</td>
+<td style="text-align: left;">met</td>
+<td style="text-align: left;">+67.9, <em>z</em> 3.30; +50.8, <em>z</em> 2.78</td>
 <td style="text-align: left;">met</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">S1</td>
 <td style="text-align: left;">Mix of ten − mix of nine, Ahn et al.</td>
-<td style="text-align: left;">+340.1&nbsp;(32.8), <em>z</em>&nbsp;10.36, 109 of 125</td>
+<td style="text-align: left;">+340.1 (32.8), <em>z</em> 10.36</td>
 <td style="text-align: left;">met</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">S2</td>
 <td style="text-align: left;">NOVA and the students − mix of nine, Ahn et al.</td>
-<td style="text-align: left;">+255.8&nbsp;(46.0), <em>z</em>&nbsp;5.57, 90 of 125</td>
+<td style="text-align: left;">+255.8 (46.0), <em>z</em> 5.57</td>
 <td style="text-align: left;">met</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Choice kernel − NOVA + habit, the 438</td>
-<td style="text-align: left;">−11.8&nbsp;(64.0), <em>z</em>&nbsp;−0.18</td>
-<td style="text-align: left;">no&nbsp;help</td>
+<td style="text-align: left;">−11.8 (64.0), <em>z</em> −0.18</td>
+<td style="text-align: left;">no help</td>
+<td style="text-align: left;">+6.2, <em>z</em> 0.10; −46.4, <em>z</em> −0.69</td>
+<td style="text-align: left;">no help</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Ping Pong − NOVA + habit, the 438</td>
-<td style="text-align: left;">−518.5&nbsp;(136.4), <em>z</em>&nbsp;−3.80</td>
-<td style="text-align: left;">no&nbsp;help</td>
+<td style="text-align: left;">−518.5 (136.4), <em>z</em> −3.80</td>
+<td style="text-align: left;">no help</td>
+<td style="text-align: left;">−524.2, <em>z</em> −3.84; −539.1, <em>z</em> −3.90</td>
+<td style="text-align: left;">no help</td>
 </tr>
 </tbody>
 </table>
-<p>Because R1 and R2 failed, β<sub>H</sub> is not read person by person; habit is described for the group. In Ahn et al., by group and not registered: controls −1.3 (<em>z</em> = −0.1), amphetamine +21.5 (<em>z</em> = 1.8), heroin +18.1 (<em>z</em> = 1.7); users − controls, 0.54 nats per person (SE 0.33), <em>z</em> = 1.61, two-sided <em>p</em> = .11. T1 and T2 together: +79.9 (SE 32.0), <em>z</em> = 2.50, better for 150 of 287 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/33f1c13f69cd38d31152296cf97535e8bad8ece6/output/pooled/paper3_defences.txt">results</a>). Both Ping Pong candidates have a choice trace with its own rate and weight: after each choice every deck’s trace fades and the chosen deck’s grows (<a href="https://doi.org/10.7554/eLife.49547">Wilson &amp; Collins, 2019</a>). In Ping Pong, the trace of the deck just left changes sign. Neither helped, so by the registered rule NOVA + habit stays, and its test on Ahn et al.&nbsp;was not run.</p>
-<p><strong>Forward</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_horstmann_prior-replication438_habit.rds">162</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/compare_replication438_habit.rds">438</a>). NOVA + habit − NOVA: +131.9 (SE 16.4), <em>z</em> = 8.05, better for 121 of 162; +296.4 (SE 31.2), <em>z</em> = 9.51, better for 298 of 438. Against the mix of eight: −0.1 (<em>z</em> = 0.0) in the 162, −356.3 (<em>z</em> = −4.8) in the 438. On the 104 people Centaur never saw, habit closed 18.6 of NOVA’s 241.2 nats behind Centaur in the 17 (7.7%) and 53.9 of 962.2 in the 87 (5.6%) (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_horstmann_prior-replication438_habit_centaur.txt">17</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/forward/log57b_replication_habit_centaur.txt">87</a>).</p>
-<p><strong>Rivals (exploratory; rules written before fitting)</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/33f1c13f69cd38d31152296cf97535e8bad8ece6/output/pooled/paper3_rivals.txt">results</a>). Each rival is added to NOVA in habit’s place. Held out: the three samples together. Forward: the two pool samples together. A steady liking is fit to choices from the whole session, so on held-out choices it knows something about later choices that a count never does; for that rival, the forward comparison was set to decide. The last column adds both terms and compares with the rival alone.</p>
+<p>R1 and R2 failed as registered and passed by little when settled, so β<sub>H</sub> is not read person by person; habit is described for the group. In Ahn et al., by group and not registered (full start): controls +6.9 (<em>z</em> = 0.7), amphetamine +20.5 (<em>z</em> = 1.8), heroin +23.4 (<em>z</em> = 2.2); users − controls, 0.42 nats per person (SE 0.28), <em>z</em> = 1.47, two-sided <em>p</em> = .14. T1 and T2 together: +96.5 from either start, <em>z</em> = 3.29 and 3.59 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/paper3_defences.txt">results</a>). Both Ping Pong candidates have a choice trace with its own rate and weight: after each choice every deck’s trace fades and the chosen deck’s grows (<a href="https://doi.org/10.7554/eLife.49547">Wilson &amp; Collins, 2019</a>). In Ping Pong, the trace of the deck just left changes sign. Neither helped, so by the registered rule NOVA + habit stays, and its test on Ahn et al.&nbsp;was not run.</p>
+<p><strong>Forward</strong> (full start; <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/log57b_horstmann_prior-replication438_habit.txt">162</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/log57b_replication438_habit.txt">438</a>). NOVA + habit − NOVA: +113.8 (SE 15.7), <em>z</em> = 7.23, better for 117 of 162; +218.1 (SE 29.0), <em>z</em> = 7.52, better for 265 of 438. Against the mix of eight: −17.1 (<em>z</em> = −0.3) in the 162, −433.9 (<em>z</em> = −5.8) in the 438. On the 104 people Centaur never saw, habit closed 15.0 of NOVA’s 240.6 nats behind Centaur in the 17 (6%) and 35.0 of 963.6 in the 87 (4%) (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/log57b_horstmann_prior-replication438_habit_centaur.txt">17</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/log57b_replication_habit_centaur.txt">87</a>).</p>
+<p><strong>Rivals (exploratory; rules written before fitting)</strong> (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/paper3_rivals_settled.txt">results</a>). Each rival is added to NOVA in habit’s place. Held out: the three samples together. Forward: the two pool samples together. A steady liking is fit to choices from the whole session, so on held-out choices it knows something about later choices that a count never does; for that rival, the forward comparison was set to decide. The last column adds both terms and compares with the rival alone.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -428,33 +454,33 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Steady liking (a constant for each deck)</td>
-<td style="text-align: left;">−393.5, <em>z</em> −6.55</td>
-<td style="text-align: left;">−3.2, <em>z</em> −0.09</td>
-<td style="text-align: left;">+134.1, <em>z</em> 6.39</td>
+<td style="text-align: left;">−332.7, <em>z</em> −6.38</td>
+<td style="text-align: left;">−48.0, <em>z</em> −1.38</td>
+<td style="text-align: left;">+143.7, <em>z</em> 7.02</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Growing consistency</td>
-<td style="text-align: left;">+378.8, <em>z</em> 3.51</td>
-<td style="text-align: left;">+1,630.2, <em>z</em> 18.87</td>
-<td style="text-align: left;">+227.3, <em>z</em> 7.60</td>
+<td style="text-align: left;">+480.6, <em>z</em> 4.61</td>
+<td style="text-align: left;">+1,653.5, <em>z</em> 19.02</td>
+<td style="text-align: left;">+220.5, <em>z</em> 8.05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">A record of wins and losses</td>
-<td style="text-align: left;">+49.2, <em>z</em> 1.81</td>
-<td style="text-align: left;">+118.7, <em>z</em> 5.92</td>
-<td style="text-align: left;">+154.9, <em>z</em> 7.25</td>
+<td style="text-align: left;">+77.1, <em>z</em> 2.89</td>
+<td style="text-align: left;">+112.6, <em>z</em> 6.19</td>
+<td style="text-align: left;">+142.2, <em>z</em> 7.44</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">A long memory for payoffs</td>
-<td style="text-align: left;">+104.6, <em>z</em> 1.75</td>
-<td style="text-align: left;">+252.9, <em>z</em> 5.69</td>
-<td style="text-align: left;">+329.8, <em>z</em> 9.39</td>
+<td style="text-align: left;">+166.3, <em>z</em> 2.96</td>
+<td style="text-align: left;">+295.4, <em>z</em> 6.38</td>
+<td style="text-align: left;">+334.5, <em>z</em> 9.58</td>
 </tr>
 </tbody>
 </table>
-<p>Both terms against habit alone, forward: +137.3, <em>z</em> = 4.14.</p>
-<p><strong>What is left (exploratory).</strong> Stayed after a loss, early, middle and late in the session, in the 438: people 22.9%, 27.2%, 31.7%; NOVA 25.5%, 24.6%, 25.9%; NOVA + habit 24.5%, 24.0%, 25.9%. In the 162: people 18.9%, 23.0%, 25.4%; NOVA 21.1%, 22.2%, 22.9%; NOVA + habit 20.5%, 21.4%, 23.0% (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_vs_chaser_horstmann.txt">162</a>). Within each person, NOVA’s miss on staying after a loss (stayed − predicted) rose from the first third of the session to the last: +0.090 (SE 0.015), <em>z</em> = 5.9, in 387 people of the 438; +0.043, <em>z</em> = 1.7, in 127 of the 162; with habit, +0.080, <em>z</em> = 5.2 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/flip_within_horstmann.txt">162</a>). Share of choices on deck C in trials 81–100, in the 438: observed .305; ORL + α .264, NOVA .248, NOVA + habit .239 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/block_rates.txt">blocks of 20 trials</a>). Both samples have now been looked at for these patterns, so neither can test them.</p>
-<p><strong>Sources.</strong> <a href="../papers/hinojosa-weight-of-past-choices-draft.pdf">paper 3, draft (PDF)</a> · results: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_horstmann.txt">T1</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_stack_horstmann.txt">T1b</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/recovery_checks.txt">R1–R3</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/outside/ahn2014_results.txt">T2, S1, S2</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/pingpong_replication438.txt">Ping Pong</a> · code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/66_nova_variants.R">habit</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/68_pingpong.R">Ping Pong</a></p>
+<p>Both terms against habit alone, forward: +191.7, <em>z</em> = 6.08.</p>
+<p><strong>What is left (exploratory).</strong> Stayed after a loss, early, middle and late in the session, in the 438: people 22.9%, 27.2%, 31.7%; NOVA 25.5%, 24.6%, 26.0%; NOVA + habit 24.7%, 24.0%, 25.9%. In the 162: people 18.9%, 23.0%, 25.4%; NOVA 21.1%, 22.2%, 22.9%; NOVA + habit 20.4%, 21.3%, 23.0% (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/switch_targets.txt">both samples</a>). Within each person, NOVA’s miss on staying after a loss (stayed − predicted) rose from the first third of the session to the last: +0.090 (SE 0.015), <em>z</em> = 5.9, in 387 people of the 438; +0.043, <em>z</em> = 1.7, in 127 of the 162; with habit, +0.082, <em>z</em> = 5.4 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/flip_within_replication438.txt">438</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/flip_within_horstmann.txt">162</a>). Share of choices on deck C in trials 81–100, in the 438: observed .305; ORL + α .264, NOVA .247, NOVA + habit .245 (<a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/block_rates.txt">blocks of 20 trials</a>). Both samples have now been looked at for these patterns, so neither can test them.</p>
+<p><strong>Sources.</strong> <a href="../papers/hinojosa-weight-of-past-choices-draft.pdf">paper 3, draft (PDF)</a> · <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/457a6bec139c7445213784ed9fa4ad4844cd5fd4/output/paper3_corrected/settled.txt">settled fits</a> · results as registered: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/nova_variants_horstmann.txt">T1</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/habit_stack_horstmann.txt">T1b</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/recovery_checks.txt">R1–R3</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/outside/ahn2014_results.txt">T2, S1, S2</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/output/pooled/pingpong_replication438.txt">Ping Pong</a> · code: <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/66_nova_variants.R">habit</a>, <a href="https://github.com/AlejandroHinojosa2005/IGT-Modeling/blob/cedbf2555569376d13100feda7dc08abf12c353f/scripts/68_pingpong.R">Ping Pong</a></p>
 </details>
 <div class="pn" role="navigation" aria-label="More research">
 <p><a href="../research/psychohistory-for-one.html" class="prev">← 2. Psychohistory for One</a> <a href="../research/next.html" class="next">What comes next →</a></p>
